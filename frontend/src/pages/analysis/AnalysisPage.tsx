@@ -1679,7 +1679,7 @@ const EnrichBubbleChart: React.FC<{ result: AnalysisResult; scheme?: string }> =
         dashed line: FDR = 0.05 · y capped at 10 (−log10(FDR)&gt;10 jittered above) ·
         per-gene and multi-gene markers use separate BH families (each FDR is corrected within its own set of tests)
       </Text>
-      <EChartBox option={option} height={380} fileName="analysis-ocea-enrichment" />
+      <EChartBox option={option} height={380} fileName="analysis-association-enrichment" />
     </div>
   );
 };
@@ -4680,7 +4680,7 @@ const AnalysisPage: React.FC = () => {
     <div className="page-container" style={{ background: '#fff', minHeight: '80vh', padding: '24px 32px 48px' }}>
       <Title level={3} style={{ marginBottom: 4 }}>
         <LineChartOutlined style={{ marginRight: 10 }} />
-        analysis Analysis
+        Clinical Omics Association Analysis
       </Title>
       <Text type="secondary" style={{ display: 'block', marginBottom: 8, fontSize: 14 }}>
         Clinical omics association analysis — a series of analyses investigate how omics features (expression /

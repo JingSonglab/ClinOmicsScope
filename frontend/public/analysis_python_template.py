@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-MetaDataScope — OCEA Analysis template script
+ClinOmicsScope — Analysis template script
 
 A minimal, dependency-free (Python standard library only) template for running
-the OCEA omics × clinical enrichment analysis programmatically: browse the
+the clinical omics association analysis programmatically: browse the
 dataset catalog, submit an asynchronous analysis job, poll its progress and
-download the full result (15 modules: ocea, group_diff, survival, heatmap,
+download the full result (15 modules: enrichment, group_diff, survival, heatmap,
 corr_clin, corr_gene, profile, forest, mcox, mut_cooc, gsea, sankey, roc, ...)
 as JSON. Modify BASE_URL / the "EDIT ME" block to run your own analysis.
 

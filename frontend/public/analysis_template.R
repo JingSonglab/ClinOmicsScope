@@ -1,6 +1,6 @@
-# MetaDataScope — OCEA Analysis template script (R)
+# ClinOmicsScope — Analysis template script (R)
 #
-# Walks the full OCEA (Omics × Clinical Enrichment Analysis) workflow: browse
+# Walks the full clinical omics association analysis workflow: browse
 # the dataset catalog, pick clinical features, submit an asynchronous analysis
 # job, poll its progress and download the full result JSON. Depends on three
 # common packages: httr (HTTP), jsonlite (JSON) and rlang.

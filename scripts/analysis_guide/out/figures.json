@@ -1,7 +1,8 @@
 [
  {
   "file": "fig-01-landing",
-  "chapter": "Overview"
+  "tab": "Overview",
+  "example": "-"
  },
  {
   "file": "fig-02-dataset",
@@ -20,16 +21,51 @@
   "chapter": "Bulk \u00b7 Bubble"
  },
  {
+  "file": "fig-06-bulk-bubble",
+  "tab": "Bubble",
+  "example": "TCGA-KIRC bulk"
+ },
+ {
   "file": "fig-06-bulk-network",
   "chapter": "Bulk \u00b7 Network"
+ },
+ {
+  "file": "fig-06-scrna-scrna",
+  "tab": "scRNA",
+  "example": "ccRCC scRNA (ICB)"
+ },
+ {
+  "file": "fig-06-spatial-spatial",
+  "tab": "Spatial",
+  "example": "ccRCC spatial"
  },
  {
   "file": "fig-07-bulk-boxplot",
   "chapter": "Bulk \u00b7 Boxplot"
  },
  {
+  "file": "fig-07-bulk-network",
+  "tab": "Network",
+  "example": "TCGA-KIRC bulk"
+ },
+ {
+  "file": "fig-07-scrna-embedding",
+  "tab": "3D Embedding",
+  "example": "ccRCC scRNA (ICB)"
+ },
+ {
+  "file": "fig-08-bulk-boxplot",
+  "tab": "Boxplot",
+  "example": "TCGA-KIRC bulk"
+ },
+ {
   "file": "fig-08-bulk-profile",
   "chapter": "Bulk \u00b7 Profile"
+ },
+ {
+  "file": "fig-09-bulk-profile",
+  "tab": "Profile",
+  "example": "TCGA-KIRC bulk"
  },
  {
   "file": "fig-09-bulk-survival",
@@ -40,6 +76,16 @@
   "chapter": "Bulk \u00b7 Forest"
  },
  {
+  "file": "fig-10-bulk-survival",
+  "tab": "Survival",
+  "example": "TCGA-KIRC bulk"
+ },
+ {
+  "file": "fig-11-bulk-forest",
+  "tab": "Forest",
+  "example": "TCGA-KIRC bulk"
+ },
+ {
   "file": "fig-11-bulk-sankey",
   "chapter": "Bulk \u00b7 Sankey"
  },
@@ -48,8 +94,23 @@
   "chapter": "Bulk \u00b7 Heatmap"
  },
  {
+  "file": "fig-12-bulk-sankey",
+  "tab": "Sankey",
+  "example": "TCGA-KIRC bulk"
+ },
+ {
   "file": "fig-13-bulk-association",
   "chapter": "Bulk \u00b7 Association"
+ },
+ {
+  "file": "fig-13-bulk-heatmap",
+  "tab": "Heatmap",
+  "example": "TCGA-KIRC bulk"
+ },
+ {
+  "file": "fig-14-bulk-association",
+  "tab": "Association",
+  "example": "TCGA-KIRC bulk"
  },
  {
   "file": "fig-14-bulk-roc",
@@ -60,8 +121,23 @@
   "chapter": "Bulk \u00b7 GSEA"
  },
  {
+  "file": "fig-15-bulk-roc",
+  "tab": "ROC",
+  "example": "TCGA-KIRC bulk"
+ },
+ {
+  "file": "fig-16-bulk-gsea",
+  "tab": "GSEA",
+  "example": "TCGA-KIRC bulk"
+ },
+ {
   "file": "fig-16-bulk-pathview",
   "chapter": "Bulk \u00b7 Pathview"
+ },
+ {
+  "file": "fig-17-bulk-pathview",
+  "tab": "Pathview",
+  "example": "TCGA-KIRC bulk"
  },
  {
   "file": "fig-17-scrna-tab",

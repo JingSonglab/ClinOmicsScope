@@ -77,7 +77,7 @@ def run_example(pg, key, shots):
     label, wanted = EXAMPLES[key]
     pg.get_by_role('button', name=re.compile(re.escape(label))).first.click()
     pg.wait_for_timeout(400)
-    pg.get_by_role('button', name=re.compile('Run OCEA Analysis')).first.click()
+    pg.locator('button:has-text("Run Analysis")').first.click(timeout=60000)
     print(f'  running {label} …', flush=True)
     t0 = time.time()
     try:

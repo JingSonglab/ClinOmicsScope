@@ -1807,7 +1807,7 @@ const CatalogTable: React.FC<{
             log2(OR). This is the single most informative element in the tab — hover is not decoration.</li>
           <li><Text strong>SVG / PNG buttons</Text> — top-right corner of the chart: export the plot as vector SVG
             (publication-ready, white background) or PNG. The downloaded file is named
-            <Text code>analysis-ocea-enrichment.svg</Text>.</li>
+            <Text code>analysis-association-enrichment.svg</Text>.</li>
         </ul>
         <Paragraph style={{ fontSize: 13, marginBottom: 4 }}>
           Below the chart, the <Text strong>sortable results table</Text> — one row per gene × clinical test:
@@ -1836,7 +1836,7 @@ const CatalogTable: React.FC<{
           is skipped automatically (Fisher needs n ≥ 4) — skipped pairs simply don't appear. While the job runs you see
           the wizard progress bar; the results card appears when it finishes.
         </Paragraph>
-        <img src="/clinomicscope/docs/analysis-ocea-enrichment.svg" alt="Bubble plot of the TCGA-KIRC VEGFA run — gene × clinical association bubbles with an FDR = 0.05 dashed line" style={{ width: '100%', maxWidth: 820, border: '1px solid #e2e6ed', borderRadius: 8, margin: '4px 0 4px' }} />
+        <img src="/clinomicscope/docs/analysis-association-enrichment.svg" alt="Bubble plot of the TCGA-KIRC VEGFA run — gene × clinical association bubbles with an FDR = 0.05 dashed line" style={{ width: '100%', maxWidth: 820, border: '1px solid #e2e6ed', borderRadius: 8, margin: '4px 0 4px' }} />
         <div style={{ fontSize: 12, color: '#8c8fa3', marginBottom: 6 }}>The Bubble tab for the worked example below: TCGA-KIRC, VEGFA × grade / stage / OS. Each bubble = one gene × clinical test (size = |log2 OR|, colour = direction and FDR, sign = OR direction); the dashed line is FDR = 0.05.</div>
         <Paragraph style={{ fontSize: 13 }}>
           <Text strong>Reading the results — worked example.</Text> Running <Text code>TCGA-KIRC</Text> (kidney renal

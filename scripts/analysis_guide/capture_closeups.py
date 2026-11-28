@@ -41,7 +41,7 @@ def main():
                     pass
         pg.get_by_role('button', name=re.compile('TCGA-KIRC bulk')).first.click()
         pg.wait_for_timeout(400)
-        pg.get_by_role('button', name=re.compile('Run OCEA Analysis')).first.click()
+        pg.locator('button:has-text("Run Analysis")').first.click(timeout=60000)
         pg.wait_for_selector('.analysis-results-tabbar', timeout=600_000)
         pg.wait_for_timeout(3000)
 

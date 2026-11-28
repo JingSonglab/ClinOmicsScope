@@ -97,7 +97,7 @@ def main():
             save(tmp, name, chapter, max_h=1100)
 
         # ── 2. every bulk result tab, waiting for a rendered panel ──
-        pg.get_by_role('button', name=re.compile('Run OCEA Analysis')).first.click()
+        pg.locator('button:has-text("Run Analysis")').first.click(timeout=60000)
         pg.wait_for_selector('.analysis-results-tabbar', timeout=600_000)
         pg.wait_for_timeout(3000)
         for tab, name in BULK_TABS:
@@ -120,7 +120,7 @@ def main():
                                           ('ccRCC scRNA (ICB)', 'scRNA', 'fig-17-scrna-tab', False)):
             pg.get_by_role('button', name=re.compile(re.escape(example))).first.click()
             pg.wait_for_timeout(600)
-            pg.get_by_role('button', name=re.compile('Run OCEA Analysis')).first.click()
+            pg.locator('button:has-text("Run Analysis")').first.click(timeout=60000)
             pg.wait_for_selector('.analysis-results-tabbar', timeout=600_000)
             pg.wait_for_timeout(4000)
             pg.locator(f'.analysis-results-tab:has-text("{tab}")').first.click()
