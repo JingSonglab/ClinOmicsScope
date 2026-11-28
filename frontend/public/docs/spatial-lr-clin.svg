@@ -1,0 +1,82 @@
+<svg width="620" height="348" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 620 348">
+<rect width="620" height="348" x="0" y="0" fill="none"></rect>
+<path d="M110.5 26L110.5 306.1" fill="none" pointer-events="visible" stroke="#dbdee4" class="zr29-cls-2209"></path>
+<path d="M185.5 26L185.5 306.1" fill="none" pointer-events="visible" stroke="#dbdee4" class="zr29-cls-2209"></path>
+<path d="M259.5 26L259.5 306.1" fill="none" pointer-events="visible" stroke="#dbdee4" class="zr29-cls-2209"></path>
+<path d="M333.5 26L333.5 306.1" fill="none" pointer-events="visible" stroke="#dbdee4" class="zr29-cls-2209"></path>
+<path d="M407.5 26L407.5 306.1" fill="none" pointer-events="visible" stroke="#dbdee4" class="zr29-cls-2209"></path>
+<path d="M482.5 26L482.5 306.1" fill="none" pointer-events="visible" stroke="#dbdee4" class="zr29-cls-2209"></path>
+<path d="M556.5 26L556.5 306.1" fill="none" pointer-events="visible" stroke="#dbdee4" class="zr29-cls-2209"></path>
+<path d="M110.5 26L110.5 306.1" fill="none" pointer-events="visible" stroke="#54555a" stroke-linecap="round" class="zr29-cls-2209"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" y="6" transform="translate(333.3 331)" fill="#54555a">L–R score (per adjacent pair)</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(102.6 37.6708)" fill="#000">VEGFA → RET</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(102.6 61.0125)" fill="#000">VEGFA → FLT1</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(102.6 84.3542)" fill="#000">VEGFA → SIRPA</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(102.6 107.6958)" fill="#000">VEGFA → NRP2</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(102.6 131.0375)" fill="#000">VEGFA → GPC1</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(102.6 154.3792)" fill="#000">VEGFA → NRP1</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(102.6 177.7208)" fill="#000">VEGFA → KDR</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(102.6 201.0625)" fill="#000">VEGFA → EPHB2</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(102.6 224.4042)" fill="#000">VEGFA → TYRO3</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(102.6 247.7458)" fill="#000">VEGFA → ITGA9</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(102.6 271.0875)" fill="#000">VEGFA → ITGB1</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(102.6 294.4292)" fill="#000">VEGFA → EGFR</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6" transform="translate(110.6 314.1)" fill="#000">0</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6" transform="translate(184.8333 314.1)" fill="#000">3</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6" transform="translate(259.0667 314.1)" fill="#000">6</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6" transform="translate(333.3 314.1)" fill="#000">9</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6" transform="translate(407.5333 314.1)" fill="#000">12</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6" transform="translate(481.7667 314.1)" fill="#000">15</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6" transform="translate(556 314.1)" fill="#000">18</text>
+<path d="M110.6 29.2l0.2 0l0 8.1l-0.2 0Z" fill="#1f78b4" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr29-cls-2210"></path>
+<path d="M110.6 52.5l50.1 0l0 8.1l-50.1 0Z" fill="#1f78b4" ecmeta_series_index="0" ecmeta_data_index="1" ecmeta_ssr_type="chart" class="zr29-cls-2210"></path>
+<path d="M110.6 75.8l17.9 0l0 8.1l-17.9 0Z" fill="#1f78b4" ecmeta_series_index="0" ecmeta_data_index="2" ecmeta_ssr_type="chart" class="zr29-cls-2210"></path>
+<path d="M110.6 99.2l26.5 0l0 8.1l-26.5 0Z" fill="#1f78b4" ecmeta_series_index="0" ecmeta_data_index="3" ecmeta_ssr_type="chart" class="zr29-cls-2210"></path>
+<path d="M110.6 122.5l23.8 0l0 8.1l-23.8 0Z" fill="#1f78b4" ecmeta_series_index="0" ecmeta_data_index="4" ecmeta_ssr_type="chart" class="zr29-cls-2210"></path>
+<path d="M110.6 145.9l219.1 0l0 8.1l-219.1 0Z" fill="#1f78b4" ecmeta_series_index="0" ecmeta_data_index="5" ecmeta_ssr_type="chart" class="zr29-cls-2210"></path>
+<path d="M110.6 169.2l46.7 0l0 8.1l-46.7 0Z" fill="#1f78b4" ecmeta_series_index="0" ecmeta_data_index="6" ecmeta_ssr_type="chart" class="zr29-cls-2210"></path>
+<path d="M110.6 192.5l5.7 0l0 8.1l-5.7 0Z" fill="#1f78b4" ecmeta_series_index="0" ecmeta_data_index="7" ecmeta_ssr_type="chart" class="zr29-cls-2210"></path>
+<path d="M110.6 215.9l1.2 0l0 8.1l-1.2 0Z" fill="#1f78b4" ecmeta_series_index="0" ecmeta_data_index="8" ecmeta_ssr_type="chart" class="zr29-cls-2210"></path>
+<path d="M110.6 239.2l26.4 0l0 8.1l-26.4 0Z" fill="#1f78b4" ecmeta_series_index="0" ecmeta_data_index="9" ecmeta_ssr_type="chart" class="zr29-cls-2210"></path>
+<path d="M110.6 262.6l345.3 0l0 8.1l-345.3 0Z" fill="#1f78b4" ecmeta_series_index="0" ecmeta_data_index="10" ecmeta_ssr_type="chart" class="zr29-cls-2210"></path>
+<path d="M110.6 285.9l179.2 0l0 8.1l-179.2 0Z" fill="#1f78b4" ecmeta_series_index="0" ecmeta_data_index="11" ecmeta_ssr_type="chart" class="zr29-cls-2210"></path>
+<path d="M110.6 38.1l0.4 0l0 8.1l-0.4 0Z" fill="#fdae61" ecmeta_series_index="1" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr29-cls-2211"></path>
+<path d="M110.6 61.4l46.7 0l0 8.1l-46.7 0Z" fill="#fdae61" ecmeta_series_index="1" ecmeta_data_index="1" ecmeta_ssr_type="chart" class="zr29-cls-2211"></path>
+<path d="M110.6 84.8l19.7 0l0 8.1l-19.7 0Z" fill="#fdae61" ecmeta_series_index="1" ecmeta_data_index="2" ecmeta_ssr_type="chart" class="zr29-cls-2211"></path>
+<path d="M110.6 108.1l50.3 0l0 8.1l-50.3 0Z" fill="#fdae61" ecmeta_series_index="1" ecmeta_data_index="3" ecmeta_ssr_type="chart" class="zr29-cls-2211"></path>
+<path d="M110.6 131.4l45.2 0l0 8.1l-45.2 0Z" fill="#fdae61" ecmeta_series_index="1" ecmeta_data_index="4" ecmeta_ssr_type="chart" class="zr29-cls-2211"></path>
+<path d="M110.6 154.8l131.1 0l0 8.1l-131.1 0Z" fill="#fdae61" ecmeta_series_index="1" ecmeta_data_index="5" ecmeta_ssr_type="chart" class="zr29-cls-2211"></path>
+<path d="M110.6 178.1l46.8 0l0 8.1l-46.8 0Z" fill="#fdae61" ecmeta_series_index="1" ecmeta_data_index="6" ecmeta_ssr_type="chart" class="zr29-cls-2211"></path>
+<path d="M110.6 201.5l20.7 0l0 8.1l-20.7 0Z" fill="#fdae61" ecmeta_series_index="1" ecmeta_data_index="7" ecmeta_ssr_type="chart" class="zr29-cls-2211"></path>
+<path d="M110.6 224.8l0.3 0l0 8.1l-0.3 0Z" fill="#fdae61" ecmeta_series_index="1" ecmeta_data_index="8" ecmeta_ssr_type="chart" class="zr29-cls-2211"></path>
+<path d="M110.6 248.2l22.3 0l0 8.1l-22.3 0Z" fill="#fdae61" ecmeta_series_index="1" ecmeta_data_index="9" ecmeta_ssr_type="chart" class="zr29-cls-2211"></path>
+<path d="M110.6 271.5l377.5 0l0 8.1l-377.5 0Z" fill="#fdae61" ecmeta_series_index="1" ecmeta_data_index="10" ecmeta_ssr_type="chart" class="zr29-cls-2211"></path>
+<path d="M110.6 294.8l159.8 0l0 8.1l-159.8 0Z" fill="#fdae61" ecmeta_series_index="1" ecmeta_data_index="11" ecmeta_ssr_type="chart" class="zr29-cls-2211"></path>
+<path d="M-5 -5l133.3 0l0 24l-133.3 0Z" transform="translate(248.35 5)" fill="rgb(0,0,0)" fill-opacity="0" stroke="#b7b9be" stroke-width="0" class="zr29-cls-2209"></path>
+<path d="M3.5 0L21.5 0A3.5 3.5 0 0 1 25 3.5L25 10.5A3.5 3.5 0 0 1 21.5 14L3.5 14A3.5 3.5 0 0 1 0 10.5L0 3.5A3.5 3.5 0 0 1 3.5 0Z" transform="translate(248.35 5)" fill="#1f78b4" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="legend" ecmeta_silent="true" class="zr29-cls-2209"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:10px;font-family:sans-serif;" x="30" y="7" transform="translate(248.35 5)" fill="#000">naive</text>
+<path d="M0 0l54 0l0 14l-54 0Z" transform="translate(248.35 5)" fill="none" pointer-events="visible" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="legend" class="zr29-cls-2212"></path>
+<path d="M3.5 0L21.5 0A3.5 3.5 0 0 1 25 3.5L25 10.5A3.5 3.5 0 0 1 21.5 14L3.5 14A3.5 3.5 0 0 1 0 10.5L0 3.5A3.5 3.5 0 0 1 3.5 0Z" transform="translate(310.35 5)" fill="#fdae61" ecmeta_series_index="1" ecmeta_data_index="1" ecmeta_ssr_type="legend" ecmeta_silent="true" class="zr29-cls-2209"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:10px;font-family:sans-serif;" x="30" y="7" transform="translate(310.35 5)" fill="#000">treated</text>
+<path d="M0 0l61.3 0l0 14l-61.3 0Z" transform="translate(310.35 5)" fill="none" pointer-events="visible" ecmeta_series_index="1" ecmeta_data_index="1" ecmeta_ssr_type="legend" class="zr29-cls-2212"></path>
+<style ><![CDATA[
+.zr29-cls-2209:hover {
+pointer-events:none;
+}
+.zr29-cls-2210:hover {
+cursor:pointer;
+fill:rgba(34,132,198,1);
+}
+.zr29-cls-2211:hover {
+cursor:pointer;
+fill:rgba(255,191,106,1);
+}
+.zr29-cls-2212:hover {
+cursor:pointer;
+fill:rgba(0,0,0,0);
+}
+
+]]>
+
+</style>
+</svg>

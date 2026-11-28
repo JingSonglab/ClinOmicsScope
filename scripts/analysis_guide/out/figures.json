@@ -1,0 +1,114 @@
+[
+ {
+  "file": "fig-01-landing",
+  "chapter": "Overview"
+ },
+ {
+  "file": "fig-02-dataset",
+  "chapter": "Step 1 \u2014 dataset"
+ },
+ {
+  "file": "fig-03-genes",
+  "chapter": "Step 2 \u2014 genes"
+ },
+ {
+  "file": "fig-04-clinical",
+  "chapter": "Step 3 \u2014 clinical"
+ },
+ {
+  "file": "fig-05-bulk-bubble",
+  "chapter": "Bulk \u00b7 Bubble"
+ },
+ {
+  "file": "fig-06-bulk-network",
+  "chapter": "Bulk \u00b7 Network"
+ },
+ {
+  "file": "fig-07-bulk-boxplot",
+  "chapter": "Bulk \u00b7 Boxplot"
+ },
+ {
+  "file": "fig-08-bulk-profile",
+  "chapter": "Bulk \u00b7 Profile"
+ },
+ {
+  "file": "fig-09-bulk-survival",
+  "chapter": "Bulk \u00b7 Survival"
+ },
+ {
+  "file": "fig-10-bulk-forest",
+  "chapter": "Bulk \u00b7 Forest"
+ },
+ {
+  "file": "fig-11-bulk-sankey",
+  "chapter": "Bulk \u00b7 Sankey"
+ },
+ {
+  "file": "fig-12-bulk-heatmap",
+  "chapter": "Bulk \u00b7 Heatmap"
+ },
+ {
+  "file": "fig-13-bulk-association",
+  "chapter": "Bulk \u00b7 Association"
+ },
+ {
+  "file": "fig-14-bulk-roc",
+  "chapter": "Bulk \u00b7 ROC"
+ },
+ {
+  "file": "fig-15-bulk-gsea",
+  "chapter": "Bulk \u00b7 GSEA"
+ },
+ {
+  "file": "fig-16-bulk-pathview",
+  "chapter": "Bulk \u00b7 Pathview"
+ },
+ {
+  "file": "fig-17-scrna-tab",
+  "chapter": "scRNA tab"
+ },
+ {
+  "file": "fig-18-embedding",
+  "chapter": "3D Embedding tab"
+ },
+ {
+  "file": "fig-19-spatial-tab",
+  "chapter": "Spatial tab"
+ },
+ {
+  "file": "fig-20-step1-search",
+  "chapter": "Step 1 \u2014 dataset search"
+ },
+ {
+  "file": "fig-21-upload-panel",
+  "chapter": "Upload"
+ },
+ {
+  "file": "fig-23-result-toolbar",
+  "chapter": "Results toolbar"
+ },
+ {
+  "file": "fig-24-bubble-closeup",
+  "chapter": "Bubble close-up"
+ },
+ {
+  "file": "fig-25-boxplot-closeup",
+  "chapter": "Boxplot close-up"
+ },
+ {
+  "file": "fig-26-survival-closeup",
+  "chapter": "Survival close-up"
+ },
+ {
+  "file": "fig-27-gsea-closeup",
+  "chapter": "GSEA close-up"
+ },
+ {
+  "file": "fig-28-network-closeup",
+  "chapter": "Network close-up"
+ },
+ {
+  "file": "fig-29-spatial-closeup",
+  "chapter": "Spatial close-up"
+ }
+]

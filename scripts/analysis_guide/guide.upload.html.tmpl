@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MetaDataScope — Uploading your own data</title>
+<style>
+  /* Page margins live here (not on body): Chromium draws the running header/footer
+     inside the @page margin band, so a 0 margin let the header sit on top of the
+     first text line. Values mirror the margin= passed to page.pdf(). */
+  @page { size: A4; margin: 18mm 13mm 17mm; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #1f2d3d; font-size: 10.6pt; line-height: 1.55;
+         padding: 0; }
+  h1.doc { font-size: 24pt; line-height: 1.18; margin: 0 0 6px; color: #0f3557; letter-spacing: -0.4px; }
+  h2 { font-size: 15.5pt; color: #12395c; margin: 22px 0 8px; padding-bottom: 5px;
+       border-bottom: 2px solid #d7e3ee; page-break-after: avoid; }
+  h3 { font-size: 12.4pt; color: #1a5276; margin: 16px 0 5px; page-break-after: avoid; }
+  h4 { font-size: 10.8pt; color: #1a5276; margin: 12px 0 4px; page-break-after: avoid; }
+  p { margin: 6px 0 8px; }
+  ul, ol { margin: 6px 0 10px; padding-left: 20px; }
+  li { margin: 3px 0; }
+  code { font-family: Consolas, monospace; font-size: 9.2pt; background: #f3f7fa; padding: 1px 4px; border-radius: 3px; }
+  .muted { color: #6b7c8d; }
+  .lead { font-size: 11.5pt; color: #33475b; }
+  .cover { height: 246mm; display: flex; flex-direction: column; justify-content: center; }
+  .cover .kicker { font-size: 10pt; letter-spacing: 2px; text-transform: uppercase; color: #2e6da4; font-weight: 700; }
+  .cover .sub { font-size: 12.5pt; color: #33475b; margin: 10px 0 0; }
+  .cover .meta { font-size: 9.6pt; color: #6b7c8d; margin-top: 26px; line-height: 1.8; }
+  .cover .rule { height: 4px; width: 90px; background: #2e6da4; margin: 14px 0 18px; border-radius: 2px; }
+  .toc { font-size: 10.2pt; list-style: none; padding-left: 0; }
+  .toc li { margin: 3px 0; }
+  .toc .part { font-weight: 700; color: #12395c; margin-top: 10px; }
+  .toc li:not(.part) { padding-left: 1.6em; }
+  .toc a { color: inherit; text-decoration: none; }
+  .pagebreak { page-break-before: always; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 9.3pt; }
+  th, td { border: 1px solid #dbe3ea; padding: 4px 6px; vertical-align: top; text-align: left; }
+  th { background: #eef4f9; color: #12395c; font-weight: 700; }
+  td.k { white-space: nowrap; font-weight: 700; color: #12395c; width: 24%; }
+  table.csv { font-family: Consolas, monospace; font-size: 8.4pt; }
+  table.csv th { font-weight: 700; }
+  table.csv td { white-space: nowrap; }
+  figure.fig { margin: 10px 0 12px; page-break-inside: avoid; }
+  figure.fig .frame { border: 1px solid #dbe3ea; border-radius: 6px; padding: 4px; background: #fff; text-align: center; }
+  figure.fig img { width: auto; max-width: 100%; max-height: 480px; display: block; margin: 0 auto; border-radius: 4px; }
+  /* the upload panel is a narrow 276x490px form: at 850px tall it ate most of a page,
+     so it gets a moderate budget and reads as a figure rather than a page-filling block */
+  figure.fig img.tall { max-height: 600px; }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+  figcaption { font-size: 9.2pt; color: #6b7c8d; margin-top: 5px; }
+  .box { border: 1px solid #d6e4ff; background: #fafcff; border-radius: 8px; padding: 9px 12px; margin: 10px 0; }
+  .box.warn { border-color: #ffe1b3; background: #fffdf7; }
+  .box .t { font-weight: 700; color: #12395c; }
+  .steps { counter-reset: st; list-style: none; margin-left: 0; padding-left: 0; }
+  .steps > li { counter-increment: st; position: relative; padding-left: 26px; margin: 7px 0; }
+  .steps > li::before { content: counter(st); position: absolute; left: 0; top: 1px; width: 18px; height: 18px;
+    border-radius: 50%; background: #2e6da4; color: #fff; font-size: 9pt; font-weight: 700; text-align: center;
+    line-height: 18px; }
+  .footer-note { font-size: 8.8pt; color: #7b8a99; border-top: 1px solid #e2e8ee; padding-top: 6px; margin-top: 16px; }
+
+  /* ── typography & layout polish (appended last, overrides the base rules) ───── */
+  h2 { margin: 26px 0 10px; letter-spacing: .2px; }
+  h3 { margin: 20px 0 6px; padding-bottom: 3px; border-bottom: 1px solid #e9eff5; }
+  p { orphans: 2; widows: 2; }
+  ul, ol { margin: 6px 0 11px; }
+  /* tables: clearer head rule + zebra rows so wide tables stay readable */
+  thead th { border-bottom: 2px solid #cfdde9; background: #f2f7fb; }
+  tbody tr:nth-child(even) { background: #f9fbfd; }
+  /* figures: soft frame, caption hung off a rule */
+  figure.fig { margin: 14px 0 16px; }
+  figure.fig .frame { border-color: #e3eaf1; box-shadow: 0 1px 2px rgba(16,48,80,.05); }
+  figcaption { padding-left: 9px; border-left: 3px solid #e3ebf3; }
+  /* contents: parts read as headings, entries breathe */
+  .toc li { margin: 4px 0; }
+  .toc .part { margin-top: 14px; padding-bottom: 3px; border-bottom: 1px solid #e9eff5; }
+  .box { box-shadow: 0 1px 3px rgba(16,48,80,.04); }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="kicker">MetaDataScope · Upload guide</div>
+  <h1 class="doc">Analysing Your Own Data,<br>Step by Step</h1>
+  <div class="rule"></div>
+  <p class="sub">Upload an expression, methylation, copy-number, proteomics or PTM matrix plus a clinical table, and run
+  the same OCEA analysis the catalogue datasets get — file format, limits, error messages and every button explained.</p>
+  <div class="meta">
+    Where: <b>/analysis</b> → step 1 → <b>Upload Data</b><br>
+    Written for: users who have their own matrix (bulk omics) and want the same statistics as the catalog<br>
+    Screenshots: taken on the live site<br>
+    Companion pages: <b>/docs/analysis</b> (methods) and the <b>Analysis page user guide</b><br>
+    Version: 2026.10
+  </div>
+</div>
+
+<div class="pagebreak"></div>
+<h2 id="contents">Contents</h2>
+<ol class="toc">
+  <li class="part">Part 1 — Before you upload</li>
+  <li>1. What uploaded data can and cannot do</li>
+  <li>2. Three starting points</li>
+  <li class="part">Part 2 — File formats</li>
+  <li>3. The omics matrix</li>
+  <li>4. The clinical table</li>
+  <li>5. Values, scale and the transform option</li>
+  <li>6. The ten format problems that break an upload</li>
+  <li class="part">Part 3 — Doing the upload</li>
+  <li>7. Opening the panel and loading files</li>
+  <li>8. Checking what was parsed</li>
+  <li>9. Submitting, and which result tabs you get</li>
+  <li class="part">Part 4 — Reference</li>
+  <li>10. Limits and quotas</li>
+  <li>11. Privacy and data lifetime</li>
+  <li>12. Questions people ask first</li>
+  <li>13. One-page checklist</li>
+</ol>
+
+<div class="pagebreak"></div>
+<h2>Part 1 — Before you upload</h2>
+
+<h3>1. What uploaded data can and cannot do</h3>
+<p class="lead">An upload turns your matrix into a temporary dataset with the same structure as the 640 catalog
+datasets, so every OCEA statistic works on it: enrichment bubble, group differences, survival, associations, ROC,
+GSEA, KEGG maps.</p>
+<p><b>Supported layers</b> (bulk, matrix-shaped): expression (<code>Expr</code>), methylation (<code>Meth</code>),
+copy-number (<code>CNA</code>), protein (<code>Prot</code>), phosphoprotein (<code>Phospho</code>), acetylation
+(<code>Acetyl</code>), glycosylation (<code>Glyco</code>), ubiquitination (<code>Ubi</code>).</p>
+<p><b>Not supported:</b> mutation long-format files (<code>MUT</code>), single-cell matrices, spatial slides, and
+anything that needs precomputed embeddings. Those need catalogue-side structure, so the Spatial / scRNA / 3D
+Embedding tabs stay disabled on an uploaded dataset — everything else works normally.</p>
+<div class="box">
+  <div class="t">The one-sentence rule</div>
+  <p>If you can arrange your data as <b>one row per feature, one column per sample</b>, with the first column holding
+  the feature ids, it will upload.</p>
+</div>
+
+<h3>2. Three starting points</h3>
+<table>
+  <thead>
+  <tr><th>You have…</th><th>Do this</th><th>Result</th></tr></thead>
+  <tbody>
+  <tr><td class="k">A matrix + clinical table</td><td>Upload both (matrix first, clinical optional but recommended).</td>
+    <td>Full analysis including survival, if the clinical table has a time + event pair.</td></tr>
+  <tr><td class="k">A matrix only</td><td>Upload the matrix and stop there.</td>
+    <td>Expression-level tests only — no clinical variables, so no Bubble/Boxplot against clinical groups.</td></tr>
+  <tr><td class="k">Nothing yet</td><td>Press <b>Load example</b> inside the panel; it fills the form with a real
+    TCGA-KIRC subset (100 genes × 400 samples + 5 clinical columns).</td>
+    <td>A working end-to-end example you can replace with your own values.</td></tr>
+
+  </tbody></table>
+
+<h2>Part 2 — File formats</h2>
+
+<h3>3. The omics matrix</h3>
+<p>Delimited text (comma or tab). The first row is the header, the first column holds feature ids:</p>
+<table class="csv">
+  <thead>
+  <tr><th>gene</th><th>TCGA-CZ-5456-01A</th><th>TCGA-B0-5108-01A</th><th>TCGA-DV-5567-01A</th><th>…</th></tr></thead>
+  <tbody>
+  <tr><td>VHL</td><td>3.662</td><td>4.731</td><td>4.848</td><td>…</td></tr>
+  <tr><td>CA9</td><td>8.103</td><td>8.882</td><td>8.915</td><td>…</td></tr>
+  <tr><td>EPAS1</td><td>6.204</td><td>5.997</td><td>6.512</td><td>…</td></tr>
+
+  </tbody></table>
+<ul>
+  <li><b>Header cell 1</b> is a label, not data — <code>gene</code>, <code>probe</code>, <code>site</code>, anything.</li>
+  <li><b>Every other header cell is a sample id</b> and must be unique. These ids are what the clinical table joins on.</li>
+  <li><b>Feature ids</b> (first column) must be unique too; symbols for expression/protein, probe or CpG or
+  phosphosite ids for the other layers.</li>
+  <li>Numbers only in the body. Empty cells are allowed and treated as missing; text such as <code>NA</code>,
+  <code>null</code> or <code>-</code> is also accepted as missing.</li>
+</ul>
+
+<h3>4. The clinical table</h3>
+<p>Same shape, one row per <b>sample</b> (not per patient):</p>
+<table class="csv">
+  <thead>
+  <tr><th>sample</th><th>stage</th><th>grade</th><th>OS</th><th>OS.months</th></tr></thead>
+  <tbody>
+  <tr><td>TCGA-CZ-5456-01A</td><td>Stage II</td><td>G3</td><td>Alive</td><td>79.57</td></tr>
+  <tr><td>TCGA-B0-5108-01A</td><td>Stage III</td><td>G2</td><td>Alive</td><td>58.54</td></tr>
+  <tr><td>TCGA-DV-5567-01A</td><td>Stage I</td><td>G3</td><td>Dead</td><td>12.30</td></tr>
+
+  </tbody></table>
+<ul>
+  <li><b>Header cell 1</b> is again just a label (<code>sample</code> / <code>patient</code> / <code>id</code>).</li>
+  <li><b>Each following header is a variable name</b> — this is what appears in step 3, so name it the way you want
+  to read it in the results (<code>OS</code>, <code>OS.months</code>, <code>ICB_response</code>).</li>
+  <li><b>Survival needs two columns</b>: an event column with two consistent levels (Alive/Dead, 0/1, yes/no) and a
+  numeric time column. Any unit works; state it in the name (<code>OS.months</code>).</li>
+  <li>Categorical variables may be text (<code>Stage II</code>) or numbers (<code>2</code>); continuous variables
+  must be numeric.</li>
+</ul>
+
+<h3>5. Values, scale and the transform option</h3>
+<p>The engine compares medians and computes z-scores, so the scale you upload matters:</p>
+<table>
+  <thead>
+  <tr><th>Your data</th><th>Transform to choose</th><th>Why</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Raw counts / TPM / FPKM</td><td><code>log2(x+1)</code></td>
+    <td>Skewed count data must be log-transformed, otherwise a few huge values dominate every median split.</td></tr>
+  <tr><td class="k">Already log2 or z-scored</td><td><code>none</code></td>
+    <td>Re-logging would squash the dynamic range and silently weaken every association.</td></tr>
+  <tr><td class="k">Methylation beta values</td><td><code>none</code></td>
+    <td>Beta values are already bounded 0–1.</td></tr>
+  <tr><td class="k">Copy-number (GISTIC)</td><td><code>none</code></td>
+    <td>Negative values are meaningful; log is undefined for them.</td></tr>
+  <tr><td class="k">Protein / phospho intensities</td><td><code>log2(x+1)</code></td>
+    <td>Same reasoning as RNA counts.</td></tr>
+
+  </tbody></table>
+<div class="box warn">
+  <div class="t">If unsure, look at the distribution</div>
+  <p>Expression values that reach into the hundreds or thousands mean raw counts → take the log. Values between 0 and
+  about 20 with negative numbers present mean already transformed → choose <code>none</code>.</p>
+</div>
+
+<h3>6. The ten format problems that break an upload</h3>
+<table><thead>
+  <tr><th>Message / symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td class="k">"Expression matrix needs a gene column plus at least one sample column"</td><td>Only one column, or
+    the file was parsed as a single column.</td><td>Check the delimiter (comma vs tab); a TSV opened as CSV becomes one column.</td></tr>
+<tr><td class="k">"Too few samples (min 10 …)"</td><td>Fewer than ten sample columns.</td>
+    <td>Median splits and z-scores need at least ten samples; add samples or use the catalog equivalent.</td></tr>
+<tr><td class="k">"Too many columns (max 2002)"</td><td>More than 2,000 sample columns.</td>
+    <td>Subset the matrix — this is a memory guard, not a scientific limit.</td></tr>
+<tr><td class="k">"Too many data rows (max 20000)"</td><td>Matrix rows + clinical rows exceed 20,000.</td>
+    <td>Filter to the genes/probes you care about (the analysis rarely needs the full transcriptome).</td></tr>
+<tr><td class="k">"Expression matrix too large (max 12000000 cells)"</td><td>rows × columns over 12 million.</td>
+    <td>Trim rows; 5,000 features × 2,000 samples is the practical ceiling.</td></tr></tbody></table>
+<p class="muted" style="margin:10px 0 2px"><b>And the five that are about content, not size</b></p>
+<table><thead>
+  <tr><th>Message / symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td class="k">Clinical variables missing in step 3</td><td>The clinical table's id column does not match the
+    matrix headers.</td><td>Compare the ids exactly (case, suffix like <code>-01A</code>, trailing spaces).</td></tr>
+<tr><td class="k">Most values land in one group</td><td>Median split on a variable that is nearly constant, or the
+    wrong transform.</td><td>Check the transform first, then the variable's spread.</td></tr>
+<tr><td class="k">Duplicate feature ids</td><td>Two rows named <code>TP53</code>.</td>
+    <td>Aggregate or rename; only one row per feature is kept.</td></tr>
+<tr><td class="k">Blank rows at the end</td><td>Trailing blank lines from Excel exports.</td>
+    <td>Delete them — a blank row is counted as a data row.</td></tr>
+<tr><td class="k">"Uploaded dataset expired"</td><td>More than two hours have passed.</td>
+    <td>Upload again; nothing is retained server-side after the TTL.</td></tr></tbody></table>
+
+<h2>Part 3 — Doing the upload</h2>
+
+<h3>7. Opening the panel and loading files</h3>
+<figure class="fig">
+  <div class="frame"><img class="tall" data-fig="fig-21-upload-panel" alt="Upload panel: matrix and clinical file pickers, transform selector, example loader"></div>
+  <figcaption>Figure 1 — The <b>complete upload dialog</b> (everything that appears when you press <b>Upload Data</b> in
+  step 1), top to bottom: omics layer for the matrix, the two file pickers (matrix + optional clinical table),
+  the transform selector, <b>Load example</b>, the two <b>Download … CSV</b> links, and
+  <b>Upload &amp; use this dataset</b>.</figcaption>
+</figure>
+<ol class="steps">
+  <li>In step 1 press <b>Upload Data</b>.</li>
+  <li>Pick the <b>omics layer</b> that matches your matrix (Expr / Meth / CNA / Prot / Phospho / Acetyl / Glyco / Ubi).</li>
+  <li>Choose the <b>matrix file</b>; optionally the <b>clinical file</b>.</li>
+  <li>Set the <b>transform</b> (see chapter 5).</li>
+  <li>Press <b>Upload &amp; use this dataset</b>. Parsing takes a second or two for a few thousand rows.</li>
+</ol>
+<p>Two shortcuts are worth knowing. <b>Load example</b> fills both slots with the bundled TCGA-KIRC subset, which is
+the fastest way to see the exact expected layout. <b>Download matrix CSV</b> / <b>Download clinical CSV</b> give you
+those same files on disk, so you can open them in a spreadsheet and copy their structure.</p>
+
+<h3>8. Checking what was parsed</h3>
+<p>After a successful upload the panel closes, the dataset appears as selected in step 1, and the wizard jumps to
+step 2. Before running anything, confirm three numbers:</p>
+<table>
+  <thead>
+  <tr><th>Check</th><th>Where</th><th>What it tells you</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Samples</td><td>Dataset row / step 2 header</td><td>How many matrix columns were recognised — it should equal your sample count.</td></tr>
+  <tr><td class="k">Features found</td><td>Step 2 gene box type-ahead</td><td>That feature ids were parsed as ids, not as data.</td></tr>
+  <tr><td class="k">Clinical variables</td><td>Step 3 list</td><td>Which columns of your clinical table became usable variables, and how many patients carry each value.</td></tr>
+
+  </tbody></table>
+<p>If the sample count is wrong, the delimiter or the header row is wrong — re-upload rather than trying to work
+around it. If a variable you expected is missing from step 3, its column had too few usable values (two groups with
+enough samples, or a continuous range).</p>
+
+<h3>9. Submitting, and which result tabs you get</h3>
+<p>Steps 2 and 3 behave exactly as for a catalog dataset: up to 50 features, up to 10 clinical variables, up to 500
+pairs. Then press <b>Run OCEA Analysis</b>.</p>
+<table>
+  <thead>
+  <tr><th>Tabs</th><th>Available on an upload?</th></tr></thead>
+  <tbody>
+  <tr><td>Bubble, Network, Boxplot, Profile, Association, ROC, GSEA, Pathview</td><td>Yes</td></tr>
+  <tr><td>Survival, Forest</td><td>Yes — if the clinical table has a time + event pair and at least 10 patients with an event</td></tr>
+  <tr><td>Heatmap, Sankey</td><td>Yes — whenever the variable you picked has two comparable groups</td></tr>
+  <tr><td>Spatial, scRNA, 3D Embedding</td><td>No — they need catalogue-side structure (slides, cells, precomputed embeddings)</td></tr>
+
+  </tbody></table>
+
+<h2>Part 4 — Reference</h2>
+
+<h3>10. Limits and quotas</h3>
+<table>
+  <thead>
+  <tr><th>Limit</th><th>Value</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Features (rows)</td><td>5,000</td><td>Memory guard; the analysis itself rarely benefits from more.</td></tr>
+  <tr><td class="k">Samples (columns)</td><td>2,000</td><td>Above this the request is rejected up front.</td></tr>
+  <tr><td class="k">Samples (minimum)</td><td>10</td><td>Median splits and z-score signatures need this.</td></tr>
+  <tr><td class="k">Rows (matrix + clinical)</td><td>20,000</td><td>Trailing blank rows count.</td></tr>
+  <tr><td class="k">Matrix cells</td><td>12,000,000</td><td>≈ 5,000 × 2,000 plus slack.</td></tr>
+  <tr><td class="k">Features per analysis job</td><td>50</td><td>Applies after upload, like catalog datasets.</td></tr>
+  <tr><td class="k">Clinical variables per job</td><td>10</td><td>Same.</td></tr>
+  <tr><td class="k">Upload rate</td><td>limited per minute</td><td>Exceeding it returns a "try again in Ns" message.</td></tr>
+
+  </tbody></table>
+
+<h3>11. Privacy and data lifetime</h3>
+<ul>
+  <li>The uploaded matrix is written to a temporary SQLite dataset and <b>deleted two hours after upload</b> — the same
+  lifetime as an analysis result.</li>
+  <li>Deletion is lazy: it happens on the next upload or job submission, so an expired dataset disappears the next time
+  anyone touches the page. Nothing is retained beyond the TTL.</li>
+  <li>Results live in memory for two hours as well; a server restart clears them (re-run to get them back).</li>
+  <li>Do not upload patient-identifiable data — the ids you submit are used verbatim as sample names in results.</li>
+</ul>
+
+<h3>12. Questions people ask first</h3>
+<h4>Do I have to upload a clinical table?</h4>
+<p>No, but without one you lose every clinical comparison: the analysis needs at least one variable to test against.
+A matrix-only upload can still run gene-level summaries but produces no enrichment panels.</p>
+<h4>Can I upload single-cell or spatial data?</h4>
+<p>Not through this panel. Those formats need coordinates / cell ids and are only supported for the Integrative Hub
+catalogue datasets.</p>
+<h4>My sample ids have suffixes like <code>-01A-01R</code>. Should I strip them?</h4>
+<p>Only if you strip them in <b>both</b> files. Consistency matters, not the format — the join is an exact string match.</p>
+<h4>Why did my favourite gene disappear?</h4>
+<p>Either it is not in the matrix, or its id spelling differs from what the type-ahead expects. Use
+<b>Gene Not Found?</b> in step 2 to map aliases onto the ids your upload actually uses.</p>
+<h4>Can I re-use an upload tomorrow?</h4>
+<p>No — re-upload. Nothing is stored between sessions, by design.</p>
+
+<h3>13. One-page checklist</h3>
+<table>
+  <thead>
+  <tr><th>Before uploading</th><th>After uploading</th></tr></thead>
+  <tbody>
+  <tr><td>
+    ☐ One row per feature, one column per sample<br>
+    ☐ Unique feature ids, unique sample ids<br>
+    ☐ Numbers only in the matrix body<br>
+    ☐ ≥ 10 samples, ≤ 2,000 samples, ≤ 5,000 features<br>
+    ☐ Clinical ids identical to matrix sample ids<br>
+    ☐ Transform chosen (log2 for raw counts, none for already-log/z/beta)
+  </td><td>
+    ☐ Sample count shown = your sample count<br>
+    ☐ Feature ids appear in the gene type-ahead<br>
+    ☐ Clinical variables appear in step 3 with plausible patient counts<br>
+    ☐ Survival needs both an event and a time column<br>
+    ☐ Run, read <b>Bubble</b> first, then <b>Boxplot</b> for one significant row<br>
+    ☐ Export the charts you need before the two-hour TTL expires
+  </td></tr>
+
+  </tbody></table>
+
+<div class="footer-note">
+  MetaDataScope · upload guide · version 2026.10 · limits and messages match
+  <code>backend/services/upload_ocea.py</code>; the same content is summarised in <b>/docs/analysis</b> (chapter 27) and
+  in the Analysis page user guide.
+</div>
+
+</body>
+</html>

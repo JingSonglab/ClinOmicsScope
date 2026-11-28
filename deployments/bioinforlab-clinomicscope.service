@@ -1,0 +1,20 @@
+[Unit]
+Description=ClinOmicsScope Analysis API
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/myProject/WebPlatformProject/clinomicscope/backend
+ExecStart=/root/myProject/WebPlatformProject/clinomicscope/venv/bin/python3 -m uvicorn main:app --host 0.0.0.0 --port 8002
+Restart=always
+RestartSec=5
+Environment=HOST=0.0.0.0
+Environment=PORT=8002
+Environment=DEBUG=false
+# Heavy analysis jobs own one core each. The gate is per process, so the two
+# services split the box's budget instead of each assuming all of it.
+Environment=HEAVY_SLOTS=2
+
+[Install]
+WantedBy=multi-user.target

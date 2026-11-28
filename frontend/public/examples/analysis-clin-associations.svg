@@ -1,0 +1,295 @@
+<svg style="background:#ffffff" width="1110" height="280" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 1110 280">
+<rect width="1110" height="280" x="0" y="0" fill="none"></rect>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" xml:space="preserve" y="-6.5" transform="matrix(0,-1,1,0,93.1,99)" fill="#000">Clinical variables</text>
+<path d="M150.5 188L150.5 10" fill="none" stroke="#000" stroke-linecap="round" class="zr46-cls-77"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" xml:space="preserve" y="6.5" transform="translate(596 234)" fill="#000">Clinical variables</text>
+<path d="M150 188.5L1042 188.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linecap="round" class="zr46-cls-77"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(142 143.5)" fill="#000">Grade</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(142 54.5)" fill="#000">Stage</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6.5" transform="translate(373 196)" fill="#000">Grade</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6.5" transform="translate(819 196)" fill="#000">Stage</text>
+<path d="M595.75 98.75l446.5 0l0 89.5l-446.5 0Z" fill="rgb(254,205,142)" stroke="#fff" class="zr46-cls-78"></path>
+<path d="M149.75 9.75l446.5 0l0 89.5l-446.5 0Z" fill="rgb(254,205,142)" stroke="#fff" class="zr46-cls-78"></path>
+<path d="M-17 -13l34 0l0 26l-34 0Z" transform="translate(819 143.5)" fill="none" class="zr46-cls-79"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:11px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6.5" transform="translate(819 143.5)" fill="#000">0.3107</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:11px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6.5" transform="translate(819 143.5)" fill="#000">****</text>
+<path d="M-17 -13l34 0l0 26l-34 0Z" transform="translate(373 54.5)" fill="none" class="zr46-cls-79"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:11px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6.5" transform="translate(373 54.5)" fill="#000">0.3107</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:11px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6.5" transform="translate(373 54.5)" fill="#000">****</text>
+<path d="M0 0l892 0l0 16l-892 0Z" transform="matrix(1,0,0,-1,152.8,278.5)" fill="rgb(0,0,0)" fill-opacity="0" class="zr46-cls-77"></path>
+<path d="M-17.2 -177l71.6 0l0 214l-71.6 0Z" transform="translate(1051.6 185)" fill="rgb(0,0,0)" fill-opacity="0" stroke="#cfd2d7" stroke-width="0" class="zr46-cls-77"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" x="20.4" transform="translate(1051.6 185)" fill="#54555a">0.0</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" x="20.4" y="-140" transform="translate(1051.6 185)" fill="#54555a">1.0</text>
+<g clip-path="url(#zr46-c0)">
+<polygon points="0 0 12 0 12 140 0 140" transform="matrix(1,0,0,-1,1051.6,185)" fill="url(#zr46-g0)" class="zr46-cls-81"></polygon>
+<polygon points="0 0 12 0 12 140 0 140" transform="matrix(1,0,0,-1,1051.6,185)" fill="url(#zr46-g1)" class="zr46-cls-82"></polygon>
+</g>
+<path d="M7.2 0A1.7379 1.7379 0 0 1 5.4621 1.7379L-5.4621 1.7379A1.7379 1.7379 0 0 1 -7.2 0L-7.2 0A1.7379 1.7379 0 0 1 -5.4621 -1.7379L5.4621 -1.7379A1.7379 1.7379 0 0 1 7.2 0Z" transform="matrix(1,0,0,-1,1057.6,185)" fill="rgb(255,255,217)" stroke="#fff" stroke-width="2" paint-order="stroke" class="zr46-cls-83"></path>
+<path d="M7.2 0A1.7379 1.7379 0 0 1 5.4621 1.7379L-5.4621 1.7379A1.7379 1.7379 0 0 1 -7.2 0L-7.2 0A1.7379 1.7379 0 0 1 -5.4621 -1.7379L5.4621 -1.7379A1.7379 1.7379 0 0 1 7.2 0Z" transform="matrix(1,0,0,-1,1057.6,45)" fill="rgb(215,48,31)" stroke="#fff" stroke-width="2" paint-order="stroke" class="zr46-cls-84"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" x="6" y="16" transform="translate(1051.6 185)" fill="#54555a">0</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" x="6" y="-156" transform="translate(1051.6 185)" fill="#54555a">1</text>
+<path d="M0 0l892 0l0 16l-892 0Z" transform="matrix(1,0,0,-1,152.8,278.5)" fill="none" class="zr46-cls-85"></path>
+<path d="M0 0l892 0l0 16l-892 0Z" transform="matrix(1,0,0,-1,152.8,278.5)" fill="rgb(135,175,255)" fill-opacity="0.2" class="zr46-cls-77"></path>
+<path d="M0.5 0.5l891 0l0 15l-891 0Z" transform="matrix(1,0,0,-1,152.8,278.5)" fill="rgb(0,0,0)" fill-opacity="0" stroke="#e0e4f2" class="zr46-cls-77"></path>
+<path d="M0 15.5L892 15.5L892 20.5A2 2 0 0 1 890 22.5L2 22.5A2 2 0 0 1 0 20.5L0 15.5Z" transform="matrix(1,0,0,-1,152.8,278.5)" fill="#8292cc" fill-opacity="0.5" class="zr46-cls-77"></path>
+<path d="M-2.2408 -1.6796C-1.8674 -1.6796 -1.6817 -1.4939 -1.6817 -1.1204L-1.6817 1.1204C-1.6817 1.4939 -1.8674 1.6796 -2.2408 1.6796C-2.6143 1.6796 -2.8 1.4939 -2.8 1.1204L-2.8 -1.1204C-2.8 -1.4939 -2.6143 -1.6796 -2.2408 -1.6796ZM0 -1.6796C0.3735 -1.6796 0.5592 -1.4939 0.5592 -1.1204L0.5592 1.1204C0.5592 1.4939 0.3735 1.6796 0 1.6796C-0.3735 1.6796 -0.5592 1.4939 -0.5592 1.1204L-0.5592 -1.1204C-0.5592 -1.4939 -0.3735 -1.6796 0 -1.6796ZM2.2408 -1.6796C2.6143 -1.6796 2.8 -1.4939 2.8 -1.1204L2.8 1.1204C2.8 1.4939 2.6143 1.6796 2.2408 1.6796C1.8674 1.6796 1.6817 1.4939 1.6817 1.1204L1.6817 -1.1204C1.6796 -1.4939 1.8674 -1.6796 2.2408 -1.6796Z" transform="matrix(1,0,0,-1,598.8,259.5)" fill="#fff" class="zr46-cls-77"></path>
+<path d="M0 1.628L0 2M0 0L0 0.375M-0.1 0.375L0.1 0.375A0.1 0.1 0 0 1 0.2 0.475L0.2 1.525A0.1 0.1 0 0 1 0.1 1.625L-0.1 1.625A0.1 0.1 0 0 1 -0.2 1.525L-0.2 0.475A0.1 0.1 0 0 1 -0.1 0.375Z" transform="matrix(8,0,0,-8,153.8,278.5)" fill="#fff" stroke="#c0c9e6" stroke-width="0.125" class="zr46-cls-86"></path>
+<path d="M0 1.628L0 2M0 0L0 0.375M-0.1 0.375L0.1 0.375A0.1 0.1 0 0 1 0.2 0.475L0.2 1.525A0.1 0.1 0 0 1 0.1 1.625L-0.1 1.625A0.1 0.1 0 0 1 -0.2 1.525L-0.2 0.475A0.1 0.1 0 0 1 -0.1 0.375Z" transform="matrix(8,0,0,-8,1043.8,278.5)" fill="#fff" stroke="#c0c9e6" stroke-width="0.125" class="zr46-cls-86"></path>
+<defs >
+<clipPath id="zr46-c0">
+<path d="M3 0L9 0A3 3 0 0 1 12 3L12 137A3 3 0 0 1 9 140L3 140A3 3 0 0 1 0 137L0 3A3 3 0 0 1 3 0Z" transform="matrix(1,0,0,-1,1051.6,185)" fill="#000" class="zr46-cls-80"></path>
+</clipPath>
+<linearGradient gradientUnits="objectBoundingBox" x1="0" y1="0" x2="0" y2="1" id="zr46-g0">
+<stop offset="0%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="1%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="2%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="3%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="4%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="5%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="6%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="7.000000000000001%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="8%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="9%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="10%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="11%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="12%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="13%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="14.000000000000002%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="15%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="16%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="17%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="18%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="19%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="20%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="21%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="22%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="23%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="24%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="25%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="26%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="27%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="28.000000000000004%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="28.999999999999996%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="30%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="31%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="32%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="33%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="34%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="35%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="36%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="37%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="38%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="39%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="40%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="41%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="42%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="43%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="44%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="45%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="46%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="47%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="48%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="49%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="50%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="51%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="52%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="53%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="54%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="55.00000000000001%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="56.00000000000001%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="56.99999999999999%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="57.99999999999999%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="59%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="60%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="61%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="62%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="63%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="64%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="65%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="66%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="67%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="68%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="69%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="70%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="71%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="72%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="73%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="74%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="75%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="76%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="77%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="78%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="79%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="80%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="81%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="82%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="83%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="84%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="85%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="86%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="87%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="88%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="89%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="90%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="91%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="92%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="93%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="94%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="95%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="96%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="97%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="98%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="99%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="100%" stop-color="rgb(207,210,215)"></stop>
+</linearGradient>
+<linearGradient gradientUnits="objectBoundingBox" x1="0" y1="0" x2="0" y2="1" id="zr46-g1">
+<stop offset="0%" stop-color="rgb(255,255,217)"></stop>
+<stop offset="1%" stop-color="rgb(255,253,215)"></stop>
+<stop offset="2%" stop-color="rgb(255,252,212)"></stop>
+<stop offset="3%" stop-color="rgb(255,250,210)"></stop>
+<stop offset="4%" stop-color="rgb(255,249,207)"></stop>
+<stop offset="5%" stop-color="rgb(255,247,205)"></stop>
+<stop offset="6%" stop-color="rgb(255,245,203)"></stop>
+<stop offset="7.000000000000001%" stop-color="rgb(255,244,200)"></stop>
+<stop offset="8%" stop-color="rgb(255,242,198)"></stop>
+<stop offset="9%" stop-color="rgb(255,240,195)"></stop>
+<stop offset="10%" stop-color="rgb(255,239,193)"></stop>
+<stop offset="11%" stop-color="rgb(255,237,191)"></stop>
+<stop offset="12%" stop-color="rgb(255,236,188)"></stop>
+<stop offset="13%" stop-color="rgb(254,234,186)"></stop>
+<stop offset="14.000000000000002%" stop-color="rgb(254,232,183)"></stop>
+<stop offset="15%" stop-color="rgb(254,231,181)"></stop>
+<stop offset="16%" stop-color="rgb(254,229,179)"></stop>
+<stop offset="17%" stop-color="rgb(254,227,176)"></stop>
+<stop offset="18%" stop-color="rgb(254,226,174)"></stop>
+<stop offset="19%" stop-color="rgb(254,224,171)"></stop>
+<stop offset="20%" stop-color="rgb(254,223,169)"></stop>
+<stop offset="21%" stop-color="rgb(254,221,167)"></stop>
+<stop offset="22%" stop-color="rgb(254,219,164)"></stop>
+<stop offset="23%" stop-color="rgb(254,218,162)"></stop>
+<stop offset="24%" stop-color="rgb(254,216,159)"></stop>
+<stop offset="25%" stop-color="rgb(254,215,157)"></stop>
+<stop offset="26%" stop-color="rgb(254,213,155)"></stop>
+<stop offset="27%" stop-color="rgb(254,211,152)"></stop>
+<stop offset="28.000000000000004%" stop-color="rgb(254,210,150)"></stop>
+<stop offset="28.999999999999996%" stop-color="rgb(254,208,147)"></stop>
+<stop offset="30%" stop-color="rgb(254,206,145)"></stop>
+<stop offset="31%" stop-color="rgb(254,205,143)"></stop>
+<stop offset="32%" stop-color="rgb(254,203,140)"></stop>
+<stop offset="33%" stop-color="rgb(254,202,138)"></stop>
+<stop offset="34%" stop-color="rgb(254,200,135)"></stop>
+<stop offset="35%" stop-color="rgb(254,198,133)"></stop>
+<stop offset="36%" stop-color="rgb(254,197,131)"></stop>
+<stop offset="37%" stop-color="rgb(254,195,128)"></stop>
+<stop offset="38%" stop-color="rgb(253,193,126)"></stop>
+<stop offset="39%" stop-color="rgb(253,192,123)"></stop>
+<stop offset="40%" stop-color="rgb(253,190,121)"></stop>
+<stop offset="41%" stop-color="rgb(253,189,119)"></stop>
+<stop offset="42%" stop-color="rgb(253,187,116)"></stop>
+<stop offset="43%" stop-color="rgb(253,185,114)"></stop>
+<stop offset="44%" stop-color="rgb(253,184,111)"></stop>
+<stop offset="45%" stop-color="rgb(253,182,109)"></stop>
+<stop offset="46%" stop-color="rgb(253,180,107)"></stop>
+<stop offset="47%" stop-color="rgb(253,179,104)"></stop>
+<stop offset="48%" stop-color="rgb(253,177,102)"></stop>
+<stop offset="49%" stop-color="rgb(253,176,99)"></stop>
+<stop offset="50%" stop-color="rgb(253,174,97)"></stop>
+<stop offset="51%" stop-color="rgb(252,171,96)"></stop>
+<stop offset="52%" stop-color="rgb(251,169,94)"></stop>
+<stop offset="53%" stop-color="rgb(251,166,93)"></stop>
+<stop offset="54%" stop-color="rgb(250,164,92)"></stop>
+<stop offset="55.00000000000001%" stop-color="rgb(249,161,90)"></stop>
+<stop offset="56.00000000000001%" stop-color="rgb(248,159,89)"></stop>
+<stop offset="56.99999999999999%" stop-color="rgb(248,156,88)"></stop>
+<stop offset="57.99999999999999%" stop-color="rgb(247,154,86)"></stop>
+<stop offset="59%" stop-color="rgb(246,151,85)"></stop>
+<stop offset="60%" stop-color="rgb(245,149,84)"></stop>
+<stop offset="61%" stop-color="rgb(245,146,82)"></stop>
+<stop offset="62%" stop-color="rgb(244,144,81)"></stop>
+<stop offset="63%" stop-color="rgb(243,141,80)"></stop>
+<stop offset="64%" stop-color="rgb(242,139,79)"></stop>
+<stop offset="65%" stop-color="rgb(242,136,77)"></stop>
+<stop offset="66%" stop-color="rgb(241,134,76)"></stop>
+<stop offset="67%" stop-color="rgb(240,131,75)"></stop>
+<stop offset="68%" stop-color="rgb(239,129,73)"></stop>
+<stop offset="69%" stop-color="rgb(239,126,72)"></stop>
+<stop offset="70%" stop-color="rgb(238,124,71)"></stop>
+<stop offset="71%" stop-color="rgb(237,121,69)"></stop>
+<stop offset="72%" stop-color="rgb(236,119,68)"></stop>
+<stop offset="73%" stop-color="rgb(236,116,67)"></stop>
+<stop offset="74%" stop-color="rgb(235,114,65)"></stop>
+<stop offset="75%" stop-color="rgb(234,111,64)"></stop>
+<stop offset="76%" stop-color="rgb(233,108,63)"></stop>
+<stop offset="77%" stop-color="rgb(232,106,61)"></stop>
+<stop offset="78%" stop-color="rgb(232,103,60)"></stop>
+<stop offset="79%" stop-color="rgb(231,101,59)"></stop>
+<stop offset="80%" stop-color="rgb(230,98,57)"></stop>
+<stop offset="81%" stop-color="rgb(229,96,56)"></stop>
+<stop offset="82%" stop-color="rgb(229,93,55)"></stop>
+<stop offset="83%" stop-color="rgb(228,91,53)"></stop>
+<stop offset="84%" stop-color="rgb(227,88,52)"></stop>
+<stop offset="85%" stop-color="rgb(226,86,51)"></stop>
+<stop offset="86%" stop-color="rgb(226,83,49)"></stop>
+<stop offset="87%" stop-color="rgb(225,81,48)"></stop>
+<stop offset="88%" stop-color="rgb(224,78,47)"></stop>
+<stop offset="89%" stop-color="rgb(223,76,46)"></stop>
+<stop offset="90%" stop-color="rgb(223,73,44)"></stop>
+<stop offset="91%" stop-color="rgb(222,71,43)"></stop>
+<stop offset="92%" stop-color="rgb(221,68,42)"></stop>
+<stop offset="93%" stop-color="rgb(220,66,40)"></stop>
+<stop offset="94%" stop-color="rgb(220,63,39)"></stop>
+<stop offset="95%" stop-color="rgb(219,61,38)"></stop>
+<stop offset="96%" stop-color="rgb(218,58,36)"></stop>
+<stop offset="97%" stop-color="rgb(217,56,35)"></stop>
+<stop offset="98%" stop-color="rgb(217,53,34)"></stop>
+<stop offset="99%" stop-color="rgb(216,51,32)"></stop>
+<stop offset="100%" stop-color="rgb(215,48,31)"></stop>
+</linearGradient>
+</defs>
+<style ><![CDATA[
+.zr46-cls-77:hover {
+pointer-events:none;
+}
+.zr46-cls-78:hover {
+cursor:pointer;
+fill:rgba(255,225,156,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr46-cls-79:hover {
+cursor:pointer;
+}
+.zr46-cls-80:hover {
+cursor:pointer;
+fill:rgba(0,0,0,1);
+}
+.zr46-cls-81:hover {
+cursor:pointer;
+fill:[object Object];
+}
+.zr46-cls-82:hover {
+cursor:pointer;
+fill:[object Object];
+}
+.zr46-cls-83:hover {
+cursor:pointer;
+fill:rgba(255,255,238,1);
+}
+.zr46-cls-84:hover {
+cursor:pointer;
+fill:rgba(236,52,34,1);
+}
+.zr46-cls-85:hover {
+cursor:pointer;
+fill:rgba(0,0,0,0);
+}
+.zr46-cls-86:hover {
+cursor:pointer;
+fill:rgba(255,255,255,1);
+stroke:#8292cc;
+}
+
+]]>
+
+</style>
+</svg>

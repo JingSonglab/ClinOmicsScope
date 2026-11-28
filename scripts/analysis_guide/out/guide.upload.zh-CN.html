@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>MetaDataScope — 上传你自己的数据</title>
+<style>
+  /* Page margins live here (not on body): Chromium draws the running header/footer
+     inside the @page margin band, so a 0 margin let the header sit on top of the
+     first text line. Values mirror the margin= passed to page.pdf(). */
+  @page { size: A4; margin: 18mm 13mm 17mm; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "WenQuanYi Zen Hei", "Noto Sans CJK SC", sans-serif; color: #1f2d3d; font-size: 10.6pt;
+         line-height: 1.62; padding: 0; }
+  h1.doc { font-size: 23pt; line-height: 1.24; margin: 0 0 6px; color: #0f3557; letter-spacing: -0.4px; }
+  h2 { font-size: 15.5pt; color: #12395c; margin: 22px 0 8px; padding-bottom: 5px;
+       border-bottom: 2px solid #d7e3ee; page-break-after: avoid; }
+  h3 { font-size: 12.6pt; color: #1a5276; margin: 16px 0 5px; page-break-after: avoid; }
+  h4 { font-size: 11pt; color: #1a5276; margin: 12px 0 4px; page-break-after: avoid; }
+  p { margin: 6px 0 8px; }
+  ul, ol { margin: 6px 0 10px; padding-left: 20px; }
+  li { margin: 3px 0; }
+  code { font-family: Consolas, monospace; font-size: 9.2pt; background: #f3f7fa; padding: 1px 4px; border-radius: 3px; }
+  .muted { color: #6b7c8d; }
+  .lead { font-size: 11.4pt; color: #33475b; }
+  .cover { height: 246mm; display: flex; flex-direction: column; justify-content: center; }
+  .cover .kicker { font-size: 10pt; letter-spacing: 2px; color: #2e6da4; font-weight: 700; }
+  .cover .sub { font-size: 12.4pt; color: #33475b; margin: 10px 0 0; }
+  .cover .meta { font-size: 9.6pt; color: #6b7c8d; margin-top: 26px; line-height: 1.85; }
+  .cover .rule { height: 4px; width: 90px; background: #2e6da4; margin: 14px 0 18px; border-radius: 2px; }
+  .toc { font-size: 10.4pt; list-style: none; padding-left: 0; }
+  .toc li { margin: 3px 0; }
+  .toc .part { font-weight: 700; color: #12395c; margin-top: 10px; }
+  .toc li:not(.part) { padding-left: 1.6em; }
+  .toc a { color: inherit; text-decoration: none; }
+  .pagebreak { page-break-before: always; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 9.3pt; }
+  th, td { border: 1px solid #dbe3ea; padding: 4px 6px; vertical-align: top; text-align: left; }
+  th { background: #eef4f9; color: #12395c; font-weight: 700; }
+  td.k { white-space: nowrap; font-weight: 700; color: #12395c; width: 24%; }
+  table.csv { font-family: Consolas, monospace; font-size: 8.4pt; }
+  table.csv td { white-space: nowrap; }
+  figure.fig { margin: 10px 0 12px; page-break-inside: avoid; }
+  figure.fig .frame { border: 1px solid #dbe3ea; border-radius: 6px; padding: 4px; background: #fff; text-align: center; }
+  figure.fig img { width: auto; max-width: 100%; max-height: 480px; display: block; margin: 0 auto; border-radius: 4px; }
+  /* the upload panel is a narrow 276x490px form: at 850px tall it ate most of a page,
+     so it gets a moderate budget and reads as a figure rather than a page-filling block */
+  figure.fig img.tall { max-height: 600px; }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+  figcaption { font-size: 9.2pt; color: #6b7c8d; margin-top: 5px; }
+  .box { border: 1px solid #d6e4ff; background: #fafcff; border-radius: 8px; padding: 9px 12px; margin: 10px 0; }
+  .box.warn { border-color: #ffe1b3; background: #fffdf7; }
+  .box .t { font-weight: 700; color: #12395c; }
+  .steps { counter-reset: st; list-style: none; margin-left: 0; padding-left: 0; }
+  .steps > li { counter-increment: st; position: relative; padding-left: 26px; margin: 7px 0; }
+  .steps > li::before { content: counter(st); position: absolute; left: 0; top: 1px; width: 18px; height: 18px;
+    border-radius: 50%; background: #2e6da4; color: #fff; font-size: 9pt; font-weight: 700; text-align: center;
+    line-height: 18px; }
+  .footer-note { font-size: 8.8pt; color: #7b8a99; border-top: 1px solid #e2e8ee; padding-top: 6px; margin-top: 16px; }
+
+  /* ── typography & layout polish (appended last, overrides the base rules) ───── */
+  h2 { margin: 26px 0 10px; letter-spacing: .2px; }
+  h3 { margin: 20px 0 6px; padding-bottom: 3px; border-bottom: 1px solid #e9eff5; }
+  p { orphans: 2; widows: 2; }
+  ul, ol { margin: 6px 0 11px; }
+  /* tables: clearer head rule + zebra rows so wide tables stay readable */
+  thead th { border-bottom: 2px solid #cfdde9; background: #f2f7fb; }
+  tbody tr:nth-child(even) { background: #f9fbfd; }
+  /* figures: soft frame, caption hung off a rule */
+  figure.fig { margin: 14px 0 16px; }
+  figure.fig .frame { border-color: #e3eaf1; box-shadow: 0 1px 2px rgba(16,48,80,.05); }
+  figcaption { padding-left: 9px; border-left: 3px solid #e3ebf3; }
+  /* contents: parts read as headings, entries breathe */
+  .toc li { margin: 4px 0; }
+  .toc .part { margin-top: 14px; padding-bottom: 3px; border-bottom: 1px solid #e9eff5; }
+  .box { box-shadow: 0 1px 3px rgba(16,48,80,.04); }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="kicker">MetaDataScope · 上传手册</div>
+  <h1 class="doc">分析你自己的数据<br>逐步讲解</h1>
+  <div class="rule"></div>
+  <p class="sub">上传表达 / 甲基化 / 拷贝数 / 蛋白 / 翻译后修饰矩阵，加一张临床表，就能跑与目录数据集完全相同的
+  OCEA 分析——文件格式、上限、报错信息与每个按钮，逐一说明。</p>
+  <div class="meta">
+    位置：<b>/analysis</b> → 第 1 步 → <b>Upload Data</b><br>
+    读者定位：手上有自己的矩阵（bulk omics），想要和目录数据集一样的统计<br>
+    截图来源：线上真实站点<br>
+    配套页面：<b>/docs/analysis</b>（方法）与 <b>分析页面使用手册</b><br>
+    版本：2026.10
+  </div>
+</div>
+
+<div class="pagebreak"></div>
+<h2 id="contents">目录</h2>
+<ol class="toc">
+  <li class="part"><a href="#jump1">第一部分 — 上传之前</a></li>
+  <li><a href="#jump2">1. 上传的数据能做什么、不能做什么</a></li>
+  <li><a href="#jump3">2. 三种起点</a></li>
+  <li class="part"><a href="#jump4">第二部分 — 文件格式</a></li>
+  <li><a href="#jump5">3. omics 矩阵</a></li>
+  <li><a href="#jump6">4. 临床表</a></li>
+  <li><a href="#jump7">5. 数值、量纲与 transform 选项</a></li>
+  <li><a href="#jump8">6. 最常见的十种格式问题</a></li>
+  <li class="part"><a href="#jump9">第三部分 — 动手上传</a></li>
+  <li><a href="#jump10">7. 打开面板并载入文件</a></li>
+  <li><a href="#jump11">8. 检查解析结果</a></li>
+  <li><a href="#jump12">9. 提交，以及你能得到哪些页签</a></li>
+  <li class="part"><a href="#jump13">第四部分 — 参考</a></li>
+  <li><a href="#jump14">10. 上限与配额</a></li>
+  <li><a href="#jump15">11. 隐私与数据生命周期</a></li>
+  <li><a href="#jump16">12. 新手最常问的问题</a></li>
+  <li><a href="#jump17">13. 一页检查清单</a></li>
+</ol>
+
+<div class="pagebreak"></div>
+<h2 id="jump1">第一部分 — 上传之前</h2>
+
+<h3 id="jump2">1. 上传的数据能做什么、不能做什么</h3>
+<p class="lead">上传会把你的矩阵变成一个临时数据集，结构与 640 个目录数据集相同，因此每一项 OCEA 统计都能用：
+富集气泡、组间差异、生存、关联、ROC、GSEA、KEGG 通路图。</p>
+<p><b>支持的层</b>（bulk、矩阵形态）：表达（<code>Expr</code>）、甲基化（<code>Meth</code>）、拷贝数
+（<code>CNA</code>）、蛋白（<code>Prot</code>）、磷酸化蛋白（<code>Phospho</code>）、乙酰化（<code>Acetyl</code>）、
+糖基化（<code>Glyco</code>）、泛素化（<code>Ubi</code>）。</p>
+<p><b>不支持：</b>突变长表（<code>MUT</code>）、单细胞矩阵、空间切片，以及任何依赖预计算嵌入的东西。它们需要
+目录侧的结构，所以上传数据集上的 Spatial / scRNA / 3D Embedding 页签保持不可用——其余全部正常。</p>
+<div class="box">
+  <div class="t">核心规则</div>
+  <p>只要你的数据能排成<b>每行一个特征、每列一个样本</b>、第一列是特征 id，它就能上传。</p>
+</div>
+
+<h3 id="jump3">2. 三种起点</h3>
+<table>
+  <thead>
+  <tr><th>你手上有…</th><th>这样做</th><th>结果</th></tr></thead>
+  <tbody>
+  <tr><td class="k">矩阵 + 临床表</td><td>两个都上传（矩阵必填，临床表可选但强烈建议）。</td>
+    <td>完整分析，临床表里有时间 + 事件两列时还能出生存结果。</td></tr>
+  <tr><td class="k">只有矩阵</td><td>只上传矩阵即可。</td>
+    <td>只能做表达层面的检验——没有临床变量，就没有针对临床分组的 Bubble/Boxplot。</td></tr>
+  <tr><td class="k">什么都还没有</td><td>在面板里点 <b>Load example</b>，它会填入一份真实的 TCGA-KIRC 子集
+    （100 基因 × 400 样本 + 5 列临床）。</td>
+    <td>一个可跑通的完整示例，你可以照着换成自己的数值。</td></tr>
+
+  </tbody></table>
+
+<h2 id="jump4">第二部分 — 文件格式</h2>
+
+<h3 id="jump5">3. omics 矩阵</h3>
+<p>分隔文本（逗号或制表符）。第一行是表头，第一列是特征 id：</p>
+<table class="csv">
+  <thead>
+  <tr><th>gene</th><th>TCGA-CZ-5456-01A</th><th>TCGA-B0-5108-01A</th><th>TCGA-DV-5567-01A</th><th>…</th></tr></thead>
+  <tbody>
+  <tr><td>VHL</td><td>3.662</td><td>4.731</td><td>4.848</td><td>…</td></tr>
+  <tr><td>CA9</td><td>8.103</td><td>8.882</td><td>8.915</td><td>…</td></tr>
+  <tr><td>EPAS1</td><td>6.204</td><td>5.997</td><td>6.512</td><td>…</td></tr>
+
+  </tbody></table>
+<ul>
+  <li><b>第一个表头格</b>只是一个标签，不是数据——写 <code>gene</code>、<code>probe</code>、<code>site</code> 都行。</li>
+  <li><b>其余每个表头格都是样本 id</b>，必须唯一。临床表就是按这些 id 关联的。</li>
+  <li><b>特征 id</b>（第一列）也必须唯一；表达/蛋白用基因符号，其他层用探针 / CpG / 磷酸化位点 id。</li>
+  <li>正文里只能是数字。允许空单元格，视为缺失；<code>NA</code>、<code>null</code>、<code>-</code> 这类文本同样按缺失处理。</li>
+</ul>
+
+<h3 id="jump6">4. 临床表</h3>
+<p>同样的形状，每行一个<b>样本</b>（不是每位患者）：</p>
+<table class="csv">
+  <thead>
+  <tr><th>sample</th><th>stage</th><th>grade</th><th>OS</th><th>OS.months</th></tr></thead>
+  <tbody>
+  <tr><td>TCGA-CZ-5456-01A</td><td>Stage II</td><td>G3</td><td>Alive</td><td>79.57</td></tr>
+  <tr><td>TCGA-B0-5108-01A</td><td>Stage III</td><td>G2</td><td>Alive</td><td>58.54</td></tr>
+  <tr><td>TCGA-DV-5567-01A</td><td>Stage I</td><td>G3</td><td>Dead</td><td>12.30</td></tr>
+
+  </tbody></table>
+<ul>
+  <li><b>第一个表头格</b>同样只是标签（<code>sample</code> / <code>patient</code> / <code>id</code>）。</li>
+  <li><b>其后每个表头是一个变量名</b>——它会原样出现在第 3 步，所以直接用你希望读到的名字
+  （<code>OS</code>、<code>OS.months</code>、<code>ICB_response</code>）。</li>
+  <li><b>生存需要两列</b>：一列事件（两个一致的水平，如 Alive/Dead、0/1、yes/no）+ 一列数值时间。单位随意，
+  但写进列名里（<code>OS.months</code>）。</li>
+  <li>分类变量可以是文本（<code>Stage II</code>）或数字（<code>2</code>）；连续变量必须是数值。</li>
+</ul>
+
+<h3 id="jump7">5. 数值、量纲与 transform 选项</h3>
+<p>引擎会算中位数切分和 z-score，所以上传的量纲很重要：</p>
+<table>
+  <thead>
+  <tr><th>你的数据</th><th>选哪个 transform</th><th>为什么</th></tr></thead>
+  <tbody>
+  <tr><td class="k">原始 counts / TPM / FPKM</td><td><code>log2(x+1)</code></td>
+    <td>右偏的计数数据必须取对数，否则少数极大值会主导每一次中位数切分。</td></tr>
+  <tr><td class="k">已经是 log2 或 z-score</td><td><code>none</code></td>
+    <td>再取一次对数会压缩动态范围，悄悄削弱所有关联。</td></tr>
+  <tr><td class="k">甲基化 beta 值</td><td><code>none</code></td>
+    <td>beta 值本来就被限制在 0–1。</td></tr>
+  <tr><td class="k">拷贝数（GISTIC）</td><td><code>none</code></td>
+    <td>负值有意义，对数对负数无定义。</td></tr>
+  <tr><td class="k">蛋白 / 磷酸化强度</td><td><code>log2(x+1)</code></td>
+    <td>理由同 RNA counts。</td></tr>
+
+  </tbody></table>
+<div class="box warn">
+  <div class="t">拿不准时看分布</div>
+  <p>表达值上到几百几千，说明是原始计数 → 取对数。数值在 0 到 20 之间、且存在负数，说明已经变换过 →
+  选 <code>none</code>。</p>
+</div>
+
+<h3 id="jump8">6. 最常见的十种格式问题</h3>
+<table><thead>
+  <tr><th>报错 / 现象</th><th>原因</th><th>修法</th></tr></thead><tbody><tr><td class="k">“Expression matrix needs a gene column plus at least one sample column”</td><td>只有一列，
+    或整个文件被解析成了一列。</td><td>检查分隔符（逗号 vs 制表符）；用 CSV 打开 TSV 就会变成一列。</td></tr>
+<tr><td class="k">“Too few samples (min 10 …)”</td><td>样本列少于 10 个。</td>
+    <td>中位数切分与 z-score 至少需要 10 个样本；补样本，或改用目录里等价的队列。</td></tr>
+<tr><td class="k">“Too many columns (max 2002)”</td><td>样本列超过 2,000。</td>
+    <td>取子集——这是内存保护，不是科学上限。</td></tr>
+<tr><td class="k">“Too many data rows (max 20000)”</td><td>矩阵行 + 临床行超过 20,000。</td>
+    <td>只保留你关心的基因/探针（分析很少需要整个转录组）。</td></tr>
+<tr><td class="k">“Expression matrix too large (max 12000000 cells)”</td><td>行 × 列超过 1200 万。</td>
+    <td>裁行；实际天花板是 5,000 特征 × 2,000 样本。</td></tr></tbody></table>
+<p class="muted" style="margin:10px 0 2px"><b>另外五种与内容、对应关系有关的问题</b></p>
+<table><thead>
+  <tr><th>报错 / 现象</th><th>原因</th><th>修法</th></tr></thead><tbody><tr><td class="k">第 3 步看不到临床变量</td><td>临床表的 id 列与矩阵表头对不上。</td>
+    <td>逐个比对 id（大小写、<code>-01A</code> 之类后缀、行尾空格）。</td></tr>
+<tr><td class="k">几乎所有值都落进同一组</td><td>在中位数几乎恒定的变量上切分，或 transform 选错。</td>
+    <td>先查 transform，再看变量的离散程度。</td></tr>
+<tr><td class="k">特征 id 重复</td><td>两行都叫 <code>TP53</code>。</td>
+    <td>合并或改名；每个特征只保留一行。</td></tr>
+<tr><td class="k">文件末尾有空行</td><td>Excel 导出留下的尾随空行。</td>
+    <td>删掉——空行会被算作一行数据。</td></tr>
+<tr><td class="k">“Uploaded dataset expired”</td><td>已超过两小时。</td>
+    <td>重新上传；超过 TTL 后服务端不会保留任何东西。</td></tr></tbody></table>
+
+<h2 id="jump9">第三部分 — 动手上传</h2>
+
+<h3 id="jump10">7. 打开面板并载入文件</h3>
+<figure class="fig">
+  <div class="frame"><img class="tall" src="fig-21-upload-panel.jpg" alt="fig-21-upload-panel"></div>
+  <figcaption>图 1 — <b>完整的上传弹窗</b>（在第 1 步点 <b>Upload Data</b> 后看到的全部内容），自上而下：
+  矩阵的 omics 层、两个文件选择（矩阵 + 可选临床表）、transform 选择、<b>Load example</b>、
+  两个 <b>Download … CSV</b> 链接，以及 <b>Upload &amp; use this dataset</b>。</figcaption>
+</figure>
+<ol class="steps">
+  <li>在第 1 步点 <b>Upload Data</b>。</li>
+  <li>选择与矩阵匹配的 <b>omics 层</b>（Expr / Meth / CNA / Prot / Phospho / Acetyl / Glyco / Ubi）。</li>
+  <li>选择 <b>矩阵文件</b>；可选地选择 <b>临床文件</b>。</li>
+  <li>设置 <b>transform</b>（见第 5 章）。</li>
+  <li>点 <b>Upload &amp; use this dataset</b>。几千行的文件解析只需一两秒。</li>
+</ol>
+<p>两个捷径值得知道：<b>Load example</b> 会把自带的 TCGA-KIRC 子集填入两个槽位，是看清期望格式最快的方式；
+<b>Download matrix CSV</b> / <b>Download clinical CSV</b> 把同样的文件给你下载，可以先用表格软件打开、照着改。</p>
+
+<h3 id="jump11">8. 检查解析结果</h3>
+<p>上传成功后面板关闭，数据集在第 1 步显示为已选中，向导跳到第 2 步。跑之前先确认三个数字：</p>
+<table>
+  <thead>
+  <tr><th>检查项</th><th>在哪里看</th><th>它说明什么</th></tr></thead>
+  <tbody>
+  <tr><td class="k">样本数</td><td>数据集行 / 第 2 步标题</td><td>识别出的矩阵列数——应等于你的样本数。</td></tr>
+  <tr><td class="k">特征识别</td><td>第 2 步基因框的补全</td><td>特征 id 被当作 id 解析，而不是当成数据。</td></tr>
+  <tr><td class="k">临床变量</td><td>第 3 步列表</td><td>临床表里哪些列变成了可用变量，各有几位患者带值。</td></tr>
+
+  </tbody></table>
+<p>样本数不对，就是分隔符或表头行的问题——直接重新上传，不要将就。第 3 步少了一个你预期的变量，说明那一列
+的有效值不够（要两个组各有足够样本，或者本身是连续范围）。</p>
+
+<h3 id="jump12">9. 提交，以及你能得到哪些页签</h3>
+<p>第 2、3 步与目录数据集完全一致：最多 50 个特征、10 个临床变量、500 个组合。然后点
+<b>Run OCEA Analysis</b>。</p>
+<table>
+  <thead>
+  <tr><th>页签</th><th>上传数据集上是否可用</th></tr></thead>
+  <tbody>
+  <tr><td>Bubble、Network、Boxplot、Profile、Association、ROC、GSEA、Pathview</td><td>可用</td></tr>
+  <tr><td>Survival、Forest</td><td>可用——前提是临床表里有时间 + 事件两列，且至少 10 位患者有事件</td></tr>
+  <tr><td>Heatmap、Sankey</td><td>可用——只要所选变量能分出两个可比组</td></tr>
+  <tr><td>Spatial、scRNA、3D Embedding</td><td>不可用——它们需要目录侧的结构（切片、细胞、预计算嵌入）</td></tr>
+
+  </tbody></table>
+
+<h2 id="jump13">第四部分 — 参考</h2>
+
+<h3 id="jump14">10. 上限与配额</h3>
+<table>
+  <thead>
+  <tr><th>限制项</th><th>数值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td class="k">特征（行）</td><td>5,000</td><td>内存保护；再多分析也不会更好。</td></tr>
+  <tr><td class="k">样本（列）</td><td>2,000</td><td>超过直接拒绝。</td></tr>
+  <tr><td class="k">样本（下限）</td><td>10</td><td>中位数切分与 z-score 签名需要。</td></tr>
+  <tr><td class="k">总行数（矩阵 + 临床）</td><td>20,000</td><td>末尾空行也算。</td></tr>
+  <tr><td class="k">矩阵单元格</td><td>12,000,000</td><td>约 5,000 × 2,000 略加余量。</td></tr>
+  <tr><td class="k">单次分析的特征数</td><td>50</td><td>上传后与目录数据集一致。</td></tr>
+  <tr><td class="k">单次分析的临床变量数</td><td>10</td><td>同上。</td></tr>
+  <tr><td class="k">上传频率</td><td>每分钟有限制</td><td>超限会返回「try again in Ns」。</td></tr>
+
+  </tbody></table>
+
+<h3 id="jump15">11. 隐私与数据生命周期</h3>
+<ul>
+  <li>上传的矩阵会写成一个临时 SQLite 数据集，<b>上传两小时后删除</b>——与分析结果的保留时间一致。</li>
+  <li>删除是惰性的：下次有人上传或提交任务时才真正清理，所以过期数据集会在下一次操作时消失。超过 TTL
+  不会有任何残留。</li>
+  <li>结果同样只在内存里保留两小时；服务重启即清空（重跑即可）。</li>
+  <li>不要上传可识别患者身份的数据——你提交的 id 会原样用作结果里的样本名。</li>
+</ul>
+
+<h3 id="jump16">12. 新手最常问的问题</h3>
+<h4>必须上传临床表吗？</h4>
+<p>不是必须，但没有它就失去所有临床比较：分析至少需要一个变量来对照。只有矩阵的上传仍可跑表达层面的汇总，
+但不会产生富集面板。</p>
+<h4>能上传单细胞或空间数据吗？</h4>
+<p>不能走这个面板。那类格式需要坐标 / 细胞 id，只有 Integrative Hub 的目录数据集支持。</p>
+<h4>我的样本 id 带 <code>-01A-01R</code> 后缀，要去掉吗？</h4>
+<p>要就去<b>两个文件里都去</b>。格式本身不重要，一致性才重要——关联是精确字符串匹配。</p>
+<h4>为什么我的基因不见了？</h4>
+<p>要么矩阵里没有它，要么拼写与补全期望的不一致。用第 2 步的 <b>Gene Not Found?</b> 把别名映射到你上传里
+实际使用的 id。</p>
+<h4>明天的分析能复用一个上传吗？</h4>
+<p>不能——重新上传。按设计，会话之间不保存任何东西。</p>
+
+<h3 id="jump17">13. 一页检查清单</h3>
+<table>
+  <thead>
+  <tr><th>上传之前</th><th>上传之后</th></tr></thead>
+  <tbody>
+  <tr><td>
+    ☐ 每行一个特征、每列一个样本<br>
+    ☐ 特征 id 唯一、样本 id 唯一<br>
+    ☐ 矩阵正文只有数字<br>
+    ☐ ≥ 10 个样本、≤ 2,000 个样本、≤ 5,000 个特征<br>
+    ☐ 临床 id 与矩阵样本 id 完全一致<br>
+    ☐ 选好 transform（原始计数取 log2，已 transform 选 none）
+  </td><td>
+    ☐ 显示的样本数 = 你的样本数<br>
+    ☐ 基因补全能列出你的特征 id<br>
+    ☐ 第 3 步出现临床变量且患者数合理<br>
+    ☐ 生存需要「事件列 + 时间列」两列<br>
+    ☐ 先跑，先看 <b>Bubble</b>，再挑一行看 <b>Boxplot</b><br>
+    ☐ 在两小时 TTL 到期前导出你需要的图
+  </td></tr>
+
+  </tbody></table>
+
+<div class="footer-note">
+  MetaDataScope · 上传手册 · 版本 2026.10 · 上限与报错信息与 <code>backend/services/upload_ocea.py</code> 一致；
+  同样内容在 <b>/docs/analysis</b>（第 27 章）与分析页面使用手册里有摘要。
+</div>
+
+</body>
+</html>

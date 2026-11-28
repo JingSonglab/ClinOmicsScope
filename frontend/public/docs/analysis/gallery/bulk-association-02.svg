@@ -1,0 +1,823 @@
+<svg style="background:#ffffff" width="1110" height="478" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 1110 478">
+<rect width="1110" height="478" x="0" y="0" fill="none"></rect>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6.5" transform="matrix(0,-1,1,0,74.1,198)" fill="#000">Features</text>
+<path d="M140.5 386L140.5 10" fill="none" stroke="#000" stroke-linecap="round" class="zr29-cls-224"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6.5" transform="translate(591 432)" fill="#000">Features</text>
+<path d="M140 386.5L1042 386.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linecap="round" class="zr29-cls-224"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(132 365.1111)" fill="#000">SLC2A1</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(132 323.3333)" fill="#000">VEGFA</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(132 281.5556)" fill="#000">CA9</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(132 239.7778)" fill="#000">EPAS1</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(132 198)" fill="#000">EGFR</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(132 156.2222)" fill="#000">PDCD1</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(132 114.4444)" fill="#000">CD274</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(132 72.6667)" fill="#000">HIF1A</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(132 30.8889)" fill="#000">VHL</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6.5" transform="translate(190.1111 394)" fill="#000">SLC2A1</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6.5" transform="translate(290.3333 394)" fill="#000">VEGFA</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6.5" transform="translate(390.5556 394)" fill="#000">CA9</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6.5" transform="translate(490.7778 394)" fill="#000">EPAS1</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6.5" transform="translate(591 394)" fill="#000">EGFR</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6.5" transform="translate(691.2222 394)" fill="#000">PDCD1</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6.5" transform="translate(791.4444 394)" fill="#000">CD274</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6.5" transform="translate(891.6667 394)" fill="#000">HIF1A</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6.5" transform="translate(991.8889 394)" fill="#000">VHL</text>
+<path d="M139.75 343.9722l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(230,159,0)" stroke="#fff" class="zr29-cls-225"></path>
+<path d="M239.9722 343.9722l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(239,206,132)" stroke="#fff" class="zr29-cls-226"></path>
+<path d="M340.1944 343.9722l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(239,205,129)" stroke="#fff" class="zr29-cls-227"></path>
+<path d="M440.4167 343.9722l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(243,224,183)" stroke="#fff" class="zr29-cls-228"></path>
+<path d="M540.6389 343.9722l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(239,207,136)" stroke="#fff" class="zr29-cls-229"></path>
+<path d="M640.8611 343.9722l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(245,235,214)" stroke="#fff" class="zr29-cls-230"></path>
+<path d="M741.0833 343.9722l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(236,241,244)" stroke="#fff" class="zr29-cls-231"></path>
+<path d="M841.3056 343.9722l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(210,227,237)" stroke="#fff" class="zr29-cls-232"></path>
+<path d="M941.5278 343.9722l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(171,206,226)" stroke="#fff" class="zr29-cls-233"></path>
+<path d="M139.75 302.1944l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(239,206,132)" stroke="#fff" class="zr29-cls-226"></path>
+<path d="M239.9722 302.1944l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(230,159,0)" stroke="#fff" class="zr29-cls-225"></path>
+<path d="M340.1944 302.1944l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(239,203,124)" stroke="#fff" class="zr29-cls-234"></path>
+<path d="M440.4167 302.1944l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(239,203,125)" stroke="#fff" class="zr29-cls-235"></path>
+<path d="M540.6389 302.1944l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(240,213,152)" stroke="#fff" class="zr29-cls-236"></path>
+<path d="M640.8611 302.1944l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(244,231,201)" stroke="#fff" class="zr29-cls-237"></path>
+<path d="M741.0833 302.1944l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(246,241,229)" stroke="#fff" class="zr29-cls-238"></path>
+<path d="M841.3056 302.1944l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(173,207,226)" stroke="#fff" class="zr29-cls-239"></path>
+<path d="M941.5278 302.1944l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(227,236,241)" stroke="#fff" class="zr29-cls-240"></path>
+<path d="M139.75 260.4167l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(239,205,129)" stroke="#fff" class="zr29-cls-227"></path>
+<path d="M239.9722 260.4167l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(239,203,124)" stroke="#fff" class="zr29-cls-234"></path>
+<path d="M340.1944 260.4167l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(230,159,0)" stroke="#fff" class="zr29-cls-225"></path>
+<path d="M440.4167 260.4167l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(243,225,186)" stroke="#fff" class="zr29-cls-241"></path>
+<path d="M540.6389 260.4167l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(243,228,193)" stroke="#fff" class="zr29-cls-242"></path>
+<path d="M640.8611 260.4167l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(243,224,183)" stroke="#fff" class="zr29-cls-228"></path>
+<path d="M741.0833 260.4167l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(213,229,237)" stroke="#fff" class="zr29-cls-243"></path>
+<path d="M841.3056 260.4167l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(138,188,217)" stroke="#fff" class="zr29-cls-244"></path>
+<path d="M941.5278 260.4167l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(144,191,218)" stroke="#fff" class="zr29-cls-245"></path>
+<path d="M139.75 218.6389l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(243,224,183)" stroke="#fff" class="zr29-cls-228"></path>
+<path d="M239.9722 218.6389l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(239,203,125)" stroke="#fff" class="zr29-cls-235"></path>
+<path d="M340.1944 218.6389l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(243,225,186)" stroke="#fff" class="zr29-cls-241"></path>
+<path d="M440.4167 218.6389l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(230,159,0)" stroke="#fff" class="zr29-cls-225"></path>
+<path d="M540.6389 218.6389l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(240,209,141)" stroke="#fff" class="zr29-cls-246"></path>
+<path d="M640.8611 218.6389l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(224,235,241)" stroke="#fff" class="zr29-cls-247"></path>
+<path d="M741.0833 218.6389l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(244,233,208)" stroke="#fff" class="zr29-cls-248"></path>
+<path d="M841.3056 218.6389l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(244,231,202)" stroke="#fff" class="zr29-cls-249"></path>
+<path d="M941.5278 218.6389l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(245,235,213)" stroke="#fff" class="zr29-cls-250"></path>
+<path d="M139.75 176.8611l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(239,207,136)" stroke="#fff" class="zr29-cls-229"></path>
+<path d="M239.9722 176.8611l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(240,213,152)" stroke="#fff" class="zr29-cls-236"></path>
+<path d="M340.1944 176.8611l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(243,228,193)" stroke="#fff" class="zr29-cls-242"></path>
+<path d="M440.4167 176.8611l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(240,209,141)" stroke="#fff" class="zr29-cls-246"></path>
+<path d="M540.6389 176.8611l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(230,159,0)" stroke="#fff" class="zr29-cls-225"></path>
+<path d="M640.8611 176.8611l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(246,242,233)" stroke="#fff" class="zr29-cls-231"></path>
+<path d="M741.0833 176.8611l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(241,215,157)" stroke="#fff" class="zr29-cls-251"></path>
+<path d="M841.3056 176.8611l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(245,237,220)" stroke="#fff" class="zr29-cls-252"></path>
+<path d="M941.5278 176.8611l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(245,237,219)" stroke="#fff" class="zr29-cls-253"></path>
+<path d="M139.75 135.0833l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(245,235,214)" stroke="#fff" class="zr29-cls-230"></path>
+<path d="M239.9722 135.0833l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(244,231,201)" stroke="#fff" class="zr29-cls-237"></path>
+<path d="M340.1944 135.0833l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(243,224,183)" stroke="#fff" class="zr29-cls-228"></path>
+<path d="M440.4167 135.0833l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(224,235,241)" stroke="#fff" class="zr29-cls-247"></path>
+<path d="M540.6389 135.0833l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(246,242,233)" stroke="#fff" class="zr29-cls-231"></path>
+<path d="M640.8611 135.0833l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(230,159,0)" stroke="#fff" class="zr29-cls-225"></path>
+<path d="M741.0833 135.0833l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(244,234,211)" stroke="#fff" class="zr29-cls-254"></path>
+<path d="M841.3056 135.0833l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(168,205,225)" stroke="#fff" class="zr29-cls-255"></path>
+<path d="M941.5278 135.0833l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(211,227,237)" stroke="#fff" class="zr29-cls-256"></path>
+<path d="M139.75 93.3056l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(236,241,244)" stroke="#fff" class="zr29-cls-231"></path>
+<path d="M239.9722 93.3056l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(246,241,229)" stroke="#fff" class="zr29-cls-238"></path>
+<path d="M340.1944 93.3056l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(213,229,237)" stroke="#fff" class="zr29-cls-243"></path>
+<path d="M440.4167 93.3056l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(244,233,208)" stroke="#fff" class="zr29-cls-248"></path>
+<path d="M540.6389 93.3056l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(241,215,157)" stroke="#fff" class="zr29-cls-251"></path>
+<path d="M640.8611 93.3056l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(244,234,211)" stroke="#fff" class="zr29-cls-254"></path>
+<path d="M741.0833 93.3056l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(230,159,0)" stroke="#fff" class="zr29-cls-225"></path>
+<path d="M841.3056 93.3056l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(242,220,170)" stroke="#fff" class="zr29-cls-257"></path>
+<path d="M941.5278 93.3056l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(240,210,143)" stroke="#fff" class="zr29-cls-258"></path>
+<path d="M139.75 51.5278l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(210,227,237)" stroke="#fff" class="zr29-cls-232"></path>
+<path d="M239.9722 51.5278l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(173,207,226)" stroke="#fff" class="zr29-cls-239"></path>
+<path d="M340.1944 51.5278l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(138,188,217)" stroke="#fff" class="zr29-cls-244"></path>
+<path d="M440.4167 51.5278l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(244,231,202)" stroke="#fff" class="zr29-cls-249"></path>
+<path d="M540.6389 51.5278l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(245,237,220)" stroke="#fff" class="zr29-cls-252"></path>
+<path d="M640.8611 51.5278l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(168,205,225)" stroke="#fff" class="zr29-cls-255"></path>
+<path d="M741.0833 51.5278l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(242,220,170)" stroke="#fff" class="zr29-cls-257"></path>
+<path d="M841.3056 51.5278l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(230,159,0)" stroke="#fff" class="zr29-cls-225"></path>
+<path d="M941.5278 51.5278l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(237,194,99)" stroke="#fff" class="zr29-cls-259"></path>
+<path d="M139.75 9.75l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(171,206,226)" stroke="#fff" class="zr29-cls-233"></path>
+<path d="M239.9722 9.75l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(227,236,241)" stroke="#fff" class="zr29-cls-240"></path>
+<path d="M340.1944 9.75l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(144,191,218)" stroke="#fff" class="zr29-cls-245"></path>
+<path d="M440.4167 9.75l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(245,235,213)" stroke="#fff" class="zr29-cls-250"></path>
+<path d="M540.6389 9.75l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(245,237,219)" stroke="#fff" class="zr29-cls-253"></path>
+<path d="M640.8611 9.75l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(211,227,237)" stroke="#fff" class="zr29-cls-256"></path>
+<path d="M741.0833 9.75l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(240,210,143)" stroke="#fff" class="zr29-cls-258"></path>
+<path d="M841.3056 9.75l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(237,194,99)" stroke="#fff" class="zr29-cls-259"></path>
+<path d="M941.5278 9.75l100.7222 0l0 42.2778l-100.7222 0Z" fill="rgb(230,159,0)" stroke="#fff" class="zr29-cls-225"></path>
+<path d="M-10 -12l20 0l0 24l-20 0Z" transform="translate(190.1111 365.1111)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(190.1111 365.1111)" fill="#000">1.00</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(190.1111 365.1111)" fill="#000">****</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(290.3333 365.1111)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(290.3333 365.1111)" fill="#000">0.47</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(290.3333 365.1111)" fill="#000">****</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(390.5556 365.1111)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(390.5556 365.1111)" fill="#000">0.48</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(390.5556 365.1111)" fill="#000">****</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(490.7778 365.1111)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(490.7778 365.1111)" fill="#000">0.26</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(490.7778 365.1111)" fill="#000">****</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(591 365.1111)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(591 365.1111)" fill="#000">0.45</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(591 365.1111)" fill="#000">****</text>
+<path d="M-9 -12l18 0l0 24l-18 0Z" transform="translate(691.2222 365.1111)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(691.2222 365.1111)" fill="#000">0.14</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(691.2222 365.1111)" fill="#000">***</text>
+<path d="M-13 -12l26 0l0 24l-26 0Z" transform="translate(791.4444 365.1111)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(791.4444 365.1111)" fill="#000">-0.05</text>
+<path d="M-11.5 -12l23 0l0 24l-23 0Z" transform="translate(891.6667 365.1111)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(891.6667 365.1111)" fill="#000">-0.15</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(891.6667 365.1111)" fill="#000">***</text>
+<path d="M-12 -12l24 0l0 24l-24 0Z" transform="translate(991.8889 365.1111)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(991.8889 365.1111)" fill="#000">-0.31</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(991.8889 365.1111)" fill="#000">****</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(190.1111 323.3333)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(190.1111 323.3333)" fill="#000">0.47</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(190.1111 323.3333)" fill="#000">****</text>
+<path d="M-10 -12l20 0l0 24l-20 0Z" transform="translate(290.3333 323.3333)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(290.3333 323.3333)" fill="#000">1.00</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(290.3333 323.3333)" fill="#000">****</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(390.5556 323.3333)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(390.5556 323.3333)" fill="#000">0.50</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(390.5556 323.3333)" fill="#000">****</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(490.7778 323.3333)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(490.7778 323.3333)" fill="#000">0.50</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(490.7778 323.3333)" fill="#000">****</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(591 323.3333)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(591 323.3333)" fill="#000">0.38</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(591 323.3333)" fill="#000">****</text>
+<path d="M-10 -12l20 0l0 24l-20 0Z" transform="translate(691.2222 323.3333)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(691.2222 323.3333)" fill="#000">0.19</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(691.2222 323.3333)" fill="#000">****</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(791.4444 323.3333)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(791.4444 323.3333)" fill="#000">0.07</text>
+<path d="M-13 -12l26 0l0 24l-26 0Z" transform="translate(891.6667 323.3333)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(891.6667 323.3333)" fill="#000">-0.30</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(891.6667 323.3333)" fill="#000">****</text>
+<path d="M-13 -12l26 0l0 24l-26 0Z" transform="translate(991.8889 323.3333)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(991.8889 323.3333)" fill="#000">-0.08</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(991.8889 323.3333)" fill="#000">*</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(190.1111 281.5556)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(190.1111 281.5556)" fill="#000">0.48</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(190.1111 281.5556)" fill="#000">****</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(290.3333 281.5556)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(290.3333 281.5556)" fill="#000">0.50</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(290.3333 281.5556)" fill="#000">****</text>
+<path d="M-10 -12l20 0l0 24l-20 0Z" transform="translate(390.5556 281.5556)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(390.5556 281.5556)" fill="#000">1.00</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(390.5556 281.5556)" fill="#000">****</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(490.7778 281.5556)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(490.7778 281.5556)" fill="#000">0.25</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(490.7778 281.5556)" fill="#000">****</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(591 281.5556)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(591 281.5556)" fill="#000">0.22</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(591 281.5556)" fill="#000">****</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(691.2222 281.5556)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(691.2222 281.5556)" fill="#000">0.26</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(691.2222 281.5556)" fill="#000">****</text>
+<path d="M-11.5 -12l23 0l0 24l-23 0Z" transform="translate(791.4444 281.5556)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(791.4444 281.5556)" fill="#000">-0.14</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(791.4444 281.5556)" fill="#000">***</text>
+<path d="M-13 -12l26 0l0 24l-26 0Z" transform="translate(891.6667 281.5556)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(891.6667 281.5556)" fill="#000">-0.44</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(891.6667 281.5556)" fill="#000">****</text>
+<path d="M-13 -12l26 0l0 24l-26 0Z" transform="translate(991.8889 281.5556)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(991.8889 281.5556)" fill="#000">-0.42</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(991.8889 281.5556)" fill="#000">****</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(190.1111 239.7778)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(190.1111 239.7778)" fill="#000">0.26</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(190.1111 239.7778)" fill="#000">****</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(290.3333 239.7778)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(290.3333 239.7778)" fill="#000">0.50</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(290.3333 239.7778)" fill="#000">****</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(390.5556 239.7778)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(390.5556 239.7778)" fill="#000">0.25</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(390.5556 239.7778)" fill="#000">****</text>
+<path d="M-10 -12l20 0l0 24l-20 0Z" transform="translate(490.7778 239.7778)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(490.7778 239.7778)" fill="#000">1.00</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(490.7778 239.7778)" fill="#000">****</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(591 239.7778)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(591 239.7778)" fill="#000">0.43</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(591 239.7778)" fill="#000">****</text>
+<path d="M-13 -12l26 0l0 24l-26 0Z" transform="translate(691.2222 239.7778)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(691.2222 239.7778)" fill="#000">-0.09</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(691.2222 239.7778)" fill="#000">*</text>
+<path d="M-10 -12l20 0l0 24l-20 0Z" transform="translate(791.4444 239.7778)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(791.4444 239.7778)" fill="#000">0.16</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(791.4444 239.7778)" fill="#000">****</text>
+<path d="M-10 -12l20 0l0 24l-20 0Z" transform="translate(891.6667 239.7778)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(891.6667 239.7778)" fill="#000">0.18</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(891.6667 239.7778)" fill="#000">****</text>
+<path d="M-9 -12l18 0l0 24l-18 0Z" transform="translate(991.8889 239.7778)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(991.8889 239.7778)" fill="#000">0.14</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(991.8889 239.7778)" fill="#000">***</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(190.1111 198)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(190.1111 198)" fill="#000">0.45</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(190.1111 198)" fill="#000">****</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(290.3333 198)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(290.3333 198)" fill="#000">0.38</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(290.3333 198)" fill="#000">****</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(390.5556 198)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(390.5556 198)" fill="#000">0.22</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(390.5556 198)" fill="#000">****</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(490.7778 198)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(490.7778 198)" fill="#000">0.43</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(490.7778 198)" fill="#000">****</text>
+<path d="M-10 -12l20 0l0 24l-20 0Z" transform="translate(591 198)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(591 198)" fill="#000">1.00</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(591 198)" fill="#000">****</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(691.2222 198)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(691.2222 198)" fill="#000">0.06</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(791.4444 198)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(791.4444 198)" fill="#000">0.36</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(791.4444 198)" fill="#000">****</text>
+<path d="M-8 -12l16 0l0 24l-16 0Z" transform="translate(891.6667 198)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(891.6667 198)" fill="#000">0.11</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(891.6667 198)" fill="#000">**</text>
+<path d="M-8 -12l16 0l0 24l-16 0Z" transform="translate(991.8889 198)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(991.8889 198)" fill="#000">0.11</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(991.8889 198)" fill="#000">**</text>
+<path d="M-9 -12l18 0l0 24l-18 0Z" transform="translate(190.1111 156.2222)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(190.1111 156.2222)" fill="#000">0.14</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(190.1111 156.2222)" fill="#000">***</text>
+<path d="M-10 -12l20 0l0 24l-20 0Z" transform="translate(290.3333 156.2222)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(290.3333 156.2222)" fill="#000">0.19</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(290.3333 156.2222)" fill="#000">****</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(390.5556 156.2222)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(390.5556 156.2222)" fill="#000">0.26</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(390.5556 156.2222)" fill="#000">****</text>
+<path d="M-13 -12l26 0l0 24l-26 0Z" transform="translate(490.7778 156.2222)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(490.7778 156.2222)" fill="#000">-0.09</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(490.7778 156.2222)" fill="#000">*</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(591 156.2222)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(591 156.2222)" fill="#000">0.06</text>
+<path d="M-10 -12l20 0l0 24l-20 0Z" transform="translate(691.2222 156.2222)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(691.2222 156.2222)" fill="#000">1.00</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(691.2222 156.2222)" fill="#000">****</text>
+<path d="M-9 -12l18 0l0 24l-18 0Z" transform="translate(791.4444 156.2222)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(791.4444 156.2222)" fill="#000">0.15</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(791.4444 156.2222)" fill="#000">***</text>
+<path d="M-13 -12l26 0l0 24l-26 0Z" transform="translate(891.6667 156.2222)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(891.6667 156.2222)" fill="#000">-0.32</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(891.6667 156.2222)" fill="#000">****</text>
+<path d="M-11.5 -12l23 0l0 24l-23 0Z" transform="translate(991.8889 156.2222)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(991.8889 156.2222)" fill="#000">-0.15</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(991.8889 156.2222)" fill="#000">***</text>
+<path d="M-13 -12l26 0l0 24l-26 0Z" transform="translate(190.1111 114.4444)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(190.1111 114.4444)" fill="#000">-0.05</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(290.3333 114.4444)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(290.3333 114.4444)" fill="#000">0.07</text>
+<path d="M-11.5 -12l23 0l0 24l-23 0Z" transform="translate(390.5556 114.4444)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(390.5556 114.4444)" fill="#000">-0.14</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(390.5556 114.4444)" fill="#000">***</text>
+<path d="M-10 -12l20 0l0 24l-20 0Z" transform="translate(490.7778 114.4444)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(490.7778 114.4444)" fill="#000">0.16</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(490.7778 114.4444)" fill="#000">****</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(591 114.4444)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(591 114.4444)" fill="#000">0.36</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(591 114.4444)" fill="#000">****</text>
+<path d="M-9 -12l18 0l0 24l-18 0Z" transform="translate(691.2222 114.4444)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(691.2222 114.4444)" fill="#000">0.15</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(691.2222 114.4444)" fill="#000">***</text>
+<path d="M-10 -12l20 0l0 24l-20 0Z" transform="translate(791.4444 114.4444)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(791.4444 114.4444)" fill="#000">1.00</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(791.4444 114.4444)" fill="#000">****</text>
+<path d="M-10 -12l20 0l0 24l-20 0Z" transform="translate(891.6667 114.4444)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(891.6667 114.4444)" fill="#000">0.31</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(891.6667 114.4444)" fill="#000">****</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(991.8889 114.4444)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(991.8889 114.4444)" fill="#000">0.42</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(991.8889 114.4444)" fill="#000">****</text>
+<path d="M-11.5 -12l23 0l0 24l-23 0Z" transform="translate(190.1111 72.6667)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(190.1111 72.6667)" fill="#000">-0.15</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(190.1111 72.6667)" fill="#000">***</text>
+<path d="M-13 -12l26 0l0 24l-26 0Z" transform="translate(290.3333 72.6667)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(290.3333 72.6667)" fill="#000">-0.30</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(290.3333 72.6667)" fill="#000">****</text>
+<path d="M-13 -12l26 0l0 24l-26 0Z" transform="translate(390.5556 72.6667)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(390.5556 72.6667)" fill="#000">-0.44</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(390.5556 72.6667)" fill="#000">****</text>
+<path d="M-10 -12l20 0l0 24l-20 0Z" transform="translate(490.7778 72.6667)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(490.7778 72.6667)" fill="#000">0.18</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(490.7778 72.6667)" fill="#000">****</text>
+<path d="M-8 -12l16 0l0 24l-16 0Z" transform="translate(591 72.6667)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(591 72.6667)" fill="#000">0.11</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(591 72.6667)" fill="#000">**</text>
+<path d="M-13 -12l26 0l0 24l-26 0Z" transform="translate(691.2222 72.6667)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(691.2222 72.6667)" fill="#000">-0.32</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(691.2222 72.6667)" fill="#000">****</text>
+<path d="M-10 -12l20 0l0 24l-20 0Z" transform="translate(791.4444 72.6667)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(791.4444 72.6667)" fill="#000">0.31</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(791.4444 72.6667)" fill="#000">****</text>
+<path d="M-10 -12l20 0l0 24l-20 0Z" transform="translate(891.6667 72.6667)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(891.6667 72.6667)" fill="#000">1.00</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(891.6667 72.6667)" fill="#000">****</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(991.8889 72.6667)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(991.8889 72.6667)" fill="#000">0.60</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(991.8889 72.6667)" fill="#000">****</text>
+<path d="M-12 -12l24 0l0 24l-24 0Z" transform="translate(190.1111 30.8889)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(190.1111 30.8889)" fill="#000">-0.31</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(190.1111 30.8889)" fill="#000">****</text>
+<path d="M-13 -12l26 0l0 24l-26 0Z" transform="translate(290.3333 30.8889)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(290.3333 30.8889)" fill="#000">-0.08</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(290.3333 30.8889)" fill="#000">*</text>
+<path d="M-13 -12l26 0l0 24l-26 0Z" transform="translate(390.5556 30.8889)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(390.5556 30.8889)" fill="#000">-0.42</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(390.5556 30.8889)" fill="#000">****</text>
+<path d="M-9 -12l18 0l0 24l-18 0Z" transform="translate(490.7778 30.8889)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(490.7778 30.8889)" fill="#000">0.14</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(490.7778 30.8889)" fill="#000">***</text>
+<path d="M-8 -12l16 0l0 24l-16 0Z" transform="translate(591 30.8889)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(591 30.8889)" fill="#000">0.11</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(591 30.8889)" fill="#000">**</text>
+<path d="M-11.5 -12l23 0l0 24l-23 0Z" transform="translate(691.2222 30.8889)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(691.2222 30.8889)" fill="#000">-0.15</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(691.2222 30.8889)" fill="#000">***</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(791.4444 30.8889)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(791.4444 30.8889)" fill="#000">0.42</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(791.4444 30.8889)" fill="#000">****</text>
+<path d="M-10.5 -12l21 0l0 24l-21 0Z" transform="translate(891.6667 30.8889)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(891.6667 30.8889)" fill="#000">0.60</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(891.6667 30.8889)" fill="#000">****</text>
+<path d="M-10 -12l20 0l0 24l-20 0Z" transform="translate(991.8889 30.8889)" fill="none" class="zr29-cls-260"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6" transform="translate(991.8889 30.8889)" fill="#000">1.00</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:10px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6" transform="translate(991.8889 30.8889)" fill="#000">****</text>
+<path d="M0 0l902 0l0 16l-902 0Z" transform="matrix(1,0,0,-1,142.8,476.5)" fill="rgb(0,0,0)" fill-opacity="0" class="zr29-cls-224"></path>
+<path d="M-17.2 -177l74.6 0l0 214l-74.6 0Z" transform="translate(1048.6 185)" fill="rgb(0,0,0)" fill-opacity="0" stroke="#cfd2d7" stroke-width="0" class="zr29-cls-224"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" x="20.4" transform="translate(1048.6 185)" fill="#54555a">-1.0</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" x="20.4" y="-140" transform="translate(1048.6 185)" fill="#54555a">1.0</text>
+<g clip-path="url(#zr29-c0)">
+<polygon points="0 0 12 0 12 140 0 140" transform="matrix(1,0,0,-1,1048.6,185)" fill="url(#zr29-g0)" class="zr29-cls-262"></polygon>
+<polygon points="0 0 12 0 12 140 0 140" transform="matrix(1,0,0,-1,1048.6,185)" fill="url(#zr29-g1)" class="zr29-cls-263"></polygon>
+</g>
+<path d="M7.2 0A1.7379 1.7379 0 0 1 5.4621 1.7379L-5.4621 1.7379A1.7379 1.7379 0 0 1 -7.2 0L-7.2 0A1.7379 1.7379 0 0 1 -5.4621 -1.7379L5.4621 -1.7379A1.7379 1.7379 0 0 1 7.2 0Z" transform="matrix(1,0,0,-1,1054.6,185)" fill="rgb(0,114,178)" stroke="#fff" stroke-width="2" paint-order="stroke" class="zr29-cls-264"></path>
+<path d="M7.2 0A1.7379 1.7379 0 0 1 5.4621 1.7379L-5.4621 1.7379A1.7379 1.7379 0 0 1 -7.2 0L-7.2 0A1.7379 1.7379 0 0 1 -5.4621 -1.7379L5.4621 -1.7379A1.7379 1.7379 0 0 1 7.2 0Z" transform="matrix(1,0,0,-1,1054.6,45)" fill="rgb(230,159,0)" stroke="#fff" stroke-width="2" paint-order="stroke" class="zr29-cls-265"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" x="6" y="16" transform="translate(1048.6 185)" fill="#54555a">-1</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" x="6" y="-156" transform="translate(1048.6 185)" fill="#54555a">1</text>
+<path d="M0 0l902 0l0 16l-902 0Z" transform="matrix(1,0,0,-1,142.8,476.5)" fill="none" class="zr29-cls-266"></path>
+<path d="M0 0l902 0l0 16l-902 0Z" transform="matrix(1,0,0,-1,142.8,476.5)" fill="rgb(135,175,255)" fill-opacity="0.2" class="zr29-cls-224"></path>
+<path d="M0.5 0.5l901 0l0 15l-901 0Z" transform="matrix(1,0,0,-1,142.8,476.5)" fill="rgb(0,0,0)" fill-opacity="0" stroke="#e0e4f2" class="zr29-cls-224"></path>
+<path d="M0 15.5L902 15.5L902 20.5A2 2 0 0 1 900 22.5L2 22.5A2 2 0 0 1 0 20.5L0 15.5Z" transform="matrix(1,0,0,-1,142.8,476.5)" fill="#8292cc" fill-opacity="0.5" class="zr29-cls-224"></path>
+<path d="M-2.2408 -1.6796C-1.8674 -1.6796 -1.6817 -1.4939 -1.6817 -1.1204L-1.6817 1.1204C-1.6817 1.4939 -1.8674 1.6796 -2.2408 1.6796C-2.6143 1.6796 -2.8 1.4939 -2.8 1.1204L-2.8 -1.1204C-2.8 -1.4939 -2.6143 -1.6796 -2.2408 -1.6796ZM0 -1.6796C0.3735 -1.6796 0.5592 -1.4939 0.5592 -1.1204L0.5592 1.1204C0.5592 1.4939 0.3735 1.6796 0 1.6796C-0.3735 1.6796 -0.5592 1.4939 -0.5592 1.1204L-0.5592 -1.1204C-0.5592 -1.4939 -0.3735 -1.6796 0 -1.6796ZM2.2408 -1.6796C2.6143 -1.6796 2.8 -1.4939 2.8 -1.1204L2.8 1.1204C2.8 1.4939 2.6143 1.6796 2.2408 1.6796C1.8674 1.6796 1.6817 1.4939 1.6817 1.1204L1.6817 -1.1204C1.6796 -1.4939 1.8674 -1.6796 2.2408 -1.6796Z" transform="matrix(1,0,0,-1,593.8,457.5)" fill="#fff" class="zr29-cls-224"></path>
+<path d="M0 1.628L0 2M0 0L0 0.375M-0.1 0.375L0.1 0.375A0.1 0.1 0 0 1 0.2 0.475L0.2 1.525A0.1 0.1 0 0 1 0.1 1.625L-0.1 1.625A0.1 0.1 0 0 1 -0.2 1.525L-0.2 0.475A0.1 0.1 0 0 1 -0.1 0.375Z" transform="matrix(8,0,0,-8,143.8,476.5)" fill="#fff" stroke="#c0c9e6" stroke-width="0.125" class="zr29-cls-267"></path>
+<path d="M0 1.628L0 2M0 0L0 0.375M-0.1 0.375L0.1 0.375A0.1 0.1 0 0 1 0.2 0.475L0.2 1.525A0.1 0.1 0 0 1 0.1 1.625L-0.1 1.625A0.1 0.1 0 0 1 -0.2 1.525L-0.2 0.475A0.1 0.1 0 0 1 -0.1 0.375Z" transform="matrix(8,0,0,-8,1043.8,476.5)" fill="#fff" stroke="#c0c9e6" stroke-width="0.125" class="zr29-cls-267"></path>
+<defs >
+<clipPath id="zr29-c0">
+<path d="M3 0L9 0A3 3 0 0 1 12 3L12 137A3 3 0 0 1 9 140L3 140A3 3 0 0 1 0 137L0 3A3 3 0 0 1 3 0Z" transform="matrix(1,0,0,-1,1048.6,185)" fill="#000" class="zr29-cls-261"></path>
+</clipPath>
+<linearGradient gradientUnits="objectBoundingBox" x1="0" y1="0" x2="0" y2="1" id="zr29-g0">
+<stop offset="0%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="1%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="2%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="3%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="4%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="5%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="6%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="7.000000000000001%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="8%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="9%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="10%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="11%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="12%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="13%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="14.000000000000002%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="15%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="16%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="17%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="18%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="19%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="20%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="21%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="22%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="23%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="24%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="25%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="26%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="27%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="28.000000000000004%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="28.999999999999996%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="30%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="31%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="32%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="33%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="34%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="35%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="36%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="37%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="38%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="39%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="40%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="41%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="42%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="43%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="44%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="45%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="46%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="47%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="48%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="49%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="50%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="51%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="52%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="53%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="54%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="55.00000000000001%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="56.00000000000001%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="56.99999999999999%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="57.99999999999999%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="59%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="60%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="61%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="62%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="63%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="64%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="65%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="66%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="67%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="68%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="69%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="70%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="71%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="72%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="73%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="74%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="75%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="76%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="77%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="78%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="79%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="80%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="81%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="82%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="83%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="84%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="85%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="86%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="87%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="88%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="89%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="90%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="91%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="92%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="93%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="94%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="95%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="96%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="97%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="98%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="99%" stop-color="rgb(207,210,215)"></stop>
+<stop offset="100%" stop-color="rgb(207,210,215)"></stop>
+</linearGradient>
+<linearGradient gradientUnits="objectBoundingBox" x1="0" y1="0" x2="0" y2="1" id="zr29-g1">
+<stop offset="0%" stop-color="rgb(0,114,178)"></stop>
+<stop offset="1%" stop-color="rgb(5,117,179)"></stop>
+<stop offset="2%" stop-color="rgb(10,119,181)"></stop>
+<stop offset="3%" stop-color="rgb(15,122,182)"></stop>
+<stop offset="4%" stop-color="rgb(20,125,184)"></stop>
+<stop offset="5%" stop-color="rgb(25,127,185)"></stop>
+<stop offset="6%" stop-color="rgb(30,130,186)"></stop>
+<stop offset="7.000000000000001%" stop-color="rgb(35,133,188)"></stop>
+<stop offset="8%" stop-color="rgb(40,135,189)"></stop>
+<stop offset="9%" stop-color="rgb(44,138,190)"></stop>
+<stop offset="10%" stop-color="rgb(49,141,192)"></stop>
+<stop offset="11%" stop-color="rgb(54,143,193)"></stop>
+<stop offset="12%" stop-color="rgb(59,146,195)"></stop>
+<stop offset="13%" stop-color="rgb(64,149,196)"></stop>
+<stop offset="14.000000000000002%" stop-color="rgb(69,151,197)"></stop>
+<stop offset="15%" stop-color="rgb(74,154,199)"></stop>
+<stop offset="16%" stop-color="rgb(79,157,200)"></stop>
+<stop offset="17%" stop-color="rgb(84,159,201)"></stop>
+<stop offset="18%" stop-color="rgb(89,162,203)"></stop>
+<stop offset="19%" stop-color="rgb(94,165,204)"></stop>
+<stop offset="20%" stop-color="rgb(99,167,206)"></stop>
+<stop offset="21%" stop-color="rgb(104,170,207)"></stop>
+<stop offset="22%" stop-color="rgb(109,173,208)"></stop>
+<stop offset="23%" stop-color="rgb(114,175,210)"></stop>
+<stop offset="24%" stop-color="rgb(119,178,211)"></stop>
+<stop offset="25%" stop-color="rgb(124,181,213)"></stop>
+<stop offset="26%" stop-color="rgb(128,183,214)"></stop>
+<stop offset="27%" stop-color="rgb(133,186,215)"></stop>
+<stop offset="28.000000000000004%" stop-color="rgb(138,188,217)"></stop>
+<stop offset="28.999999999999996%" stop-color="rgb(143,191,218)"></stop>
+<stop offset="30%" stop-color="rgb(148,194,219)"></stop>
+<stop offset="31%" stop-color="rgb(153,196,221)"></stop>
+<stop offset="32%" stop-color="rgb(158,199,222)"></stop>
+<stop offset="33%" stop-color="rgb(163,202,224)"></stop>
+<stop offset="34%" stop-color="rgb(168,204,225)"></stop>
+<stop offset="35%" stop-color="rgb(173,207,226)"></stop>
+<stop offset="36%" stop-color="rgb(178,210,228)"></stop>
+<stop offset="37%" stop-color="rgb(183,212,229)"></stop>
+<stop offset="38%" stop-color="rgb(188,215,230)"></stop>
+<stop offset="39%" stop-color="rgb(193,218,232)"></stop>
+<stop offset="40%" stop-color="rgb(198,220,233)"></stop>
+<stop offset="41%" stop-color="rgb(203,223,235)"></stop>
+<stop offset="42%" stop-color="rgb(207,226,236)"></stop>
+<stop offset="43%" stop-color="rgb(212,228,237)"></stop>
+<stop offset="44%" stop-color="rgb(217,231,239)"></stop>
+<stop offset="45%" stop-color="rgb(222,234,240)"></stop>
+<stop offset="46%" stop-color="rgb(227,236,241)"></stop>
+<stop offset="47%" stop-color="rgb(232,239,243)"></stop>
+<stop offset="48%" stop-color="rgb(237,242,244)"></stop>
+<stop offset="49%" stop-color="rgb(242,244,246)"></stop>
+<stop offset="50%" stop-color="rgb(247,247,247)"></stop>
+<stop offset="51%" stop-color="rgb(247,245,242)"></stop>
+<stop offset="52%" stop-color="rgb(246,243,237)"></stop>
+<stop offset="53%" stop-color="rgb(246,242,232)"></stop>
+<stop offset="54%" stop-color="rgb(246,240,227)"></stop>
+<stop offset="55.00000000000001%" stop-color="rgb(245,238,222)"></stop>
+<stop offset="56.00000000000001%" stop-color="rgb(245,236,217)"></stop>
+<stop offset="56.99999999999999%" stop-color="rgb(245,235,212)"></stop>
+<stop offset="57.99999999999999%" stop-color="rgb(244,233,207)"></stop>
+<stop offset="59%" stop-color="rgb(244,231,203)"></stop>
+<stop offset="60%" stop-color="rgb(244,229,198)"></stop>
+<stop offset="61%" stop-color="rgb(243,228,193)"></stop>
+<stop offset="62%" stop-color="rgb(243,226,188)"></stop>
+<stop offset="63%" stop-color="rgb(243,224,183)"></stop>
+<stop offset="64%" stop-color="rgb(242,222,178)"></stop>
+<stop offset="65%" stop-color="rgb(242,221,173)"></stop>
+<stop offset="66%" stop-color="rgb(242,219,168)"></stop>
+<stop offset="67%" stop-color="rgb(241,217,163)"></stop>
+<stop offset="68%" stop-color="rgb(241,215,158)"></stop>
+<stop offset="69%" stop-color="rgb(241,214,153)"></stop>
+<stop offset="70%" stop-color="rgb(240,212,148)"></stop>
+<stop offset="71%" stop-color="rgb(240,210,143)"></stop>
+<stop offset="72%" stop-color="rgb(240,208,138)"></stop>
+<stop offset="73%" stop-color="rgb(239,207,133)"></stop>
+<stop offset="74%" stop-color="rgb(239,205,128)"></stop>
+<stop offset="75%" stop-color="rgb(239,203,124)"></stop>
+<stop offset="76%" stop-color="rgb(238,201,119)"></stop>
+<stop offset="77%" stop-color="rgb(238,199,114)"></stop>
+<stop offset="78%" stop-color="rgb(237,198,109)"></stop>
+<stop offset="79%" stop-color="rgb(237,196,104)"></stop>
+<stop offset="80%" stop-color="rgb(237,194,99)"></stop>
+<stop offset="81%" stop-color="rgb(236,192,94)"></stop>
+<stop offset="82%" stop-color="rgb(236,191,89)"></stop>
+<stop offset="83%" stop-color="rgb(236,189,84)"></stop>
+<stop offset="84%" stop-color="rgb(235,187,79)"></stop>
+<stop offset="85%" stop-color="rgb(235,185,74)"></stop>
+<stop offset="86%" stop-color="rgb(235,184,69)"></stop>
+<stop offset="87%" stop-color="rgb(234,182,64)"></stop>
+<stop offset="88%" stop-color="rgb(234,180,59)"></stop>
+<stop offset="89%" stop-color="rgb(234,178,54)"></stop>
+<stop offset="90%" stop-color="rgb(233,177,49)"></stop>
+<stop offset="91%" stop-color="rgb(233,175,44)"></stop>
+<stop offset="92%" stop-color="rgb(233,173,40)"></stop>
+<stop offset="93%" stop-color="rgb(232,171,35)"></stop>
+<stop offset="94%" stop-color="rgb(232,170,30)"></stop>
+<stop offset="95%" stop-color="rgb(232,168,25)"></stop>
+<stop offset="96%" stop-color="rgb(231,166,20)"></stop>
+<stop offset="97%" stop-color="rgb(231,164,15)"></stop>
+<stop offset="98%" stop-color="rgb(231,163,10)"></stop>
+<stop offset="99%" stop-color="rgb(230,161,5)"></stop>
+<stop offset="100%" stop-color="rgb(230,159,0)"></stop>
+</linearGradient>
+</defs>
+<style ><![CDATA[
+.zr29-cls-224:hover {
+pointer-events:none;
+}
+.zr29-cls-225:hover {
+cursor:pointer;
+fill:rgba(253,174,0,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-226:hover {
+cursor:pointer;
+fill:rgba(255,226,145,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-227:hover {
+cursor:pointer;
+fill:rgba(255,225,141,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-228:hover {
+cursor:pointer;
+fill:rgba(255,246,201,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-229:hover {
+cursor:pointer;
+fill:rgba(255,227,149,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-230:hover {
+cursor:pointer;
+fill:rgba(255,255,235,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-231:hover {
+cursor:pointer;
+fill:rgba(255,255,255,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-232:hover {
+cursor:pointer;
+fill:rgba(231,249,255,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-233:hover {
+cursor:pointer;
+fill:rgba(188,226,248,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-234:hover {
+cursor:pointer;
+fill:rgba(255,223,136,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-235:hover {
+cursor:pointer;
+fill:rgba(255,223,137,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-236:hover {
+cursor:pointer;
+fill:rgba(255,234,167,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-237:hover {
+cursor:pointer;
+fill:rgba(255,254,221,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-238:hover {
+cursor:pointer;
+fill:rgba(255,255,251,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-239:hover {
+cursor:pointer;
+fill:rgba(190,227,248,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-240:hover {
+cursor:pointer;
+fill:rgba(249,255,255,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-241:hover {
+cursor:pointer;
+fill:rgba(255,247,204,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-242:hover {
+cursor:pointer;
+fill:rgba(255,250,212,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-243:hover {
+cursor:pointer;
+fill:rgba(234,251,255,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-244:hover {
+cursor:pointer;
+fill:rgba(151,206,238,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-245:hover {
+cursor:pointer;
+fill:rgba(158,210,239,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-246:hover {
+cursor:pointer;
+fill:rgba(255,229,155,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-247:hover {
+cursor:pointer;
+fill:rgba(246,255,255,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-248:hover {
+cursor:pointer;
+fill:rgba(255,255,228,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-249:hover {
+cursor:pointer;
+fill:rgba(255,254,222,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-250:hover {
+cursor:pointer;
+fill:rgba(255,255,234,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-251:hover {
+cursor:pointer;
+fill:rgba(255,236,172,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-252:hover {
+cursor:pointer;
+fill:rgba(255,255,242,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-253:hover {
+cursor:pointer;
+fill:rgba(255,255,240,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-254:hover {
+cursor:pointer;
+fill:rgba(255,255,232,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-255:hover {
+cursor:pointer;
+fill:rgba(184,225,247,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-256:hover {
+cursor:pointer;
+fill:rgba(232,249,255,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-257:hover {
+cursor:pointer;
+fill:rgba(255,242,187,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-258:hover {
+cursor:pointer;
+fill:rgba(255,231,157,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-259:hover {
+cursor:pointer;
+fill:rgba(255,213,108,1);
+stroke:#333;
+stroke-width:1;
+}
+.zr29-cls-260:hover {
+cursor:pointer;
+}
+.zr29-cls-261:hover {
+cursor:pointer;
+fill:rgba(0,0,0,1);
+}
+.zr29-cls-262:hover {
+cursor:pointer;
+fill:[object Object];
+}
+.zr29-cls-263:hover {
+cursor:pointer;
+fill:[object Object];
+}
+.zr29-cls-264:hover {
+cursor:pointer;
+fill:rgba(0,125,195,1);
+}
+.zr29-cls-265:hover {
+cursor:pointer;
+fill:rgba(253,174,0,1);
+}
+.zr29-cls-266:hover {
+cursor:pointer;
+fill:rgba(0,0,0,0);
+}
+.zr29-cls-267:hover {
+cursor:pointer;
+fill:rgba(255,255,255,1);
+stroke:#8292cc;
+}
+
+]]>
+
+</style>
+</svg>

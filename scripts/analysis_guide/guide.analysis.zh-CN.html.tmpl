@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>MetaDataScope — 分析页面使用手册</title>
+<style>
+  /* Page margins live here (not on body): Chromium draws the running header/footer
+     inside the @page margin band, so a 0 margin let the header sit on top of the
+     first text line. Values mirror the margin= passed to page.pdf(). */
+  @page { size: A4; margin: 18mm 13mm 17mm; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "WenQuanYi Zen Hei", "Noto Sans CJK SC", sans-serif; color: #1f2d3d; font-size: 10.6pt;
+         line-height: 1.62; padding: 0; }
+  h1.doc { font-size: 24pt; line-height: 1.22; margin: 0 0 6px; color: #0f3557; letter-spacing: -0.4px; }
+  h2 { font-size: 15.5pt; color: #12395c; margin: 22px 0 8px; padding-bottom: 5px;
+       border-bottom: 2px solid #d7e3ee; page-break-after: avoid; }
+  h3 { font-size: 12.6pt; color: #1a5276; margin: 16px 0 5px; page-break-after: avoid; }
+  h4 { font-size: 11pt; color: #1a5276; margin: 12px 0 4px; page-break-after: avoid; }
+  p { margin: 6px 0 8px; }
+  ul, ol { margin: 6px 0 10px; padding-left: 20px; }
+  li { margin: 3px 0; }
+  code, .mono { font-family: Consolas, monospace; font-size: 9.4pt; background: #f3f7fa;
+                padding: 1px 4px; border-radius: 3px; }
+  .muted { color: #6b7c8d; }
+  .lead { font-size: 11.4pt; color: #33475b; }
+  .cover { height: 246mm; display: flex; flex-direction: column; justify-content: center; }
+  .cover .kicker { font-size: 10pt; letter-spacing: 2px; color: #2e6da4; font-weight: 700; }
+  .cover .sub { font-size: 12.4pt; color: #33475b; margin: 10px 0 0; }
+  .cover .meta { font-size: 9.6pt; color: #6b7c8d; margin-top: 26px; line-height: 1.85; }
+  .cover .rule { height: 4px; width: 90px; background: #2e6da4; margin: 14px 0 18px; border-radius: 2px; }
+  .toc { font-size: 10.4pt; list-style: none; padding-left: 0; }
+  .toc li { margin: 3px 0; }
+  .toc .part { font-weight: 700; color: #12395c; margin-top: 10px; }
+  .toc li:not(.part) { padding-left: 1.6em; }
+  .toc a { color: inherit; text-decoration: none; }
+  .pagebreak { page-break-before: always; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 9.3pt; }
+  th, td { border: 1px solid #dbe3ea; padding: 4px 6px; vertical-align: top; text-align: left; }
+  th { background: #eef4f9; color: #12395c; font-weight: 700; }
+  td.k { white-space: nowrap; font-weight: 700; color: #12395c; width: 26%; }
+  /* Screenshots keep their aspect ratio and never grow past a share of the page:
+     a narrow 552px panel used to be stretched to the full column (1220px tall,
+     taller than the A4 text box, which pushed a blank page), and a full-width
+     1800x1292 shot filled half a page so only one figure fitted per page. */
+  figure.fig { margin: 10px 0 12px; page-break-inside: avoid; }
+  figure.fig .frame { border: 1px solid #dbe3ea; border-radius: 6px; padding: 4px; background: #fff;
+                      text-align: center; }
+  /* Landscape screenshots fill the column (max 480px tall). Portrait panels are only
+     552px wide at capture time, so a 400px cap shrank them to a third of the page —
+     they get their own taller budget instead. */
+  figure.fig img { width: auto; max-width: 100%; max-height: 480px; display: block; margin: 0 auto;
+                   border-radius: 4px; }
+  figure.fig img.tall { max-height: 720px; }
+  /* Close-ups frame only the result pane, so they carry far more detail per mm */
+  figure.fig img.closeup { max-height: 800px; }
+  /* Tables may split across pages; repeating the head keeps the second half readable. */
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+  figcaption { font-size: 9.2pt; color: #6b7c8d; margin-top: 5px; }
+  .box { border: 1px solid #d6e4ff; background: #fafcff; border-radius: 8px; padding: 9px 12px; margin: 10px 0; }
+  .box.warn { border-color: #ffe1b3; background: #fffdf7; }
+  .box .t { font-weight: 700; color: #12395c; }
+  .kv { font-size: 9.6pt; }
+  .footer-note { font-size: 8.8pt; color: #7b8a99; border-top: 1px solid #e2e8ee; padding-top: 6px; margin-top: 16px; }
+
+  /* ── typography & layout polish (appended last, overrides the base rules) ───── */
+  h2 { margin: 26px 0 10px; letter-spacing: .2px; }
+  h3 { margin: 20px 0 6px; padding-bottom: 3px; border-bottom: 1px solid #e9eff5; }
+  p { orphans: 2; widows: 2; }
+  ul, ol { margin: 6px 0 11px; }
+  /* tables: clearer head rule + zebra rows so wide tables stay readable */
+  thead th { border-bottom: 2px solid #cfdde9; background: #f2f7fb; }
+  tbody tr:nth-child(even) { background: #f9fbfd; }
+  /* figures: soft frame, caption hung off a rule */
+  figure.fig { margin: 14px 0 16px; }
+  figure.fig .frame { border-color: #e3eaf1; box-shadow: 0 1px 2px rgba(16,48,80,.05); }
+  figcaption { padding-left: 9px; border-left: 3px solid #e3ebf3; }
+  /* contents: parts read as headings, entries breathe */
+  .toc li { margin: 4px 0; }
+  .toc .part { margin-top: 14px; padding-bottom: 3px; border-bottom: 1px solid #e9eff5; }
+  .box { box-shadow: 0 1px 3px rgba(16,48,80,.04); }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="kicker">MetaDataScope · 使用手册</div>
+  <h1 class="doc">分析页面<br>逐步讲解</h1>
+  <div class="rule"></div>
+  <p class="sub">在 640 个公共数据集上做 omics–临床变量的关联分析：怎么选数据集、怎么填基因与临床变量、怎么运行，
+  以及 15 个结果页签逐一看懂——配操作示例与标注截图。</p>
+  <div class="meta">
+    适用页面：<b>/analysis</b>（导航栏 <b>Analysis</b>）<br>
+    读者定位：有基础生物学背景、<b>不需要</b>统计或编程经验<br>
+    截图来源：线上真实站点，使用页面自带示例数据集<br>
+    配套网页：<b>/docs/analysis</b>（内容一致）<br>
+    版本：2026.10
+  </div>
+</div>
+
+<div class="pagebreak"></div>
+<h2 id="contents">目录</h2>
+<ol class="toc">
+  <li class="part">第一部分 — 先认识这个页面</li>
+  <li>1. 这个页面能回答什么问题、不能回答什么</li>
+  <li>2. 数据集目录：四个 hub 加一个 Integrative Hub</li>
+  <li>3. 页面地图：三步向导 + 15 个结果页签</li>
+  <li class="part">第二部分 — 跑一次分析</li>
+  <li>4. 第 1 步 — 选数据集与 omics 层</li>
+  <li>5. 第 2 步 — 基因、探针与多基因签名</li>
+  <li>6. 第 3 步 — 临床与元数据变量</li>
+  <li>7. 运行：进度、排队与各项上限</li>
+  <li class="part">第三部分 — 读懂 15 个结果页签</li>
+  <li>8. Bubble — 总览富集气泡图</li>
+  <li>9. Network — 互作与共表达网络</li>
+  <li>10. Boxplot — 组间差异</li>
+  <li>11. Profile — 基因在临床各水平上的趋势</li>
+  <li>12. Survival — Kaplan–Meier 与 Cox</li>
+  <li>13. Forest — 风险比一览</li>
+  <li>14. Sankey — 患者如何在分组间流动</li>
+  <li>15. Heatmap — 基因 × 分组矩阵</li>
+  <li>16. Association — 临床变量与共表达相关性</li>
+  <li>17. ROC — 对一个二分类结局的判别能力</li>
+  <li>18. GSEA — 通路层面的富集</li>
+  <li>19. Pathview — KEGG 通路地图</li>
+  <li>20. Spatial — 空间转录组</li>
+  <li>21. scRNA — 细胞类型组成</li>
+  <li>22. 3D Embedding — 样本的 PCA/UMAP 投影</li>
+  <li class="part">第四部分 — 方法与数字</li>
+  <li>23. 一次比较是怎么构造出来的</li>
+  <li>24. 页面用到的每一个统计检验</li>
+  <li>25. 临床变量与衍生评分</li>
+  <li>26. 局限：这个页面不能告诉你什么</li>
+  <li class="part">第五部分 — 自己的数据与速查</li>
+  <li>27. 分析你自己的数据</li>
+  <li>28. 白话术语表</li>
+  <li>29. 新手最常问的问题</li>
+  <li>30. 一页速查</li>
+</ol>
+
+<div class="pagebreak"></div>
+<h2>第一部分 — 先认识这个页面</h2>
+
+<h3>1. 这个页面能回答什么问题、不能回答什么</h3>
+<p class="lead">这个页面检验的是：<b>一个 omics 特征和某个临床变量是否有关系。</b> 你选定一个数据集、
+一个或多个特征（基因／探针／CpG 位点／磷酸化位点／带突变的基因）、一个或多个临床或元数据变量，服务器就
+跑一整套统计检验，然后把结果摊成 15 个互相呼应的视图。</p>
+<p>「omics 特征」覆盖九层：<b>mRNA 表达</b>（Expr）、<b>DNA 甲基化</b>（Meth）、<b>拷贝数变异</b>（CNA）、
+<b>突变</b>（MUT）、<b>蛋白</b>（Prot）、<b>磷酸化蛋白</b>（Phospho）、<b>乙酰化</b>（Acetyl）、<b>糖基化</b>
+（Glyco）、<b>泛素化</b>（Ubi）——每个数据集只提供它真有的层。「临床变量」覆盖分期、组织学、受体状态、
+治疗与疗效、免疫与通路评分，以及 OS / DSS / PFI 三个生存终点。</p>
+<p><b>它不做什么。</b>它不是差异表达流程（不会给你「病例 vs 对照的差异基因表」），也不做多组学联合建模。
+所有关联默认都是单变量；唯一的多元分析是 Survival 页签里的<b>校正</b> Cox 面板，而且是一次只校正一个基因。</p>
+
+<h3>2. 数据集目录：四个 hub 加一个 Integrative Hub</h3>
+<p>全部 640 个数据集都用同一套 167 字段标准整理过，所以同一套向导到处都适用。</p>
+<table>
+  <thead>
+  <tr><th>Hub</th><th>数据集数</th><th>里面是什么</th></tr></thead>
+  <tbody>
+  <tr><td class="k">GDC / TCGA</td><td>68</td><td>TCGA + TARGET 项目，带完整随访：做 bulk 表达、甲基化、CNA、
+    突变与蛋白的主力，有 OS / DSS / PFI。</td></tr>
+  <tr><td class="k">cBioPortal</td><td>383</td><td>已发表的癌症队列（含大量 ICI 试验）：以表达与突变为主，
+    疗效与治疗字段较全。</td></tr>
+  <tr><td class="k">GEO &amp; ICI</td><td>141</td><td>精选 GEO 系列：表达为主，治疗反应强、生存信息偏弱。</td></tr>
+  <tr><td class="k">PDC Proteomics</td><td>11</td><td>蛋白组队列（蛋白 / 磷酸化层）。</td></tr>
+  <tr><td class="k">Integrative Hub</td><td>37</td><td>自建队列：<b>15 个 scRNA</b>（449 万个细胞）与
+    <b>22 个空间转录组</b>（2220 万个 spot），覆盖 ccRCC、结直肠、食管、头颈、胃癌。它们复用同一套 OCEA 统计：
+    把单细胞／spot 矩阵算成样本级 mean log1p 当 bulk 表达用，所以 Bubble / Boxplot / GSEA / 关联分析都照常工作。</td></tr>
+
+  </tbody></table>
+<p>数据集 id 在所有 hub 之间唯一（重名项目会带 <code>__ge</code> 之类后缀）。每个数据集在主站搜索页和推荐页
+也能找到，从那儿找到的数据集可以直接拿到这里分析。</p>
+
+<h3>3. 页面地图：三步向导 + 15 个结果页签</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-01-landing" alt="分析页面顶部：标题、示例按钮与三步向导"></div>
+  <figcaption>图 1 —   页面顶部。三个按钮各加载一个完整示例（bulk TCGA、scRNA、spatial）；下面是三步向导：
+  <b>1. Dataset</b> → <b>2. Omics &amp; Genes</b> → <b>3. Clinical / Metadata</b>，最后点
+  <b>Run OCEA Analysis</b>。</figcaption>
+</figure>
+<p>向导上方只是认识页面用的说明。三个示例按钮是看这个页面怎么跑起来最快的方式：点一下就把三步全部填好，
+你只需要再点 <b>Run OCEA Analysis</b>。</p>
+<div class="box">
+  <div class="t">第一次使用的推荐阅读顺序</div>
+  <p>点一个示例 → 先看 <b>Bubble</b>（到底有没有关联）→ 挑一行显著的打开 <b>Boxplot</b>（差异长什么样）→
+  如果选了生存终点，再开 <b>Survival</b>。这三步已经能回答大部分实际问题，其余页签都是补充与细化。</p>
+</div>
+
+<h2>第二部分 — 跑一次分析</h2>
+
+<h3>4. 第 1 步 — 选数据集与 omics 层</h3>
+<figure class="fig">
+  <div class="frame"><img class="tall" data-fig="fig-02-dataset" alt="第 1 步：数据集选择器、支持的 omics 层与样本数"></div>
+  <figcaption>图 2 —   <b>1. Dataset</b>。从目录里挑（可按名称、疾病、技术搜索），也可以上传自己的矩阵。
+  卡片会列出该数据集支持的 omics 层与样本数。</figcaption>
+</figure>
+<p>选择器对整个目录做即时过滤，输入「KIRC」「lung」「ICI」都能缩小范围。只有该数据集真有的 omics 层才能在
+第 2 步选到——只有表达数据的数据集不会给出甲基化选项。样本数很关键：低于 20 个样本时分类检验几乎没有把
+握，生存面板还要求至少 10 位患者且有至少 1 个事件。</p>
+<p>如果你是从搜索页或推荐页跳过来的，数据集 id 会带过来，向导会直接开在该数据集上。</p>
+
+<h4>第 1 步里的每个控件</h4>
+<table>
+  <thead>
+  <tr><th>控件</th><th>它做什么</th><th>怎么用</th></tr></thead>
+  <tbody>
+  <tr><td class="k">搜索框</td><td>边输入边过滤 640 个数据集的目录——按 id、疾病或技术。</td>
+    <td>输入三四个字符（“KIRC”“lung”“ICI”），下面的列表立刻缩小；清空就恢复完整目录。</td></tr>
+  <tr><td class="k">Describe your study</td><td>用一句话（而不是关键词）来给数据集排序的自由文本框。</td>
+    <td>按平常说法输入需求（例如「breast cancer with ER status, TMB and survival」），按 <b>Search</b> 或回车。按钮下方一行会告诉你命中多少个数据集。</td></tr>
+  <tr><td class="k">Search</td><td>执行这段描述式搜索。</td>
+    <td>改完句子要再点一次；新结果会替换上一次的列表，而不是叠加。</td></tr>
+  <tr><td class="k">Clear（橡皮图标）</td><td>一次清空搜索文字、过滤条件与当前选中项。</td>
+    <td>你一路试筛选把目录搞得只剩几条时，点它恢复完整列表。</td></tr>
+  <tr><td class="k">Hub 分组标题</td><td>数据集按来源仓库分组（GDC / cBioPortal / GEO / PDC / Integrative Hub）；超过 20 条的组默认折叠。</td>
+    <td>点标题展开或收起该 hub——想快速看某一个仓库有什么，这是最快的路径。</td></tr>
+  <tr><td class="k">Expand all / Collapse all</td><td>一次展开或收起所有 hub 分组（列出多于一个分组时出现）。</td>
+    <td>想比较各 hub 的规模用「Collapse all」；不确定数据集属于哪个 hub 时用「Expand all」。</td></tr>
+  <tr><td class="k">数据集行</td><td>每个数据集一行：来源 · 提供的 omics 层 · 患者数。</td>
+    <td>点击选中。卡片变蓝、第 2 步解锁；在真正提交之前，这一行就告诉你有哪些层可用。</td></tr>
+  <tr><td class="k">示例按钮（Try an example）</td><td>把整个向导填成一个已验证可用的数据集 + 基因集 + 临床变量组合。</td>
+    <td>想一次看全 15 个页签的最快办法；本手册的截图也是这样生成的。</td></tr>
+  <tr><td class="k">Upload Data</td><td>离开目录，改为分析你自己的矩阵。</td>
+    <td>打开上传面板——见第 27 章与单独的上传手册。</td></tr>
+  <tr><td class="k">User guide（PDF）</td><td>下载本手册（英文 / 中文）或打开在线文档。</td>
+    <td>两个语言版本章节一一对应，插图完全相同。</td></tr>
+
+  </tbody></table>
+<figure class="fig">
+  <div class="frame"><img class="tall" data-fig="fig-20-step1-search" alt="第 1 步按 KIRC 过滤后的数据集搜索结果，按 hub 分组"></div>
+  <figcaption>图 3 —   第 1 步正在使用搜索框：输入 <b>KIRC</b> 后目录缩小到肾癌队列，按 hub 分组，
+  每行显示它的 omics 层与患者数。</figcaption>
+</figure>
+
+<h3>5. 第 2 步 — 基因、探针与多基因签名</h3>
+<figure class="fig">
+  <div class="frame"><img class="tall" data-fig="fig-03-genes" alt="第 2 步：omics 类型与基因输入，支持多基因签名"></div>
+  <figcaption>图 4 —   <b>2. Omics &amp; Genes</b>。omics 类型由数据集决定；基因框按层接受基因符号
+  （或探针 / CpG id / 磷酸化位点 id）。填两个或更多特征时会取平均成 <b>z-score 签名</b>，这就是多基因模式。</figcaption>
+</figure>
+<ul>
+  <li><b>一个特征</b> → 所有检验都基于这一个特征的数值。</li>
+  <li><b>两个到五十个特征</b> → 每个特征先在该数据集内 z-score 标准化，再平均成一个签名分数；后续按这个
+  分数的中位数分组做检验。Bubble 页签仍会单独列出每个基因，签名不会把单个基因藏起来。</li>
+  <li><b>「Gene Not Found?」</b> 打开一个查询面板：把别名和其他标识映射成该数据集用的符号（基于
+  <code>org.Hs.eg.db</code>），并告诉你这个基因在数据集里是否存在。</li>
+  <li>硬上限：50 个特征 × 10 个临床变量 = 每次任务最多 500 个待检验组合。</li>
+</ul>
+
+<h4>第 2 步里的每个控件</h4>
+<table>
+  <thead>
+  <tr><th>控件</th><th>它做什么</th><th>怎么用</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Omics 类型</td><td>只列出该数据集真有的层。</td>
+    <td>选择要检验的层；切换层会清空基因列表，因为探针、CpG id 都是层专属的。</td></tr>
+  <tr><td class="k">基因 / 探针输入框</td><td>对该数据集自己的特征列表做即时补全。</td>
+    <td>输入符号（或探针 / 磷酸化位点 id）后从候选里选；按 <b>Add</b> 追加，也可以一列基因每行一个、粘一次再点 Add。</td></tr>
+  <tr><td class="k">Add</td><td>把输入框里的特征提交到列表。</td>
+    <td>在输入框里回车效果相同。可用性检查还在跑时按钮是禁用的；硬上限 50 个特征。</td></tr>
+  <tr><td class="k">甲基化层：输入基因 → CpG 列表</td><td>选了甲基化层时，输入基因会在下方列出它的 CpG 探针，而不是把基因加进去。</td>
+    <td>点你要的探针，每个探针成为一个特征；页面不提供「基因级甲基化」值，因为测量单位就是探针。</td></tr>
+  <tr><td class="k">绿 / 红提示</td><td>输入时即时告诉你这个特征在不在。</td>
+    <td>绿色 = 在该数据集该层里存在；红色 = 不存在（检查拼写，或用下面的查询面板换别名）。</td></tr>
+  <tr><td class="k">Gene Not Found?</td><td>查别名与其他标识（symbol、别名、Entrez、Ensembl、UniProt、RefSeq、GenBank、UCSC、PFAM、PROSITE），并映射成该数据集使用的符号。</td>
+    <td>打开后选 ID 类型、搜索，直接 <b>Add</b> 解析出的规范符号到列表里。</td></tr>
+  <tr><td class="k">签名提示</td><td>解释「两个基因」这个门槛。</td>
+    <td>两个或更多特征会被平均成 z-score 签名——变的只是输入，分析方法完全一样。</td></tr>
+
+  </tbody></table>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-22-gene-lookup" alt="Gene Lookup & Conversion 弹窗，含 ID 类型选择与搜索框"></div>
+  <figcaption>图 5 —   <b>Gene Not Found?</b> 打开的是 Gene Lookup &amp; Conversion 弹窗：选 ID 类型
+  （symbol 也匹配别名、Entrez、Ensembl、UniProt），搜索，解析出的符号再加进第 2 步。</figcaption>
+</figure>
+
+<h3>6. 第 3 步 — 临床与元数据变量</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-04-clinical" alt="第 3 步：分组的临床变量选择器"></div>
+  <figcaption>图 6 —   <b>3. Clinical / Metadata</b>。变量分组显示：分期与组织学、受体与分子状态、治疗与疗效、
+  免疫 / 通路评分、以及生存终点。最多勾 10 个。</figcaption>
+</figure>
+<p>勾选<b>生存终点</b>（OS、DSS 或 PFI）才会出现 Survival 与 Forest 页签；其他变量一律按 High / Low 检验。
+「High vs Low」怎么切分在 23 节有精确定义，切开点会显著影响结论，所以读边际显著的 P 值前请先看那节。</p>
+<div class="box warn">
+  <div class="t">某个变量看起来是空的</div>
+  <p>只有在该数据集里取值足够（至少两个组各有足够样本，或本身是连续变量）的临床变量才会出现在选择器里。
+  被丢掉的变量不是 bug——是那个数据集缺这类注释。</p>
+</div>
+
+<h4>第 3 步里的每个控件</h4>
+<table>
+  <thead>
+  <tr><th>控件</th><th>它做什么</th><th>怎么用</th></tr></thead>
+  <tbody>
+  <tr><td class="k">搜索临床变量</td><td>过滤该数据集的变量列表。</td>
+    <td>输入“pStage”“OS”“ER”“TMB”直接跳到你要的变量，比翻分组快。</td></tr>
+  <tr><td class="k">Expand all</td><td>一次展开所有变量分组。</td>
+    <td>当你不确定变量落在哪个分组时用它。</td></tr>
+  <tr><td class="k">分组标题</td><td>分期 / 受体 / 治疗 / 评分 / 生存终点。</td>
+    <td>点标题展开或收起该组，标题旁显示组内变量数量。</td></tr>
+  <tr><td class="k">勾选框</td><td>勾一个 = 检验一个变量。</td>
+    <td>每次最多 10 个；卡片标题旁的数字实时显示已选几个。</td></tr>
+  <tr><td class="k">生存终点</td><td>OS / DSS / PFI 与其他变量行为不同。</td>
+    <td>勾上会额外出现 Survival 与 Forest 页签；它们用 Cox + log-rank 检验，而不是 Fisher。</td></tr>
+
+  </tbody></table>
+
+<h3>7. 运行：进度、排队与各项上限</h3>
+<p>点 <b>Run OCEA Analysis</b> 会提交一个异步任务并立刻返回，进度条随着结果模块逐个完成往前推进。Hub 规模的数据集
+通常 1 秒左右完成，500 样本的 TCGA 项目约 10 秒，需要跑满全部模块（GSEA 加 KEGG 图）的任务可能要一分钟。</p>
+<table>
+  <thead>
+  <tr><th>限制项</th><th>数值</th><th>碰到时会发生什么</th></tr></thead>
+  <tbody>
+  <tr><td class="k">每次任务的内部特征数</td><td>50</td><td>提交时直接拒绝并给出明确提示。</td></tr>
+  <tr><td class="k">每次任务的临床变量数</td><td>10</td><td>同上。</td></tr>
+  <tr><td class="k">特征 × 临床组合数</td><td>500</td><td>同上——请拆成多次任务。</td></tr>
+  <tr><td class="k">全服务器并发任务数</td><td>4</td><td>更多任务进入先进先出队列（最多 100 个），自动依次开始。</td></tr>
+  <tr><td class="k">每分钟提交次数</td><td>10</td><td>提示「Rate limit exceeded」，等几秒再试。</td></tr>
+  <tr><td class="k">单个任务硬上限</td><td>20 分钟</td><td>任务标记失败并取消。</td></tr>
+  <tr><td class="k">结果保留时间</td><td>2 小时</td><td>过期后刷新就没了，需要重跑。</td></tr>
+
+  </tbody></table>
+<p>结果按任务存放、不在用户之间共享；页面把任务 id 记在 URL 里，只要结果还在有效期内，刷新页面能接回去。</p>
+
+<h4>运行按钮与历史</h4>
+<table>
+  <thead><tr><th>控件</th><th>它做什么</th><th>怎么用</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Run OCEA Analysis</td><td>提交任务并立即返回。</td>
+    <td>没选数据集、没加特征或没勾临床变量时按钮是禁用的——这就是向导对「填一半就提交」的兜底。</td></tr>
+  <tr><td class="k">Queued… #<i>n</i> in line</td><td>服务器已在跑 4 个任务时，你在先进先出队列里的位置。</td>
+    <td>什么都不用做，任务会自动开始。只要 job id 还在 URL 里，刷新页面不会丢掉位置。</td></tr>
+  <tr><td class="k">进度条（<i>x</i> of <i>y</i> analysis modules complete…）</td><td>模块级进度，不是时间预估。</td>
+    <td>GSEA 与 KEGG 地图是最后几个模块；进度条停在这几步是正常的，不是卡死。</td></tr>
+  <tr><td class="k">红色错误提示</td><td>任务失败的原因（输入不合法、数据集太小、超时）。</td>
+    <td>先读它再重试：多数失败要拆分任务来解决，而不是再点一次 Run。</td></tr>
+  <tr><td class="k">New Analysis</td><td>清空当前结果，回到空的向导。</td>
+    <td>历史记录还在，什么都没丢——用它开第二个独立比较。</td></tr>
+  <tr><td class="k">History</td><td>你过去的分析（数据集、层、基因数、变量数、时间）。</td>
+    <td>点某条记录或它的 <b>Apply</b> 会把三个向导框重新填好，再跑一次即可——历史里存的是输入，不是结果本身。</td></tr>
+  <tr><td class="k">删除（垃圾桶图标）/ Clear All</td><td>删除一条历史，或清空全部历史。</td>
+    <td>历史按用户私有保存；清空它不会影响任何已算出的结果。</td></tr>
+  </tbody></table>
+
+<h4>所有页签共用的控件（只在这里讲一次）</h4>
+<p>每个结果页签都带同一小套控件，行为完全一致；为避免重复十五遍，统一在这里讲清，第三部分各页签的表只讲该页签
+特有的东西。</p>
+<table>
+  <thead><tr><th>控件</th><th>它做什么</th><th>怎么用</th></tr></thead>
+  <tbody>
+  <tr><td class="k">页签条</td><td>同一次分析的 15 个结果视图。</td>
+    <td>点击切换，当前页签高亮。所有页签共用同一份数据集、基因与变量；切换页签绝不会重跑任务。</td></tr>
+  <tr><td class="k">Palette（图右上彩虹圆盘）</td><td>逐图配色：<b>Default</b>（语义色）加十个编号方案（<code>#1 #2 #4 #5 #7 #8 #11 #13 #16 #17</code>）。</td>
+    <td>只作用于当前这张图，所以同一页面上两张图可以用不同方案。默认色和期刊/PPT 撞色时换编号方案；图例与色带会立刻跟着换。</td></tr>
+  <tr><td class="k">Abbr <b>?</b></td><td>该页签用到的缩写对照（OR、HR、FDR、NES、TME 等）。</td>
+    <td>表头或坐标轴标签看不懂时悬停它，比翻术语表快。</td></tr>
+  <tr><td class="k">控件或面板标题旁的 <b>?</b></td><td>该控件/面板的方法说明：算什么、用什么数据、哪个检验。</td>
+    <td>引用你改过参数后得到的数字之前先读它——它也会写明局限（例如 P 未做多重校正）。</td></tr>
+  <tr><td class="k">💡 解读面板</td><td>可折叠的「这张图说明什么 / 怎么读」，默认展开，并带对应 docs 章节链接。</td>
+    <td>熟悉之后可以收起；停留在这个页面期间状态会保留。</td></tr>
+  <tr><td class="k">绿色结果条</td><td>用一句话总结该页签本次最强的发现。</td>
+    <td>适合当幻灯片标题；不能替代表格与置信区间。</td></tr>
+  <tr><td class="k">Full methods &amp; interpretation — docs</td><td>跳到在线文档里对应的小节（每个页签一个锚点）。</td>
+    <td>需要公式或参考文献时用它。</td></tr>
+  <tr><td class="k">SVG / PNG（每张图右上）</td><td>把图存成矢量或位图；按钮半透明，鼠标移上去才显眼。</td>
+    <td>投稿优先 SVG；随手粘贴用 PNG。WebGL 图（3D Embedding）与超大的空间图只能导 PNG，点了会告诉你。</td></tr>
+  <tr><td class="k">悬停提示</td><td>图形背后的确切数值：气泡、箱体、点、格子、节点或边。</td>
+    <td>数字一律从提示框或表格抄，不要从坐标轴估。</td></tr>
+  <tr><td class="k">可点击的图例</td><td>Profile、ROC 与网络里，点图例条目可显示/隐藏对应系列或曲线。</td>
+    <td>比较两三个基因最快的办法；导出会跟随你当前的选择。</td></tr>
+  <tr><td class="k">可拖动的色标（visualMap）</td><td>Heatmap、Association、Pathview 与空间图里，色标同时是区间过滤器。</td>
+    <td>拖两端把强值单独拎出来，拖回完整区间复原。纯视觉操作，不重算。</td></tr>
+  <tr><td class="k">宽矩阵下的滑块</td><td>Association 的临床矩阵带缩放滑块（也支持滚轮）。</td>
+    <td>十个变量放不下时用它横向移动。</td></tr>
+  <tr><td class="k">页签内的表格</td><td>点列头排序、每页 10 行；部分格子悬停会展开卡片（2×2 表、Cox 摘要、配对计数）。</td>
+    <td>排序与翻页都在浏览器内完成、瞬时；图是摘要，表里始终是全部行。</td></tr>
+  <tr><td class="k">解释性空状态</td><td>面板无法计算时，提示会写明它需要什么数据。</td>
+    <td>先读它再重跑：它区分「这个数据集做不到」与「你的选择导致没有东西可画」。</td></tr>
+  </tbody></table>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-23-result-toolbar" alt="结果页签条与工具栏控件"></div>
+  <figcaption>图 7 —   图表正上方的结果工具栏：15 个页签，以及这一整份结果所属的查询信息
+  （数据集、签名、临床变量）。</figcaption>
+</figure>
+
+<h2>第三部分 — 读懂 15 个结果页签</h2>
+<p class="muted">所有页签都是同一个数据集、同一批基因与临床变量。页签条就是你的导航；每张图右上角有 PNG / SVG
+导出按钮。下面的示例截图全部来自 <b>TCGA-KIRC</b>（bulk，9 基因缺氧/免疫签名 × grade / stage / OS）、
+<b>ccRCC scRNA (ICB)</b> 与 <b>ccRCC spatial</b>。</p>
+
+<h3>8. Bubble — 总览富集气泡图</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-05-bulk-bubble" alt="Bubble 页签：富集气泡图与关联结果表"></div>
+  <figcaption>图 8 —   <b>Bubble</b>。x 轴是临床变量、y 轴是基因（或多基因签名）、气泡大小是效应量、颜色表示
+  方向/显著性；下面的表逐行列出每个组合的 P 与 FDR。</figcaption>
+</figure>
+<figure class="fig">
+  <div class="frame"><img class="closeup" data-fig="fig-24-bubble-closeup" alt="close-up of the chart area"></div>
+  <figcaption>图 9 —  <b>Bubble 图表特写</b>（同一份分析，只截图表区域）：每个气泡是一次检验，整页截图里看不清的标签密度在这里可以读出来。图表下方是同样这些组合的可排序表格。</figcaption>
+</figure>
+
+<p>先看这个页签。每个气泡是一次统计检验：分类临床变量用 <b>Fisher 精确检验</b>，生存终点用
+<b>Cox 似然比检验</b>。分三遍读：</p>
+<ol>
+  <li><b>有没有东西？</b>找红色（或颜色很深）的气泡——那是 FDR 显著的。大的 TCGA 队列通常有几十对能存活，
+  小的 GEO 系列经常一个都没有。</li>
+  <li><b>是不是成片？</b>一行亮（一个基因对多个变量）或一列亮（一个变量对多个基因）远比孤立的一个气泡可信；
+  在 500 次检验里，孤立命中正是多重校正要惩罚的东西。</li>
+  <li><b>方向是什么？</b>把鼠标放到气泡上可以看 odds ratio 与两组样本数。表格各列可排序；FDR 是在各自检验族
+  内校正的（单基因行与多基因签名分开校正）。</li>
+</ol>
+<div class="box">
+  <div class="t">P 与 FDR 的区别</div>
+  <p>P 是单次检验的概率；在你测了很多组合时应该看 FDR（Benjamini–Hochberg）。一个 400 次检验里 P = 0.01 的行，
+  FDR 大约 0.2——算提示，不算结论。</p>
+</div>
+
+
+<h4>本页签的控件</h4>
+<table>
+  <thead><tr><th>控件</th><th>它做什么</th><th>怎么用</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Palette（右上彩虹圆盘）</td><td>只改这张图的显著/不显著气泡配色。</td>
+    <td>想要语义化的红/蓝就选 <b>Default</b>；这张图要和别的图并排、颜色不能撞时选编号方案（<code>#1 #2 #4 …</code>）。</td></tr>
+  <tr><td class="k">Abbr <b>?</b>（右上）</td><td>本页签用到的全部缩写（OR、HR、FDR、CNA 等）的对照表。</td>
+    <td>表头或气泡标签看不懂时先悬停它，比翻术语表快。</td></tr>
+  <tr><td class="k">💡 解读面板</td><td>这张图展示什么、怎么算的、怎么读，并给出对应 docs 章节链接。</td>
+    <td>默认展开；收起状态在本次访问内保留，第一次用这个页签时读一遍。</td></tr>
+  <tr><td class="k">绿色结果条</td><td>一句话总结本次分析最强的命中（数据集、基因、变量、FDR）。</td>
+    <td>可以直接当幻灯片标题；要报数字仍以表格行为准（含 2×2 计数）。</td></tr>
+  <tr><td class="k">悬停气泡</td><td>提示框：基因、变量、层、P、FDR、OR/HR 与 95% CI、底层计数。</td>
+    <td>这是图里唯一给出确切效应量的地方；要写进文章的数值，请再用下面的表核对一遍。</td></tr>
+  <tr><td class="k">气泡内的 <b>+</b> / <b>−</b></td><td>关联方向：<b>+</b> = 高组富集在 2×2 表的<i>后</i>一个水平（OR &gt; 1），<b>−</b> = 富集在<i>前</i>一个水平（OR &lt; 1）。</td>
+    <td>引用 OR 之前先看它：同样是 OR = 2.4，「在应答者中高」还是「在无应答者中高」取决于水平顺序，而顺序写在提示框里。</td></tr>
+  <tr><td class="k">气泡大小与描边</td><td>大小 = |log2(OR)|（或 HR 效应）；深色粗描边表示多基因签名，灰色小点是单个特征。</td>
+    <td>大号带描边的气泡是要报的；大号带描边但填充很淡 = 效应大但不显著。</td></tr>
+  <tr><td class="k">橙色虚线</td><td><code>−log10(FDR)</code> 空间里 FDR = 0.05 的参考线。</td>
+    <td>线以下的不显著。y 轴封顶 10，更强的点会就近抖动画在顶端。</td></tr>
+  <tr><td class="k">标题下的颜色图例</td><td>六种填充状态的说明：上调/下调 × FDR&lt;0.01、0.01–0.05、不显著。</td>
+    <td>注意两种浅色——「0.01–0.05」的气泡值得再看一眼，但还不适合当结论。</td></tr>
+  <tr><td class="k">表格列头</td><td>给结果表排序（浏览器内完成，不重算）。</td>
+    <td>按 FDR 排看排名、按 Clinical 排看某个变量的整块、按 Gene 排逐个检查签名成员。</td></tr>
+  <tr><td class="k">行的默认顺序</td><td>多基因签名行固定在最前，其余按 FDR 排。</td>
+    <td>9 个基因产生 400 行时很有用——你关心的签名分数不会掉到第 12 页。</td></tr>
+  <tr><td class="k">2×2 列</td><td>悬停展开列联表（双高 / 仅高 / 仅低 / 双低）或 Cox 摘要。</td>
+    <td>审稿人问「这个 OR 基于多少病人」时就用这里的计数——6 个病人算出的大 OR 不算证据。</td></tr>
+  <tr><td class="k">表格分页</td><td>每页 10 行，并显示总行数。</td>
+    <td>表里是全部测过的组合：图是摘要，表是记录。</td></tr>
+  <tr><td class="k">SVG / PNG（图右上角）</td><td>保存气泡图。</td>
+    <td>投稿或要再编辑选 SVG，随手发人看选 PNG。</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">通用控件——Palette（配色）、<b>Abbr</b> 与 <b>?</b> 提示、<b>💡</b> 解读面板（Spatial / scRNA 里是图下的 <b>💡 BioNote</b>）、<b>docs</b> 锚点与 SVG / PNG 导出——在每个页签行为一致，统一在第 7 章说明。</p>
+
+<h3>9. Network — 互作与共表达网络</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-06-bulk-network" alt="Network 页签：互作网络与共表达边"></div>
+  <figcaption>图 10 —   <b>Network</b>。节点是你的特征加上它们的互作伙伴；边把先验知识（STRING / OmniPath /
+  调控层）与数据集内的 Spearman 共表达融合在一起。</figcaption>
+</figure>
+<figure class="fig">
+  <div class="frame"><img class="closeup" data-fig="fig-28-network-closeup" alt="close-up of the panel"></div>
+  <figcaption>图 11 — <b>网络画布特写</b>：你的特征加上它们的互作伙伴；边权融合了先验知识与数据集内共表达。拖拽节点可以解开缠绕，布局切换（fcose / grid）见上文。</figcaption>
+</figure>
+
+<p>这个页签回答「在这个队列里，这个基因和谁一起走」。边权是先验互作置信度与观测共表达的加权混合；勾了临床变量后
+还能高亮<b>差异</b>共表达——只在某一组里共表达的基因对。常用的两个合理性检查：你选的基因应该聚在一起，
+已知复合物（例如缺氧相关基因）应该自然形成一个模块。</p>
+
+
+<h4>画布上的控件</h4>
+<table>
+  <thead><tr><th>控件</th><th>它做什么</th><th>怎么用</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Palette（左上彩虹圆盘）</td><td>只改这张画布的节点/边配色。</td>
+    <td>Default 保留语义色（癌基因红、抑癌蓝、药靶黄、免疫绿）；投稿印刷时编号方案更好区分。</td></tr>
+  <tr><td class="k">fcose / grid</td><td>切换布局。</td>
+    <td><b>fcose</b>（默认）力导向：有连边的基因互相吸引，模块自然成团；<b>grid</b> 均匀铺开，适合数节点、找孤立点。</td></tr>
+  <tr><td class="k"><i>n</i> nodes · <i>m</i> edges（顶部一行）</td><td>实际画出的规模；被截断时显示「of N」。</td>
+    <td>画布上限 500 个节点，右侧 <b>?</b> 会说明。显示「500 of 3 180」时，你看到的是抽样图，不是完整网络。</td></tr>
+  <tr><td class="k">Default filtering applied (<i>k</i>)</td><td>悬停列出服务端在建图前已经应用的过滤（置信度阈值、证据通道、k-core 等）。</td>
+    <td>发现「熟悉的伙伴不见了」时先看它——可能是在上游被过滤掉，而不是数据里没有。</td></tr>
+  <tr><td class="k">Clinical-enriched edges（dcoexp）+ |dcorr| ≥</td><td>青色虚线边：该基因对的共表达在「临床目标组 vs 其余」之间不同。</td>
+    <td>右侧数字框（<b>0–1</b>，默认 <b>0.15</b>）只筛这一层虚线，不重算：调大只留差异最大的基因对。括号里的变量就是当前使用的变量，在 Advanced filters 里换。</td></tr>
+  <tr><td class="k">点击节点</td><td>打开该基因的详情卡。</td>
+    <td>读度数与注释块（见下文）；点 ✕ 或空白处关闭。</td></tr>
+  <tr><td class="k">拖拽节点 / 滚轮</td><td>移动节点、缩放画布。</td>
+    <td>拖开一两个节点解开缠绕——布局不会重算，你手动摆的样式会保留到下次重跑。</td></tr>
+  <tr><td class="k">PNG / SVG</td><td>按当前视图保存画布。</td>
+    <td>SVG 放大后文字仍清晰；保存的是当前缩放与布局。</td></tr>
+  <tr><td class="k">JSON</td><td>导出<i>完整</i>网络（节点 + 边表，不受 500 节点上限影响）。</td>
+    <td>拿到 Cytoscape / Gephi 按发表风格重绘，或喂给自己的脚本做完整边表分析。</td></tr>
+  <tr><td class="k">右侧图例栏</td><td>形状 = 节点类型，填充 = 节点角色，线色 = 证据来源，箭头 = 方向，虚线 = ceRNA，青虚线 = dcoexp。</td>
+    <td>每张图看一次：绿箭头和灰线是两类证据，不该用同样的置信度去引用。</td></tr>
+  </tbody></table>
+
+<h4>Advanced filters：逐个参数说明</h4>
+<figure class="fig">
+  <div class="frame"><img class="closeup" data-fig="fig-30-network-advanced" alt="Network 页签里展开的 Advanced filters 面板"></div>
+  <figcaption>图 12 — <b>展开后的 Advanced filters 面板</b>（Network 页签）：dcoexp 临床变量、STRING 置信度、网络深度、六个层开关（共表达、ceRNA、k-core、种子连通、共享通路、TF 共表达）、组织基线过滤、两个多选证据门（STRING 证据通道、OmniPath 质量），以及应用这些改动的 <b>Re-run</b> 按钮。</figcaption>
+</figure>
+
+<p>画布上方的灰色 <b>Advanced filters</b> 折叠条里是完整参数集。两条规则必须先知道：</p>
+<ul>
+  <li><b>改参数不会自动重画</b>——点面板底部的 <b>Re-run</b>。这是刻意的：可以一次调六七个参数，再重建一次。</li>
+  <li>只有两种情况会自动重算：分析本身变了（数据集 / omics 层 / 基因表），以及 <b>dcoexp 临床变量</b> 变了（差异共表达层必须在服务端重算）。</li>
+</ul>
+<table>
+  <thead><tr><th>参数</th><th>默认</th><th>它做什么</th><th>什么时候改</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Clin-enriched edges（dcoexp）</td><td>第一个显著变量</td>
+    <td>选定<i>唯一</i>一个用于虚线差异共表达层的临床变量。下拉里只列 Bubble 页签中 FDR 显著的变量（括号里是它的 FDR）。</td>
+    <td>选你真正关心的变量。只用一个变量是为了让这一层可读——两层叠加会把画布变成噪声。</td></tr>
+  <tr><td class="k">STRING confidence</td><td>≥ 400</td>
+    <td>蛋白互作保留所需的最低 STRING <code>combined_score</code>（400 低 / 600 中 / 700 高 / 800 很高 / 1000 最高）。</td>
+    <td>画布被低置信连线糊成一团时调高；已知互作缺失时降到 400（或更低）。</td></tr>
+  <tr><td class="k">Network depth</td><td>1</td>
+    <td>伙伴离你的基因几步：1 = 直接伙伴，2 = 伙伴的伙伴。</td>
+    <td>探索性看邻域时用 2；要写进结论时用 1，因为 depth 2 会把两步之外的基因混进来，无法区分「你的基因的伙伴」和「伙伴的伙伴」。</td></tr>
+  <tr><td class="k">Co-expression（Spearman）</td><td>开</td>
+    <td>把数据集内 Spearman 共表达作为额外一层证据加进来（用当前队列计算）。</td>
+    <td>建议保持开启：这是唯一用<i>你的</i>病人算出来的边。关掉可以只看公共数据库的先验骨架。</td></tr>
+  <tr><td class="k">Compute ceRNA</td><td>关</td>
+    <td>在参考层可用时加入 miRNA 介导的 ceRNA 边（共享 miRNA 响应元件的 lncRNA/mRNA）。</td>
+    <td>只用于 ncRNA 课题；ceRNA 层稀疏但视觉上很抢眼（虚线），容易主导布局。</td></tr>
+  <tr><td class="k">K-core</td><td>关</td>
+    <td>反复删除连边少于 <i>k</i> 的基因，直到剩下的节点度都 ≥ <i>k</i>；你自己选的基因始终保留。</td>
+    <td>想要致密核心与 hub 时切到 <b>2</b>。它会删掉只靠一个伙伴起作用的稀有调控因子——不能拿它去论证「某基因没有连边」。</td></tr>
+  <tr><td class="k">Seed-connected</td><td>关</td>
+    <td>只保留从你的基因出发可达的节点（从种子集做广度优先搜索）。</td>
+    <td>depth = 2 时用来砍掉无关分支。若你的种子基因彼此没有互作，网络会缩得很厉害。</td></tr>
+  <tr><td class="k">Shared pathways</td><td>关</td>
+    <td>伙伴必须与你至少一个基因共享 KEGG / Reactome 通路才保留。</td>
+    <td>做功能模块图时用。跨通路 crosstalk（有时正是要讲的故事）会被设计性地删掉。</td></tr>
+  <tr><td class="k">TF co-expression ≥ 2 cell types</td><td>关</td>
+    <td>TF → 靶基因边必须在至少 2 种细胞类型中共表达（来自单细胞参考层），否则删除。</td>
+    <td>TF 层被单细胞系里偶然的调控关系占据时打开。</td></tr>
+  <tr><td class="k">Co-expression p &lt; 0.05</td><td>开</td>
+    <td>种子–种子共表达边只保留双尾 p &lt; 0.05 的（需 ≥ 10 个共同病人）。</td>
+    <td>建议保持开启。队列很小的时候几乎没有基因对能通过，整层会空掉——这本身就是信息。</td></tr>
+  <tr><td class="k">Tissue baseline expression（GTEx）</td><td>关，1.0</td>
+    <td>伙伴必须在该队列来源组织中有表达（GTEx TPM / HPA nTPM；组织由癌种推断）。开关旁的数字是最低表达量。</td>
+    <td>画布塞满「在这个组织里根本不可能表达」的基因时打开。想保留低但真实的表达就把阈值降到 0.5。</td></tr>
+  <tr><td class="k">STRING evidence channels</td><td>不限制</td>
+    <td>要求边在至少一个勾选通道里分数 &gt; 0：<b>experiments</b>（湿实验）、<b>database</b>、<b>textmining</b>、<b>coexpression</b>。</td>
+    <td>要一张经得起推敲的 PPI 图就勾 <i>experiments</i>（常加 <i>database</i>）；纯 textmining 只是「论文里一起出现过」，不算证据。</td></tr>
+  <tr><td class="k">OmniPath quality</td><td>不限制</td>
+    <td>有向调控边的质量门：<b>multi-database consensus</b>（多库一致）、<b>curated ≥ 2×</b>（人工注释≥2 次）、<b>≥ 2 sources</b>（至少 2 个库）。</td>
+    <td>打算解读激活/抑制方向时就勾；最省事的起手是「≥ 2 sources」。</td></tr>
+  <tr><td class="k">Re-run</td><td>—</td>
+    <td>用当前参数集重建网络（几秒；depth 2 加 ceRNA 更久）。</td>
+    <td>上面任何一项改动之后都要点它。请求期间画布会显示加载中。</td></tr>
+  </tbody></table>
+
+<h4>每个过滤器要付什么代价</h4>
+<p>上面每个过滤器都只删边，没有一个会「增加证据」。按它们通常生效的顺序：</p>
+<p><b>K-core 2</b>——只留致密核心（反复删除度 &lt; <i>k</i> 的节点，直到剩余节点度都 ≥ <i>k</i>；种子节点豁免）。
+换来的是可读的核心与 hub；代价是只通过单一伙伴起作用的低连接调控因子消失。</p>
+<p><b>Seed-connected</b>——只留从种子出发可达的子图。换来干净、无无关分支；代价是种子彼此不连通时子图会裂开并大幅缩小。</p>
+<p><b>Shared pathways</b>——伙伴的通路集合必须与种子集合相交。换来可解释的功能模块；代价是真实的跨通路 crosstalk 被删掉。</p>
+<p><b>TF co-expression ≥ 2 cell types</b>——TF → 靶边只在细胞类型列表中 ≥ 2 项时保留。换来剔除单细胞系的偶然共表达；代价是只在一种细胞类型里观察到的真实调控丢失。</p>
+<p><b>STRING evidence channels</b>——勾选通道中至少一个分数 &gt; 0。换来没有纯文本挖掘的边；代价是只由单一证据支撑的真实互作消失。</p>
+<p><b>OmniPath quality</b>——consensus / 人工注释两次 / 两个来源。换来可信的激活–抑制方向；代价是单库报道的调控被丢弃。</p>
+<p><b>Co-expression p &lt; 0.05</b>——种子–种子 Spearman 双尾 p &lt; 0.05。换来没有噪声性的弱相关；代价是小队列里共表达层可能整体空掉。</p>
+<p><b>Tissue baseline（GTEx）</b>——伙伴在该组织的表达须高于阈值。换来「不可能在这里表达的基因」被排除；代价是表达量低但仍然有功能的基因被切掉——调数字比关掉它更好。</p>
+
+<h4>节点颜色、形状与右侧图例</h4>
+<p><b>形状 = 这个基因是什么</b>：椭圆 = 蛋白/其他，三角形 = 转录因子，菱形 = 配体或 miRNA，方形 = 受体，
+六边形 = lncRNA，圆角矩形 = 酶或转运体。<b>填充 = 它的已知身份</b>：癌基因、抑癌基因、药靶、免疫基因，
+其余为中性色；取色顺序跟随你选的配色方案。</p>
+<p><b>边</b>：颜色 = 证据来源（紫色虚线 = ceRNA；红/绿 = 有向调控层里的抑制/激活；绿色 = STRING action；
+橙色 = TF → 靶；蓝色 = 配体 → 受体；青色虚线 = dcoexp），箭头 = 方向，线宽 = 融合后的置信度。
+一条很粗但颜色是灰的边，表示 combined score 高但没有具体的证据类型支撑——相信它的箭头之前先看节点卡。</p>
+
+<h4>节点详情卡</h4>
+<p>点击节点会打开带注释块的卡片：节点类型与度数、蛋白家族、蛋白角色、癌症角色（癌基因/抑癌）、免疫注释、
+药靶与该靶点的药物研发阶段（TDL）、亚细胞定位、细胞标志物、KEGG 通路、GO 条目、基因 ID（Entrez / Ensembl），
+以及相关的 EC 号与可成药性等级。卡片是把网络从「一张图」变成「筛选工具」的关键——
+一个<i>已知 TDL 的药靶</i>伙伴，比一个没有任何注释的 hub 基因更值得跟进。</p>
+
+<h4>怎么读这张画布</h4>
+<p>三步，按顺序：(1) 你自己的基因是不是聚在一起？9 个基因散到九个角落，说明这个签名不是一个程序。
+(2) 你预期的模块在不在（缺氧基因与 VEGL / CA9、增殖与 MKI67 / TOP2A）？(3) 对你关心的变量打开 dcoexp：
+青色虚线标出只在目标组里共表达的基因对——这是网络里特异于表型、而非特异于组织的部分。</p>
+<p class="muted" style="font-size:9.2pt">通用控件——Palette（配色）、<b>Abbr</b> 与 <b>?</b> 提示、<b>💡</b> 解读面板（Spatial / scRNA 里是图下的 <b>💡 BioNote</b>）、<b>docs</b> 锚点与 SVG / PNG 导出——在每个页签行为一致，统一在第 7 章说明。</p>
+
+<h3>10. Boxplot — 组间差异</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-07-bulk-boxplot" alt="Boxplot 页签：各临床分组的 omics 分布与肿瘤/正常对照面板"></div>
+  <figcaption>图 13 —   <b>Boxplot</b>。每个临床水平一个箱体、每个基因一组；侧边面板在有正常样本的数据集里
+  对肿瘤与正常做比较。P 值来自 Kruskal–Wallis（每组至少 5 个样本）。</figcaption>
+</figure>
+<figure class="fig">
+  <div class="frame"><img class="closeup" data-fig="fig-25-boxplot-closeup" alt="close-up of the chart area"></div>
+  <figcaption>图 14 —  <b>Boxplot 面板特写</b>：每个临床水平一个箱体，箱体上方印着各组样本量。先看中位数与离散度，再看 P 值。</figcaption>
+</figure>
+
+<p>这里把一个显著的气泡变成可解释的图像：检验说的是「组间有差异」，箱线图告诉你「差异长什么样」——中位数平移、
+离散程度、样本量和离群点。首先要看组样本量：3 例对 60 例得出的显著 P，通常说明小组噪声大，而不是生物学强。</p>
+
+
+<h4>本页签的控件</h4>
+<table>
+  <thead><tr><th>控件</th><th>它做什么</th><th>怎么用</th></tr></thead>
+  <tbody>
+  <tr><td class="k">临床变量下拉</td><td>决定箱体按哪个变量分组。</td>
+    <td>每个选项都带着该变量的整体 Kruskal–Wallis P，不必回 Bubble 页签就能换到真有信号的变量。换变量只改分组，omics 数值不动。</td></tr>
+  <tr><td class="k">箱体</td><td>变量的每个水平一个箱体、每个基因一组面板，箱体上方印着该组样本量。</td>
+    <td>先看中位数平移，再看离散度，最后看 P。样本量 &lt; 5 的组不画箱体（Kruskal–Wallis 要求每组 ≥ 5）。</td></tr>
+  <tr><td class="k">悬停箱体 / 散点</td><td>提示框给出组名、中位数、四分位数（散点则是单个观测值）。</td>
+    <td>要精确报「中位数差多少」时用它，别从坐标轴上估。</td></tr>
+  <tr><td class="k">多分组提示行</td><td>变量水平很多时出现：报告组数、图高、为最长标签预留的空间。</td>
+    <td>用来确认没有截断——水平名很长时图会变高，而不是把标签切掉。</td></tr>
+  <tr><td class="k">肿瘤 vs 正常面板（右侧）</td><td>对同时带正常样本的数据集给出两组比较（Mann–Whitney P）。</td>
+    <td>把它当成第二条独立证据线：一个基因既能区分肿瘤/正常、又随临床变量变化，才是更强的候选。只有肿瘤的队列没有这块。</td></tr>
+  <tr><td class="k">两套导出按钮</td><td>分组箱线图与肿瘤/正常面板是两张独立的图，各有自己的 SVG / PNG。</td>
+    <td>需要哪张导哪张——导左边那张不会带上右边那张。</td></tr>
+  <tr><td class="k">Palette</td><td>给箱体重配色（每个水平一色），只影响这张图。</td>
+    <td>用来对齐期刊配色，或让 Boxplot / Profile / Heatmap 三个页签里的水平颜色保持一致。</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">通用控件——Palette（配色）、<b>Abbr</b> 与 <b>?</b> 提示、<b>💡</b> 解读面板（Spatial / scRNA 里是图下的 <b>💡 BioNote</b>）、<b>docs</b> 锚点与 SVG / PNG 导出——在每个页签行为一致，统一在第 7 章说明。</p>
+
+<h3>11. Profile — 基因在临床各水平上的趋势</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-08-bulk-profile" alt="Profile 页签：每个基因一条线，横轴是临床变量的有序水平"></div>
+  <figcaption>图 15 —   <b>Profile</b>。每个基因一条线；横轴是所选临床变量的有序水平，纵轴是该水平内的平均 z 值，
+  须线是 ± SEM。它区分「单调趋势」与「某一级跳变」。</figcaption>
+</figure>
+<p>箱线图回答「组间有没有差异」，这个面板回答「差异是不是随水平递进」。每个基因（或多基因签名的每个成员）是一条线，
+点是各组的 z 值均值，小须线是标准误——因此从 I 期升到 IV 期一路爬升是剂量–反应，而前面平、最后一级才跳起，
+是某一亚组与其余组的对比。两者都可能显著，但只有前者暗示存在分级的生物学过程。</p>
+<p>前提：至少两个特征（单个基因没有可比对象），且临床变量至少两个水平。水平按自然顺序排列——罗马数字
+（I、II、III、IV）、数字和常见分期名会按数值排序，而不是按字母序。</p>
+
+
+<h4>本页签的控件</h4>
+<table>
+  <thead><tr><th>控件</th><th>它做什么</th><th>怎么用</th></tr></thead>
+  <tbody>
+  <tr><td class="k">临床变量下拉</td><td>提供横轴的变量。</td>
+    <td>换变量比较趋势形状；组均值来自同一份结果，不会重跑任务。</td></tr>
+  <tr><td class="k">每基因一条线</td><td>每个特征一条彩色折线，颜色按配色方案顺序取。</td>
+    <td>注意图例：9 基因签名靠颜色区分，对比度低的配色会让两个基因看起来像一条。</td></tr>
+  <tr><td class="k">± SEM 须线</td><td>每个点的标准误（该组 mean / √n）。</td>
+    <td>须线重叠说明组间差异相对于离散度很小——先看 Bubble 页签的 FDR 再称之为趋势。</td></tr>
+  <tr><td class="k">悬停数据点</td><td>提示框：基因、变量、mean z、± SEM 与该组 n。</td>
+    <td>n 从这里抄；n &lt; 5 的组间比较不稳定。</td></tr>
+  <tr><td class="k">顶部图例（可滚动）</td><td>基因名；长签名会滚动而不是溢出。</td>
+    <td>某条线挡住其他线时，点图例把它隐藏。</td></tr>
+  <tr><td class="k">SVG / PNG</td><td>保存面板。</td>
+    <td>每个变量是独立渲染，保存你准备展示的那个变量的版本。</td></tr>
+  <tr><td class="k">Palette</td><td>给折线重配色。</td>
+    <td>Boxplot 与 Profile 共用图例时，让两者用同一套配色。</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">通用控件——Palette（配色）、<b>Abbr</b> 与 <b>?</b> 提示、<b>💡</b> 解读面板（Spatial / scRNA 里是图下的 <b>💡 BioNote</b>）、<b>docs</b> 锚点与 SVG / PNG 导出——在每个页签行为一致，统一在第 7 章说明。</p>
+
+<h3>12. Survival — Kaplan–Meier 与 Cox</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-09-bulk-survival" alt="Survival 页签：Kaplan-Meier 曲线与 Cox 回归面板"></div>
+  <figcaption>图 16 —   <b>Survival</b>。High 与 Low 两组的 Kaplan–Meier 曲线加 log-rank P，以及 Cox
+  比例风险面板（HR、95% CI）；勾了临床协变量时还会给出校正模型。</figcaption>
+</figure>
+<figure class="fig">
+  <div class="frame"><img class="closeup" data-fig="fig-26-survival-closeup" alt="close-up of the chart area"></div>
+  <figcaption>图 17 —  <b>Survival 页签特写</b>：Kaplan–Meier 曲线与 log-rank P，以及给出每个基因 HR 与 95% CI 的 Cox 面板。</figcaption>
+</figure>
+
+<p>要分开读两件事：<b>log-rank P</b>（曲线是否不同）与<b>风险比</b>（效应有多大，按切分单位计）。曲线晚分开、
+置信带很宽，证据就弱于早分开且带很窄。校正面板是「一个基因 + 所选临床变量」一起拟合——如果校正后关联消失，
+说明它很大程度上被分期、分级或年龄解释了。</p>
+
+
+<h4>本页签的控件</h4>
+<p class="muted" style="font-size:9.6pt">Survival 没有可设的参数：数据集里有的每个终点（OS / DSS / PFI）都会对每个特征
+自动拟合，并按「基因 × 终点」各画一个方形面板。你能改的是<i>看到什么</i>——下表覆盖面板里的每个元素。</p>
+<table>
+  <thead><tr><th>控件 / 元素</th><th>它做什么</th><th>怎么用</th></tr></thead>
+  <tbody>
+  <tr><td class="k">面板网格</td><td>每行两个面板，一个「基因 × 生存终点」。</td>
+    <td>面板数量由第 3 步勾选决定；只想要一行图就只勾 OS。</td></tr>
+  <tr><td class="k">High / Low 曲线</td><td>按该特征的中位数（或最佳）切点分出的两组。</td>
+    <td>比较面板之前，先读面板内印出的切点（见下）——不同切点是不同实验。</td></tr>
+  <tr><td class="k">半透明色带</td><td>每条曲线的 Greenwood 95% 置信带。</td>
+    <td>带宽且互相重叠 = 证据弱，即使随访末端的 log-rank P 看起来很小。</td></tr>
+  <tr><td class="k">删失刻度</td><td>每个删失病人一个竖线刻度。</td>
+    <td>刻度在某个时间点之后密集堆叠，说明那之后几乎没有随访——曲线尾巴基本是外推。</td></tr>
+  <tr><td class="k">No. at risk 两行</td><td>每个横轴刻度上各组仍在风险中的病人数。</td>
+    <td>第一件要看的事：风险表掉到 3 个病人之后才「分开」的曲线是噪声。</td></tr>
+  <tr><td class="k">log-rank P、HR、95% CI、切点</td><td>印在面板内左下角。</td>
+    <td>报 HR 连同 CI，而不是只报 P：HR 0.62 [0.41–0.94] 是真实效应，0.62 [0.30–1.28] 不是。</td></tr>
+  <tr><td class="k">SVG / PNG（逐面板）</td><td>每个面板单独导出。</td>
+    <td>只导你要展示的面板；9 基因 × 3 终点 = 27 个文件。</td></tr>
+  <tr><td class="k">Palette</td><td>给 High / Low 曲线重配色。</td>
+    <td>同一张图里出现 Boxplot 时，让 High/Low 颜色与箱体水平色一致。</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">通用控件——Palette（配色）、<b>Abbr</b> 与 <b>?</b> 提示、<b>💡</b> 解读面板（Spatial / scRNA 里是图下的 <b>💡 BioNote</b>）、<b>docs</b> 锚点与 SVG / PNG 导出——在每个页签行为一致，统一在第 7 章说明。</p>
+
+<h3>13. Forest — 风险比一览</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-10-bulk-forest" alt="Forest 页签：带置信区间的风险比"></div>
+  <figcaption>图 18 —   <b>Forest</b>。每个基因一行：对数轴上的 HR 及其 95% CI；跨过 1.0 就表示没有证据表明对
+  终点有影响。</figcaption>
+</figure>
+<p>多个基因看同一个终点时，森林图是最紧凑的汇总：它把效应量排在一起，让你看出信号主要落在哪个基因上、置信区间
+是否互相重叠。CI 跨过 1.0 竖线的那几行，就是 KM 面板里「两条曲线没分开」的那些。</p>
+
+
+<h4>本页签的控件</h4>
+<table>
+  <thead><tr><th>控件</th><th>它做什么</th><th>怎么用</th></tr></thead>
+  <tbody>
+  <tr><td class="k">终点下拉</td><td>选择森林图汇总哪个生存终点（OS / DSS / PFI）。</td>
+    <td>换终点检查某个基因的 HR 是否稳定：只在 OS 上出现信号，可能被其他原因死亡拉出来的。</td></tr>
+  <tr><td class="k">行</td><td>每个特征一行，带 HR 与 95% CI（对数轴）。</td>
+    <td>按 CI 宽度来读：CI 窄是稳的估计，CI 宽是样本不足的猜测。</td></tr>
+  <tr><td class="k">HR = 1 竖线</td><td>无效应的参考线。</td>
+    <td>CI 跨过这条线就是「没有证据表明有影响」——不要写成「有趋势」。</td></tr>
+  <tr><td class="k">Multivariate Cox（校正）区块</td><td>第二组森林图，每个终点一张：把每个基因的 High/Low 分组与第 3 步勾选的临床变量放进同一个模型。</td>
+    <td>逐行与非校正森林图对比：HR 向 1.0 靠拢说明关联很大程度上被分期/分级/年龄解释了。没有可用协变量时该区块不出现（并给出说明）。</td></tr>
+  <tr><td class="k">SVG / PNG</td><td>非校正森林图整张导出；校正森林图各自单独导出。</td>
+    <td>一张图一次导出——校正区块是另一张图。</td></tr>
+  <tr><td class="k">Palette</td><td>给 HR 点重配色。</td>
+    <td>基因多、置信区间互相压在一起时有用。</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">通用控件——Palette（配色）、<b>Abbr</b> 与 <b>?</b> 提示、<b>💡</b> 解读面板（Spatial / scRNA 里是图下的 <b>💡 BioNote</b>）、<b>docs</b> 锚点与 SVG / PNG 导出——在每个页签行为一致，统一在第 7 章说明。</p>
+
+<h3>14. Sankey — 患者如何在分组间流动</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-11-bulk-sankey" alt="Sankey 页签：omics 分组与临床水平之间的患者流向"></div>
+  <figcaption>图 19 —   <b>Sankey</b>。患者从 omics 分组（High / Low）流进各临床水平；每条色带的宽度就是患者数。</figcaption>
+</figure>
+<p>Sankey 把 Fisher 检验背后那张 2×2 表变成可见的：富集（某个角上的患者比预期多）正是 odds ratio 在度量的东西；
+色带极细的不均衡图，是在提醒你这个检验靠的是寥寥几位患者。</p>
+
+
+<h4>本页签的控件</h4>
+<table>
+  <thead><tr><th>控件</th><th>它做什么</th><th>怎么用</th></tr></thead>
+  <tbody>
+  <tr><td class="k">色带悬停</td><td>某条流向的患者数与两侧类别。</td>
+    <td>这里就是 Fisher 检验用的那张 2×2 表——四个格子直接读。</td></tr>
+  <tr><td class="k">层级顺序</td><td>从左到右：特征（或 omics 分组），然后是你在第 3 步勾选临床变量时的顺序。</td>
+    <td>想换左右流向，回第 3 步按不同顺序勾选变量。</td></tr>
+  <tr><td class="k">「哪些变量被画进来」（💡 面板内）</td><td>列出进入图里的变量，并明确列出没进来的变量及原因（只有一个水平、两边注释都齐全的病人太少等）。</td>
+    <td>变量莫名消失时先读它：Sankey 要求两侧都有注释，注释稀疏的变量会静默掉出。</td></tr>
+  <tr><td class="k">SVG / PNG</td><td>保存流向图。</td>
+    <td>色带宽度与颜色是你要引用的东西——换配色前先导出。</td></tr>
+  <tr><td class="k">Palette</td><td>给节点与色带重配色。</td>
+    <td>水平超过 4 个时选区分度足够的方案；相邻同色色带会被读成一条流向。</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">通用控件——Palette（配色）、<b>Abbr</b> 与 <b>?</b> 提示、<b>💡</b> 解读面板（Spatial / scRNA 里是图下的 <b>💡 BioNote</b>）、<b>docs</b> 锚点与 SVG / PNG 导出——在每个页签行为一致，统一在第 7 章说明。</p>
+
+<h3>15. Heatmap — 基因 × 分组矩阵</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-12-bulk-heatmap" alt="Heatmap 页签：基因 × 分组平均 z-score 矩阵"></div>
+  <figcaption>图 20 —   <b>Heatmap</b>。行是基因、列是临床分组、格内是平均 z-score（蓝=低、白=平均、橙=高；
+  色标固定 −1…+1）。</figcaption>
+</figure>
+<p>这里行是<b>故意不聚类</b>的，因此保持你输入的顺序——当这些基因属于同一条已知通路时很有用。共享同一模式的
+一片行表示跨组的一致调控；单独一条异常的行，可能是技术伪影的候选。右侧图例可拖动筛选。</p>
+
+
+<h4>本页签的控件</h4>
+<table>
+  <thead><tr><th>控件</th><th>它做什么</th><th>怎么用</th></tr></thead>
+  <tbody>
+  <tr><td class="k">临床变量下拉</td><td>换一个变量重新切分列。</td>
+    <td>行保持输入顺序，所以换变量是最省事的办法：看哪一片基因跟着哪条临床轴走。</td></tr>
+  <tr><td class="k">右侧色标</td><td>蓝 = 低于数据集均值、白 = 平均、橙 = 高于；色标固定 −1…+1（z 值）。</td>
+    <td>固定上下限意味着两次打开页面的颜色可比——除非在图注里说明，不要重新缩放。</td></tr>
+  <tr><td class="k">图例拖动</td><td>筛选哪些格子在色阶内显示（吸附 0.1）。</td>
+    <td>拖一端把最强的变化单独拎出来，拖回 −1 / +1 复原。</td></tr>
+  <tr><td class="k">格子悬停</td><td>基因、分组与该格的确切平均 z 值。</td>
+    <td>数字从这里读，别按颜色估；光标所在格子会有强调边框。</td></tr>
+  <tr><td class="k">图高自适应</td><td>行数多时图变高（约每基因 40 px），而不是压扁。</td>
+    <td>40 个基因的签名会得到一张很长的图——导出时用全高，别在幻灯片里再缩小。</td></tr>
+  <tr><td class="k">SVG / PNG</td><td>保存矩阵。</td>
+    <td>整页宽度排版时 SVG 的行标签更清晰。</td></tr>
+  <tr><td class="k">Palette</td><td>换低 → 中 → 高的色带。</td>
+    <td>只有在色盲友好或期刊风格要求时才替换默认的蓝/白/橙。</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">通用控件——Palette（配色）、<b>Abbr</b> 与 <b>?</b> 提示、<b>💡</b> 解读面板（Spatial / scRNA 里是图下的 <b>💡 BioNote</b>）、<b>docs</b> 锚点与 SVG / PNG 导出——在每个页签行为一致，统一在第 7 章说明。</p>
+
+<h3>16. Association — 临床变量与共表达相关性</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-13-bulk-association" alt="Association 页签：临床-临床与基因-基因关联矩阵"></div>
+  <figcaption>图 21 —   <b>Association</b>。分类 × 分类 → Cramér's V；连续 × 连续 → Spearman ρ；
+  分类 × 连续 → η²。基因间共表达用 Spearman 并做层次排序。</figcaption>
+</figure>
+<p>这个页签讲的是<b>变量本身</b>，不是你选的基因：它告诉你两个临床变量是否冗余（stage 与 grade 通常冗余），
+以及哪些基因在样本间同涨同落。如果你准备解释的临床变量与另一个变量强关联，那么看到的基因关联可能只是后者的
+影子。选了突变层时，同一个页签会显示基因对之间的共现 / 互斥（Fisher + BH）。</p>
+
+
+<h4>本页签的控件</h4>
+<p class="muted" style="font-size:9.6pt">这个页签没有可设的参数——它按你勾选的变量和本次任务的基因对自动计算。
+所有可交互元素列在下表。</p>
+<table>
+  <thead><tr><th>控件 / 元素</th><th>它做什么</th><th>怎么用</th></tr></thead>
+  <tbody>
+  <tr><td class="k">临床 × 临床 矩阵</td><td>你勾选变量两两之间的关联（按类型选 Cramér's V / Spearman ρ / η²）。</td>
+    <td>悬停看系数、P 与显著性星号；对角线是变量自身。</td></tr>
+  <tr><td class="k">右侧色标 + 底部滑块</td><td>矩阵强度色阶（0–1）；横轴下方滑块可缩放列范围。</td>
+    <td>拖动滑块或用滚轮在宽矩阵里移动——10 个变量还放得下，再多就需要它。</td></tr>
+  <tr><td class="k">基因 × 基因 共表达矩阵</td><td>特征之间的 Spearman ρ，按层次聚类排序。</td>
+    <td>相邻行列因此是相似的基因——成块的一片是共调控模块，孤立的亮格是一对值得跟进的关系。</td></tr>
+  <tr><td class="k">共表达格子悬停</td><td>ρ、P 与共同病人数。</td>
+    <td>看 n：12 个病人身上的 ρ 0.9 和 300 个病人身上的 0.9 不是同一种证据。</td></tr>
+  <tr><td class="k">共表达图例拖动</td><td>筛选显示的 ρ 区间。</td>
+    <td>用来单独看强正相关（红）或强负相关（蓝）。</td></tr>
+  <tr><td class="k">突变共现热图（仅 MUT 层）</td><td>按病人级 2×2 表做 Fisher 精确检验，BH 校正；红 = 互斥，蓝 = 共现。</td>
+    <td>OR 方向看提示框——颜色编码的是 −log10(FDR)，不是效应大小。</td></tr>
+  <tr><td class="k">共现配对表</td><td>每个被测基因对的方向、OR、P、FDR 与四个格子计数。</td>
+    <td>按 FDR 排序；需要 ≥ 2 个基因，若所选基因在该队列里都没有突变，会给出解释性空状态而不是空白图。</td></tr>
+  <tr><td class="k">SVG / PNG（逐矩阵）</td><td>三张图三次独立导出。</td>
+    <td>导你正在讲的那张——临床矩阵与基因矩阵的文件名不同。</td></tr>
+  <tr><td class="k">Palette</td><td>给页签里所有矩阵重配色。</td>
+    <td>突变热图建议保留默认：红/蓝对应互斥/共现是读者预期的约定。</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">通用控件——Palette（配色）、<b>Abbr</b> 与 <b>?</b> 提示、<b>💡</b> 解读面板（Spatial / scRNA 里是图下的 <b>💡 BioNote</b>）、<b>docs</b> 锚点与 SVG / PNG 导出——在每个页签行为一致，统一在第 7 章说明。</p>
+
+<h3>17. ROC — 对一个二分类结局的判别能力</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-14-bulk-roc" alt="ROC 页签：每个基因的 ROC 曲线与 AUC"></div>
+  <figcaption>图 22 —   <b>ROC</b>。每个基因对每个二分类临床变量都评一次；AUC 接近 1 表示能很好地区分两组，
+  0.5 表示等同随机。</figcaption>
+</figure>
+<p>ROC 问的是与气泡图略有不同的问题：不是「中位数是否不同」，而是「这个基因能不能把样本排到正确的组里」。
+表达数据里 AUC 0.7–0.8 属于中等信号；在样本量不大的队列里 AUC 高过 0.9，通常值得怀疑数据泄漏，或者分组定义
+本身就是由该基因推出来的。</p>
+
+
+<h4>本页签的控件</h4>
+<table>
+  <thead><tr><th>控件</th><th>它做什么</th><th>怎么用</th></tr></thead>
+  <tbody>
+  <tr><td class="k">AUC 图例（图右侧）</td><td>每条曲线一个条目——肿瘤 vs 正常，以及每个二分类临床变量——并标出 AUC。</td>
+    <td>点条目可隐藏/显示该曲线，用来单独比较两三个候选基因。</td></tr>
+  <tr><td class="k">曲线方向</td><td>所有曲线都翻到 AUC ≥ 0.5；图例名给出正方向。</td>
+    <td>不要把曲线位置读成「在 X 组里更高」——方向在图例名里，不在曲线形状里。</td></tr>
+  <tr><td class="k">虚线对角线</td><td>随机线（AUC = 0.5）。</td>
+    <td>贴着对角线的曲线没有判别力，不管背后的组间检验 P 多小。</td></tr>
+  <tr><td class="k">悬停曲线</td><td>基因、变量与该点的 (FPR, TPR)。</td>
+    <td>用来报「固定特异度下的敏感度」（例如 FPR = 0.2 处的 TPR）。</td></tr>
+  <tr><td class="k">Skipped 提示行</td><td>列出没有产生曲线的变量（非二分类、或某组病人太少）。</td>
+    <td>别以为变量被忽略了——三水平的变量本来就给不出 ROC 曲线。</td></tr>
+  <tr><td class="k">SVG / PNG</td><td>按当前状态保存（包含你隐藏掉的曲线）。</td>
+    <td>先隐藏不要的曲线再导出，比事后裁剪干净。</td></tr>
+  <tr><td class="k">Palette</td><td>给曲线重配色。</td>
+    <td>曲线多时用右侧图例（带色块）来认基因，而不是靠线的颜色。</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">通用控件——Palette（配色）、<b>Abbr</b> 与 <b>?</b> 提示、<b>💡</b> 解读面板（Spatial / scRNA 里是图下的 <b>💡 BioNote</b>）、<b>docs</b> 锚点与 SVG / PNG 导出——在每个页签行为一致，统一在第 7 章说明。</p>
+
+<h3>18. GSEA — 通路层面的富集</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-15-bulk-gsea" alt="GSEA 页签：带 NES、P 与 FDR 的富集柱状图"></div>
+  <figcaption>图 23 —   <b>GSEA</b>。按标准化富集分数（NES）排序的基因集，附名义 P 与 FDR。图在 10 次置换后
+  先出现，再经 50 → 100 → 500 逐步细化。</figcaption>
+</figure>
+<figure class="fig">
+  <div class="frame"><img class="closeup" data-fig="fig-27-gsea-closeup" alt="close-up of the chart area"></div>
+  <figcaption>图 24 —  <b>GSEA 页签特写</b>：按 NES 排序的基因集与名义 P、FDR，下方是所选基因集的 running-sum 曲线。</figcaption>
+</figure>
+
+<p>GSEA 把「我的基因动了」升级成「这条通路动了」。顶部先选对比（要比较的两个临床水平）；running-sum 曲线显示
+基因集成员在排序基因列表中的位置，条形码标出每个命中基因。读 NES 要连 FDR 一起看：GSEA 里常用的探索性阈值是
+FDR 0.25，而不是 0.05。因为计算是渐进式的，置换累积过程中初步排序略有变化是正常的。</p>
+
+
+<h4>本页签的控件</h4>
+<table>
+  <thead><tr><th>控件</th><th>它做什么</th><th>怎么用</th></tr></thead>
+  <tbody>
+  <tr><td class="k">对比下拉（可搜索）</td><td>选择临床对比：一个水平 vs 其余全部（2 个水平 → 1 个对比，3 个 → 3 个，4 个 → 4 个）。</td>
+    <td>可以直接输入筛选。图上方的说明写明了当前对比的两个组（A / B），因此 NES 的正负不会读反。</td></tr>
+  <tr><td class="k">柱状图（NES）</td><td>每个富集基因集一根柱子：正 = 在 A 组升高（橙），负 = 在 B 组升高（蓝），灰 = 不显著（名义 P ≥ 0.05）。</td>
+    <td>看 FDR，不要只看柱子长短：500 次置换下，GSEA 的探索性阈值通常是 FDR 0.25。</td></tr>
+  <tr><td class="k">点击柱子</td><td>把该基因集的 running enrichment 曲线加载到下方。</td>
+    <td>看峰的位置和 leading-edge 成员数——只靠三个基因富集的集合，不是通路级变化。</td></tr>
+  <tr><td class="k">Running-enrichment 曲线</td><td>所选基因集的经典 GSEA 曲线：running sum、命中条形码、峰值钉标。</td>
+    <td>峰在左 = 集合成员集中在排序顶端（在 A 组升高）；峰在右 = 在 B 组升高。</td></tr>
+  <tr><td class="k">进度条</td><td>显示置换完成数（目标 500）。约 10 次置换后曲线就已可看。</td>
+    <td>数字会继续细化：「preliminary」表示 NES 与 FDR 还可能变动。要引用接近阈值的 FDR 时，等 500 次跑完。</td></tr>
+  <tr><td class="k">结果表</td><td>每个基因集的 NES、名义 P、FDR、大小与 leading edge；可排序，每页 10 行。</td>
+    <td>按 FDR 排看排名、按 NES 排看方向、用 Size 去掉过小的集合。leading edge 列就是产生信号的基因——拿去做后续验证。</td></tr>
+  <tr><td class="k">DB 标签</td><td>该基因集来自哪个库（KEGG、Reactome、GO 等）。</td>
+    <td>两个同名基因集带不同 DB 标签时，引用名称要把标签一起写上。</td></tr>
+  <tr><td class="k">SVG / PNG</td><td>柱状图与曲线是两张图，各自导出。</td>
+    <td>曲线承担论证时两张都要导。</td></tr>
+  <tr><td class="k">Palette</td><td>给 NES 柱重配色。</td>
+    <td>图上没有图例时保留默认的正负配色逻辑——读者默认橙色 = 在所述组里升高。</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">通用控件——Palette（配色）、<b>Abbr</b> 与 <b>?</b> 提示、<b>💡</b> 解读面板（Spatial / scRNA 里是图下的 <b>💡 BioNote</b>）、<b>docs</b> 锚点与 SVG / PNG 导出——在每个页签行为一致，统一在第 7 章说明。</p>
+
+<h3>19. Pathview — KEGG 通路地图</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-16-bulk-pathview" alt="Pathview 页签：标出命中基因的 KEGG 通路图"></div>
+  <figcaption>图 25 —   <b>Pathview</b>。至少命中 5 个基因的通路，按最显著的基因 FDR 排序；前三条画在各自的
+  KEGG 地图上，命中基因高亮。</figcaption>
+</figure>
+<p>Pathview 回答「我的基因落在通路图的哪个位置」。颜色跟随基因的关联强度，所以通路只在一侧亮起时，说明是该通路的
+某一支随临床变量变化。它是对同一批统计量的呈现层，不是额外的证据。</p>
+
+
+<h4>本页签的控件</h4>
+<table>
+  <thead><tr><th>控件</th><th>它做什么</th><th>怎么用</th></tr></thead>
+  <tbody>
+  <tr><td class="k">通路卡片</td><td>每条通路一张 KEGG 地图，按最显著的基因 FDR 排序，标题带 KEGG id 与命中数。</td>
+    <td>每条通路至少命中 5 个你的基因才会画出来；页签空着时应该加基因，而不是期待换一种排序。</td></tr>
+  <tr><td class="k">Highlight hit（每张图的复选框）</td><td>把你分析的基因用红框描出来。</td>
+    <td>想让颜色单独承担信息就关掉；要在幻灯片里让读者一眼找到你的基因就打开。</td></tr>
+  <tr><td class="k">色带与数值标注</td><td>检出基因按 omics 值着五级色；色带下方印的 min / mid / max 是本数据集真实范围。</td>
+    <td>比较两条通路时把这三个数一起报——同一个色深在不同数据集里可能是不同取值。</td></tr>
+  <tr><td class="k">灰色节点</td><td>图上在该数据集里没有检出的基因。</td>
+    <td>灰 = 没有数据，不是低表达；不要把灰点读成下调基因。</td></tr>
+  <tr><td class="k">KEGG id 链接</td><td>在新标签页打开 kegg.jp 上的原图。</td>
+    <td>静态图裁掉的反应与方向箭头可以在那里看。</td></tr>
+  <tr><td class="k">SVG 按钮（每张卡片）</td><td>把这一条通路单独下载为矢量。</td>
+    <td>要一张图进文章时用它，比截图干净。</td></tr>
+  <tr><td class="k">滚动区域（每张卡片）</td><td>每张图在固定高度的框里滚动。</td>
+    <td>滚到关心的通路分支；下载得到的始终是完整地图，不是可见的那一块。</td></tr>
+  <tr><td class="k">Retry</td><td>KEGG 抓取失败后重渲染。</td>
+    <td>KEGG 渲染是页面上最慢的一步（最长约 30 秒），只有失败时才会出现。</td></tr>
+  <tr><td class="k">Palette</td><td>换色带，但不会重新请求地图。</td>
+    <td>换配色是就地替换，所以是瞬时的。</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">通用控件——Palette（配色）、<b>Abbr</b> 与 <b>?</b> 提示、<b>💡</b> 解读面板（Spatial / scRNA 里是图下的 <b>💡 BioNote</b>）、<b>docs</b> 锚点与 SVG / PNG 导出——在每个页签行为一致，统一在第 7 章说明。</p>
+
+<h3>20. Spatial — 空间转录组</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-19-spatial-tab" alt="Spatial 页签：细胞类型图、界面、基因表达与配体-受体面板"></div>
+  <figcaption>图 26 —   <b>Spatial</b>（仅 Integrative Hub）。四个面板：每个 spot 的主导细胞类型、肿瘤–间质界面、
+  单基因表达与签名分数；其后是 L–R 通讯、L–R × 临床、以及 Moran's I。</figcaption>
+</figure>
+<figure class="fig">
+  <div class="frame"><img class="closeup" data-fig="fig-29-spatial-closeup" alt="close-up of the panel"></div>
+  <figcaption>图 27 — <b>空间面板特写</b>：spot 级细胞类型图与肿瘤–间质界面，在整页截图里小到读不清。</figcaption>
+</figure>
+
+<p>空间数据集保留每个 spot 的坐标，于是页面可以展示组织结构而不是每个样本一个数。你已经熟悉的统计仍然适用，
+只是分成两个层次：<b>spot 层</b>（表达、模块分数、相邻 spot 的配体–受体分数、199 次置换的 Moran's I 空间自相关）
+与<b>切片层</b>（细胞类型比例对临床变量、逐切片相关性）。实践提醒：一个切片至少要几百个 spot，邻接图才有意义；
+Moran 面板是页面上最重的计算，可能要几秒，并且会与其他重请求一起排队。</p>
+
+
+<h4>本页签的控件 — 切片层</h4>
+<table>
+  <thead><tr><th>控件</th><th>它做什么</th><th>怎么用</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Sample（slide）下拉，可搜索</td><td>切换切片。标签是 <code>(技术) 切片 id · ICB 状态</code>，右侧一行给出 spot 数与组织类型。</td>
+    <td>可输入切片 id 或技术名筛选。下方所有面板都会为新切片重算，给它一两秒——spot 数是确认「加载对了切片」最省事的检查。</td></tr>
+  <tr><td class="k">1.1 — Colour by</td><td>同一批 spot 的三种着色：<b>Major cell type</b>、<b>Deconvolution (dominant)</b>、<b>Cell type (raw)</b>（后两个只在切片带该注释时出现）。</td>
+    <td>粗略架构用 major；需要每个 spot 的主导比例用 deconvolution；想看原始注释标签用 raw。放大超过 4× 时点会变成每个 spot 的组成饼图。</td></tr>
+  <tr><td class="k">1.2 — tumor_score 阈值</td><td>把去卷积癌细胞比例判成肿瘤 / 正常的阈值（0.3 / 0.4 / 0.5 / 0.6，默认 0.4），正常 spot 紧邻肿瘤 spot 时判为界面。</td>
+    <td>调低（0.3–0.4）：灵敏，能抓到浸润边缘，但肿瘤掩膜变大变噪。调高（0.5–0.6）：严格「肿瘤占多数」，正常集更干净，可能漏掉低比例的浸润边缘。切片无去卷积时面板会注明「based on major cell type」。</td></tr>
+  <tr><td class="k">1.3 — 基因选择器</td><td>单基因 spot 表达，按 <code>log1p(UMI)</code> 着色；输入即搜本数据集基因。</td>
+    <td>输入符号后从列表里选。图上方的颜色图例（visualMap）同时是过滤器——拖动它可隐藏低表达 spot。</td></tr>
+  <tr><td class="k">1.4 — 签名选择器</td><td>模块分数 = 你添加的 1–50 个基因的 <code>log1p(UMI)</code> 均值（回车或点 <b>Add</b>，标签上的 × 删除）。</td>
+    <td>用来问「某个程序在哪里活跃」，而不是「某个基因在哪里高」。上限 50 个基因是为了让分数保持可解释。</td></tr>
+  <tr><td class="k">图例带（每张图下）</td><td>细胞类型颜色的分类图例，折行排在图下。</td>
+    <td>类别名从这里读——空间图上本身没有文字标签。</td></tr>
+  <tr><td class="k">缩放 / 迷你地图</td><td>滚轮缩放、拖动平移；放大后左上出现迷你地图与可拖动取景框。</td>
+    <td>在迷你地图里拖取景框可以在大切片上快速跳转，比反复平移省事。spot 尺寸有上限，放大后仍然可读。</td></tr>
+  <tr><td class="k">PNG / SVG（逐图）</td><td>按当前缩放导出每张图。</td>
+    <td>空间图点数可达千万级：超大图只导出 PNG（点 SVG 会给出提示）。</td></tr>
+  <tr><td class="k">💡 BioNote（逐图）</td><td>给出该图的生物学读法。</td>
+    <td>颜色看懂了但不知道怎么解释时先读它。</td></tr>
+  </tbody></table>
+
+<h4>本页签的控件 — 统计与通讯</h4>
+<table>
+  <thead><tr><th>控件</th><th>它做什么</th><th>怎么用</th></tr></thead>
+  <tbody>
+  <tr><td class="k">2.1 — Cell type + Clinical</td><td>跨切片的细胞类型比例对临床变量（Spearman ρ，线性拟合与 95% CI）。</td>
+    <td>细胞类型在下拉里分组（TME 主要类型 / 去卷积 / 原始）。临床变量是二分类时拟合是线性概率近似——读 ρ 与 P，不要读斜率。P 未做多重校正。</td></tr>
+  <tr><td class="k">2.2 — Cell type A、Cell type B、Clinical group</td><td>切片内两种去卷积比例的共定位（逐切片 Spearman ρ），再按临床分组画箱线图。</td>
+    <td>B 不能等于 A（下拉会自动排除）。需要逐 spot 比例；没有时面板会说明缺去卷积，而 2.1 仍可用。</td></tr>
+  <tr><td class="k">3 — Genes（L–R）</td><td>要打分的配体 / 受体；配体×受体对通过相邻 spot 对的共表达求和打分。</td>
+    <td>从你有假设的配对开始（例如 SPP1 → CD44）。这个分数是描述性的——没有按表达水平归一化、也不做检验，用来给候选排序。</td></tr>
+  <tr><td class="k">3 — By sender class / Type-pair heatmap</td><td>同一批 L–R 分数的两种视图：按发送方 spot 的组织类别堆叠，或画发送方 × 接收方细胞类型热图。</td>
+    <td>发送方视图回答「谁在发」，类型对视图回答「谁在收」。热图按行归一化（每个发送方信号的份额），避免类型大小主导——原始分数留在提示框里。</td></tr>
+  <tr><td class="k">3 — L–R 配对下拉（热图视图）</td><td>选择画哪一对的发送方 × 接收方矩阵。</td>
+    <td>不用离开页签就能比较两对配体的路由。</td></tr>
+  <tr><td class="k">4 — Clinical + Genes（L–R by group）</td><td>逐切片 L–R 分数在两个临床组之间比较（Mann–Whitney U；连续变量按中位数分 High/Low）。</td>
+    <td>需要 ≥ 2 组且切片数足够；P 是逐对计算的——用来排序，不要当定论。</td></tr>
+  <tr><td class="k">5 — Genes（Moran's I）</td><td>所选基因在相邻 spot 上的空间自相关（I &gt; 0 聚集、≈ 0 随机、&lt; 0 分散；P 来自 199 次置换）。</td>
+    <td>页签里最重的计算：会与其他重请求排队，可能要几秒。I 接近 0 说明这个基因没有空间结构——这是值得报告的阴性结果。</td></tr>
+  <tr><td class="k">Retry</td><td>重跑失败的面板（例如邻接打分超时）。</td>
+    <td>一般点一次就好；连续两次失败说明问题出在切片本身，而不是请求。</td></tr>
+  <tr><td class="k">可用性提示</td><td>解释缺失的能力：完全没有空间数据、该切片没有逐 spot 表达、没有去卷积比例、没有邻接图。</td>
+    <td>先读它再怀疑是 bug——每条都写明了面板需要什么数据。</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">通用控件——Palette（配色）、<b>Abbr</b> 与 <b>?</b> 提示、<b>💡</b> 解读面板（Spatial / scRNA 里是图下的 <b>💡 BioNote</b>）、<b>docs</b> 锚点与 SVG / PNG 导出——在每个页签行为一致，统一在第 7 章说明。</p>
+
+<h3>21. scRNA — 细胞类型组成</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-17-scrna-tab" alt="scRNA 页签：meta-cell UMAP、lineage 组成与 marker 热图"></div>
+  <figcaption>图 28 —   <b>scRNA</b>（仅 Integrative Hub）。按细胞类型或基因着色的 meta-cell UMAP、lineage 级投影、
+  逐样本组成条与 marker 热图。</figcaption>
+</figure>
+<p>单细胞数据集提供两类不同的东西。第一，与 OCEA 页签共用的样本级平均表达——所以 Bubble / Boxplot / GSEA 会把
+scRNA 队列当作 bulk 来处理。第二，组成：每个样本中各细胞类型的比例，可以与临床变量做检验（组成 × 临床），也可以
+彼此做检验。读组成时要记得它是成分数据：比例之和为 1，某一类升高必然意味着其他类被压低。</p>
+
+
+<h4>本页签的控件 — 两张 UMAP 面板</h4>
+<table>
+  <thead><tr><th>控件</th><th>它做什么</th><th>怎么用</th></tr></thead>
+  <tbody>
+  <tr><td class="k">1.1 Colour by</td><td>meta-cell 总览的四种着色：<b>Cell type</b>、<b>Gene expression</b>、<b>Signature (module)</b>、<b>QC metric</b>。</td>
+    <td>细胞类型看解剖结构、基因/签名看功能、QC 看数据质量。换着色不会重新聚类，只换颜色。</td></tr>
+  <tr><td class="k">1.1 Top / Sub cell type</td><td>按细胞类型着色时用哪一层注释（粗的 major 还是细的 sub）。</td>
+    <td>先粗后细：某一类看起来异质时切到 sub，看是哪个亚型在驱动。</td></tr>
+  <tr><td class="k">1.1 基因 / 签名选择器</td><td>按单基因（log1p）或 2–50 个基因的平均模块分数给 meta-cell 着色。</td>
+    <td>第 2 步输入的签名已预填在签名图里；可以再加一个程序，在同一张图上比较两个签名。</td></tr>
+  <tr><td class="k">1.1 QC metric</td><td>UMI 数、检出基因数、线粒体比例、核糖体比例。</td>
+    <td>用线粒体比例找「自己成一个岛」的应激/濒死细胞——那个岛通常是伪影，不是细胞类型。</td></tr>
+  <tr><td class="k">1.1 link to right lineage（开关）</td><td>在总览上高亮 1.2 中选中谱系的细胞。</td>
+    <td>打开可定位某谱系在整个生态里的位置；想干净地读总览颜色就关掉。</td></tr>
+  <tr><td class="k">1.2 Lineage 下拉（可搜索）</td><td>右侧要投影的谱系；每个选项带细胞数与亚型数。</td>
+    <td>选你假设涉及的谱系；点 ✕ 清空。</td></tr>
+  <tr><td class="k">1.2 Projection</td><td><b>Re-clustered UMAP</b>（该谱系细胞单独重投影）与 <b>Full-dataset UMAP</b>（同一批细胞放在全数据集坐标上）。</td>
+    <td>重聚类能暴露总览里被掩盖的亚型；全数据集投影与 1.1 共用坐标系，因此两张图可以按位置对照。</td></tr>
+  <tr><td class="k">1.2 Colour by</td><td>谱系内部的细胞类型 / 基因表达 / 签名。</td>
+    <td>这里刻意不提供临床变量着色：这张图只讲转录身份。</td></tr>
+  <tr><td class="k">1.3 小提琴面板</td><td>按细胞类型的基因表达（高斯核密度小提琴、中位线、每组标注表达比例）。跟随 1.1 / 1.2 选的基因；选了基因才出现。</td>
+    <td>先看表达百分比再看位移：在 4% 细胞里表达的基因也能画出很高的小提琴。</td></tr>
+  <tr><td class="k">缩放 / 平移 / 导出</td><td>滚轮缩放、拖动平移；每张图有自己的 PNG / SVG。</td>
+    <td>导出跟随当前视野——先放大到要展示的区域再导。</td></tr>
+  </tbody></table>
+
+<h4>本页签的控件 — 组成与 marker</h4>
+<table>
+  <thead><tr><th>控件</th><th>它做什么</th><th>怎么用</th></tr></thead>
+  <tbody>
+  <tr><td class="k">2.1 Cell type + Clinical</td><td>逐样本细胞类型比例对临床变量（Spearman ρ，线性拟合与 95% CI）。</td>
+    <td>比例是成分数据，某一类的 ρ 与其他类不独立；P 是未校正的单次检验。</td></tr>
+  <tr><td class="k">2.2 Cell type + Clinical</td><td>同一批比例的分组箱线图，每个样本一个抖动点。</td>
+    <td>用来展示 2.1 的 ρ 背后的离散程度——两组均值不同，可能没有任何样本重叠。</td></tr>
+  <tr><td class="k">3.1 Level / Lineage / Order by clinical</td><td>逐样本堆叠组成：谱系层（约 7 类）或某一谱系的亚型；样本按临床变量排序，标签色带也按该变量着色。</td>
+    <td>用亚型层展示单一谱系内部的变化；图下方的色带图例写明了各组的颜色。</td></tr>
+  <tr><td class="k">3.2 Markers / cell type</td><td>每个细胞类型画几个 top marker（top 4 / 6 / 8 / 10 / 15）。</td>
+    <td>少一些更好读，多一些覆盖面更广。列是 marker 基因，按所属细胞类型着色。</td></tr>
+  <tr><td class="k">3.2 Sample order</td><td>样本行按临床变量排序（并上色带）。</td>
+    <td>找一块与某个临床组对齐的 marker 区块——那是「组成 + 表达」联合的故事。</td></tr>
+  <tr><td class="k">热图图例拖动</td><td>筛选 marker 热图的表达区间。</td>
+    <td>热图色阶<i>不是</i>用来排 marker 的富集倍数，所以稀有细胞类型的高排名 marker 在热图上可能看起来很淡。</td></tr>
+  <tr><td class="k">可用性提示</td><td>说明数据集不是单细胞、或某个面板没有数据。</td>
+    <td>先读它再重跑：只有 Integrative Hub 的单细胞数据集支持这个页签。</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">通用控件——Palette（配色）、<b>Abbr</b> 与 <b>?</b> 提示、<b>💡</b> 解读面板（Spatial / scRNA 里是图下的 <b>💡 BioNote</b>）、<b>docs</b> 锚点与 SVG / PNG 导出——在每个页签行为一致，统一在第 7 章说明。</p>
+
+<h3>22. 3D Embedding — 样本的 PCA/UMAP 投影</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-18-embedding" alt="3D Embedding 页签：样本投影到三维空间并按临床变量着色"></div>
+  <figcaption>图 29 —   <b>3D Embedding</b>。用 2,000 个变异最大的基因，把所有样本投到前三个主成分（PCA）或 UMAP 上；
+  按临床变量着色就能看出这个变量是否在结构上区分队列。</figcaption>
+</figure>
+<p>把它当作第一眼的质量检查：如果按你的临床变量着色后样本毫无结构，那么别处的强关联值得再核一遍。投影在第一次打开时
+现算（PCA 快且线性，UMAP 更慢），随后按数据集与层缓存，之后再打开是瞬时的。它需要连续型 omics 层——只有突变的
+任务没有可投影的数值；Integrative Hub 的单细胞 / 空间数据集也不提供它，那类表达在 scRNA 与 Spatial 页签里。</p>
+
+
+<h4>本页签的控件</h4>
+<table>
+  <thead><tr><th>控件</th><th>它做什么</th><th>怎么用</th></tr></thead>
+  <tbody>
+  <tr><td class="k">PCA / UMAP 按钮组</td><td>切换投影：用变异最大的 2 000 个基因做 PCA，或对同一矩阵做 UMAP。</td>
+    <td>先看 PCA（全局方差结构，坐标轴带着解释方差）；要问「哪些样本是邻居」时用 UMAP，它能把 PCA 里重叠的亚群分开。</td></tr>
+  <tr><td class="k">Colour by clinical feature</td><td>按本次任务的任一临床变量给点上色；可清空。</td>
+    <td>换着色不会重算投影。清空后点变成单色，只想看几何结构时更清楚。</td></tr>
+  <tr><td class="k">右侧图例栏</td><td>着色变量的每个水平一项，并给出样本数；无注释的样本为灰色，标为「not annotated」。</td>
+    <td>解释某个簇之前先看计数——只有 4 个样本的「独立组」不是亚群。</td></tr>
+  <tr><td class="k">拖拽 / 滚轮 / 右键拖动</td><td>旋转、缩放、平移三维场景。</td>
+    <td>相信一个分离之前先转一转：一个视角里分开的簇，换个角度往往重叠。</td></tr>
+  <tr><td class="k">PNG（仅此格式）</td><td>图由 WebGL 渲染，导出为当前视野的位图 PNG。</td>
+    <td>这个页签没有 SVG；先把旋转与缩放调到要展示的角度再导出。</td></tr>
+  <tr><td class="k">计算中提示条</td><td>投影构建期间显示「Computing PCA…」/「Computing UMAP…」。</td>
+    <td>大队列第一次算 UMAP 要等一会儿，缓存之后是瞬时的。</td></tr>
+  <tr><td class="k">空状态 / 不可用状态</td><td>解释为什么没有图：omics 层不是连续型，或者是 Integrative Hub 的单细胞 / 空间数据集。</td>
+    <td>按提示走——改用 scRNA 或 Spatial 页签，别等一个不会出现的投影。</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">通用控件——Palette（配色）、<b>Abbr</b> 与 <b>?</b> 提示、<b>💡</b> 解读面板（Spatial / scRNA 里是图下的 <b>💡 BioNote</b>）、<b>docs</b> 锚点与 SVG / PNG 导出——在每个页签行为一致，统一在第 7 章说明。</p>
+
+<h2>第四部分 — 方法与数字</h2>
+
+<h3>23. 一次比较是怎么构造出来的</h3>
+<h4>omics 分组</h4>
+<p>每个特征（或平均后的 z-score 签名）在该数据集的患者范围内按<b>中位数</b>切成 High 与 Low，用的是你所选层的
+数值。单特征就按这个特征切，签名就按平均分切。</p>
+<h4>临床分组</h4>
+<ul>
+  <li><b>有序 / 分类变量</b>（分期、分级、受体状态）：每个水平是一组；两水平变量直接构成 High / Low 对比，
+  多水平逐个水平检验。</li>
+  <li><b>连续变量</b>（年龄、BMI、TMB、通路评分）：按中位数切成 High / Low，或在相关性分析中作为连续轴使用。</li>
+  <li><b>生存终点</b>（OS / DSS / PFI）：时间 + 事件状态，用 Cox 与 log-rank，而不是 Fisher。</li>
+</ul>
+<h4>样本 → 患者的映射</h4>
+<p>检验在<b>患者</b>层面进行：同一患者有多个样本时先合并，因此一位患者不会两次进入同一张 2×2 表。这也是为什么
+结果里的患者数可能小于数据集卡片上的样本数。</p>
+
+<h3>24. 页面用到的每一个统计检验</h3>
+<table>
+  <thead>
+  <tr><th>问题</th><th>检验</th><th>细节</th></tr></thead>
+  <tbody>
+  <tr><td class="k">omics High vs 临床 High/Low</td><td>Fisher 精确检验（双侧）</td><td>2×2 表；odds ratio =
+    ad/bc；零格用 Haldane–Anscombe +0.5 校正；95% CI 用对数法；要求 n ≥ 4。</td></tr>
+  <tr><td class="k">生存差异</td><td>Cox PH + log-rank</td><td>lifelines 给出 HR 与 95% CI，log-rank 给 P；
+    要求至少 10 位患者且至少 1 个事件。校正面板是「一个基因 + 所选协变量」。</td></tr>
+  <tr><td class="k">组间差异</td><td>Kruskal–Wallis</td><td>非参数比较各临床分组的 omics 值；每组至少 5 个样本。</td></tr>
+  <tr><td class="k">肿瘤 vs 正常</td><td>Mann–Whitney U（双侧）</td><td>仅连续层（Expr / Meth / Prot / Phospho…）；
+    CNA 与 MUT 是分类数据，排除在外；每侧至少 3 个样本。</td></tr>
+  <tr><td class="k">多重检验</td><td>Benjamini–Hochberg FDR</td><td>在各自检验族内校正（单基因行与多基因签名分开）；
+    强制单调、上限为 1。</td></tr>
+  <tr><td class="k">临床 × 临床</td><td>Cramér's V / Spearman / η²</td><td>分类×分类 → Cramér's V（基于 χ²）；
+    连续×连续 → Spearman；分类×连续 → η² 加单因素方差分析 P；至少 20 位共同患者。</td></tr>
+  <tr><td class="k">基因 × 基因共表达</td><td>Spearman ρ + 层次聚类</td><td>对 1 − |ρ| 做平均连接聚类；
+    每对至少 10 个共同样本。</td></tr>
+  <tr><td class="k">判别能力</td><td>ROC / AUC</td><td>每个基因对每个二分类临床变量。</td></tr>
+  <tr><td class="k">突变基因对</td><td>Fisher 精确检验 + BH</td><td>患者级 2×2；OR &lt; 1 = 互斥，OR &gt; 1 = 共现。</td></tr>
+  <tr><td class="k">通路富集</td><td>GSEA（基因集置换）</td><td>NES、名义 P、FDR；渐进检查点 10 → 50 → 100 → 500 次置换。</td></tr>
+  <tr><td class="k">空间聚集</td><td>Moran's I</td><td>按邻接加权的逐基因自相关；P 由 199 次随机空间置换得出
+    （可报告的最小 P = 0.005）。</td></tr>
+  <tr><td class="k">配体–受体</td><td>相邻 spot 对评分</td><td>相邻 spot 对上配体 × 受体表达的求和，再按对数归一化。</td></tr>
+
+  </tbody></table>
+
+<h3>25. 临床变量与衍生评分</h3>
+<p>第 3 步把可分析的变量分成三类：<b>临床 / 元数据</b>（pT/pN/pM 分期、stage、grade、组织学、ER/PR/HER2 受体、
+性别、年龄、BMI、吸烟、生存状态）、<b>治疗</b>（药物、治疗线数、CR/PR/SD/PD 之类疗效、ICB 反应）、以及
+<b>评分</b>（免疫浸润估计、签名分数、MSigDB / PARADIGM 通路活性、TMB）。评分是数值变量：2×2 检验里按中位数切分，
+相关性分析里作为连续轴使用。</p>
+<p>只有数据集真正注释了的变量才会出现，选择器会显示有多少位患者带值。这个数字——而不是样本数——才是检验的有效 n。</p>
+
+<h3>26. 局限：这个页面不能告诉你什么</h3>
+<ul>
+  <li><b>默认单变量。</b>显著关联不等于独立于分期、分级或年龄；只有校正 Cox 面板能处理这一点，而且是一次一个基因。</li>
+  <li><b>中位数切分会丢信息。</b>对连续变量按中位数切分稳健但粗糙；真有剂量效应的变量可能被低估。</li>
+  <li><b>多重校正很严。</b>50 个特征 × 10 个变量就是 500 次检验；要预期 FDR 会刷掉大部分原始 P 的提示。</li>
+  <li><b>小队列。</b>20 个样本以下，分类检验很少能在校正后存活；生存面板还要求至少 10 位患者且有事件。</li>
+  <li><b>Integrative Hub 的特殊性。</b>由单细胞或 spot 矩阵算出的样本级 mean log1p 与 bulk RNA-seq 是不同的测量——
+  统计相同，解释不同。部分空间切片完全没有表达值，个别数据集的基因面板在不同切片间被切开；那里 L–R 或 Moran
+  面板为空反映的是数据，不是分析失败。</li>
+  <li><b>不做因果推断。</b>这里全是关联。</li>
+</ul>
+
+<h2>第五部分 — 自己的数据与速查</h2>
+
+<h3>27. 分析你自己的数据</h3>
+<p><b>Upload Data</b>（在第 1 步内）接受一个小型 omics 矩阵，外加一份可选的临床表：首行是样本 id，首列是特征 id，
+其余为文本/数值。上限刻意设置得不大（5,000 特征 × 2,000 样本，至少 10 个样本），并且上传是临时的——文件在上传
+两小时后被删除，需要的东西请提前下载。上传完成后，它在第 2–3 步里和目录里的数据集一样使用；空间、scRNA 与
+3D Embedding 页签依赖目录侧的结构数据，会保持不可用。</p>
+<div class="box warn">
+  <div class="t">上传之前先检查</div>
+  <p>样本 id 是否唯一、矩阵里有没有重复的特征行、临床表的 id 列是否与矩阵表头完全一致。只要有一个 id 对不上，
+  那个样本就会被悄悄丢掉。</p>
+</div>
+
+<h3>28. 白话术语表</h3>
+<table class="kv">
+  <tr><td class="k">OCEA</td><td>Omics–Clinical Enrichment Analysis，本页面这一整套检验的统称。</td></tr>
+  <tr><td class="k">特征（feature）</td><td>你检验的 omics 单元：基因、探针、CpG 位点、磷酸化位点，或带突变的基因。</td></tr>
+  <tr><td class="k">签名分数</td><td>若干 z-score 标准化特征的平均——每个样本得到一个数。</td></tr>
+  <tr><td class="k">High / Low</td><td>变量被切成的两组，通常按中位数切。</td></tr>
+  <tr><td class="k">P 值</td><td>如果什么效应都没有，出现这么大差异的概率。</td></tr>
+  <tr><td class="k">FDR</td><td>在你判定为显著的那些行里，预期假阳性的比例。</td></tr>
+  <tr><td class="k">Odds ratio（OR）</td><td>某个结局在一组里比另一组更容易发生的倍数；1 = 无差异。</td></tr>
+  <tr><td class="k">Hazard ratio（HR）</td><td>同样的思路用在时间–事件数据上；&gt; 1 表示风险更高。</td></tr>
+  <tr><td class="k">NES</td><td>标准化富集分数，GSEA 给基因集的效应量。</td></tr>
+  <tr><td class="k">AUC</td><td>ROC 曲线下面积：0.5 等同随机，1.0 完美区分。</td></tr>
+  <tr><td class="k">Moran's I</td><td>某个基因的表达在相邻 spot 之间聚簇的程度。</td></tr>
+  <tr><td class="k">Meta-cell</td><td>一小组非常相似的单细胞，在 UMAP 上显示成一个点。</td></tr>
+</table>
+
+<h3>29. 新手最常问的问题</h3>
+<h4>为什么我的基因在 Bubble 里显著，Boxplot 里却看不出差别？</h4>
+<p>Fisher 精确检验比较的是分组归属，箱线图展示的是原始分布。一个显著的 2×2 可以来自「中位数适度平移 + 离散度较大」，
+箱线图正是在告诉你效应真实但幅度不大。</p>
+<h4>Survival 页签怎么不见了？</h4>
+<p>只有当第 3 步勾了生存终点（OS / DSS / PFI）<b>而且</b>该数据集有足够多带事件的患者时才会出现。</p>
+<h4>为什么我常用的那个 GEO 系列什么也不显著？</h4>
+<p>通常是样本量。20 个样本 × 50 个基因就是 50 次小检验，校正后基本所剩无几。少选几个有生物学依据的基因，或换更大的队列。</p>
+<h4>数字能导出吗？</h4>
+<p>能——表格可复制，每张图右上角有 PNG/SVG 导出按钮。完整结果 JSON 可以从 API 取：
+<code>GET /api/analysis/jobs/&lt;id&gt;/result</code>。</p>
+<h4>为什么某个切片的空间面板是空的？</h4>
+<p>Integrative Hub 里有些切片没有任何表达值（图在、矩阵不在），另有一个头颈数据集把基因面板拆到了不同切片上。
+面板为空是数据缺失，不是分析失败。</p>
+
+<h3>30. 一页速查</h3>
+<table>
+  <thead>
+  <tr><th>我想……</th><th>这样做</th></tr></thead>
+  <tbody>
+  <tr><td>30 秒看到页面跑起来</td><td>点三个示例按钮之一，再点 <b>Run OCEA Analysis</b>。</td></tr>
+  <tr><td>一个基因对多个变量</td><td>第 2 步填一个基因，第 3 步勾多个变量，读 <b>Bubble</b>。</td></tr>
+  <tr><td>把一条通路当成一个分数来测</td><td>第 2 步填 2–50 个基因 → 多基因 z-score 签名。</td></tr>
+  <tr><td>问生存相关的问题</td><td>第 3 步勾 OS / DSS / PFI → <b>Survival</b> 与 <b>Forest</b>。</td></tr>
+  <tr><td>看清差异的形状</td><td><b>Boxplot</b>（各临床水平的分布）与 <b>Profile</b>（各基因跨水平的趋势）。</td></tr>
+  <tr><td>从基因走到通路</td><td><b>GSEA</b>（NES + FDR），再用 <b>Pathview</b> 看地图。</td></tr>
+  <tr><td>检查两个变量是否冗余</td><td><b>Association</b> 页签的临床 × 临床矩阵。</td></tr>
+  <tr><td>看组织结构</td><td>Integrative Hub 的空间数据集 → <b>Spatial</b> 页签。</td></tr>
+  <tr><td>看细胞组成</td><td>Integrative Hub 的 scRNA 数据集 → <b>scRNA</b> 页签。</td></tr>
+  <tr><td>分析我自己的矩阵</td><td>第 1 步 → <b>Upload Data</b>（临时，2 小时）。</td></tr>
+
+  </tbody></table>
+
+<div class="footer-note">
+  MetaDataScope · 分析页面使用手册 · 版本 2026.10 · 同样内容可在线查看：<b>/docs/analysis</b>。
+  统计定义与 <code>backend/services/analysis_engine.py</code> 的实现一致；截图取自线上站点内置示例
+  （TCGA-KIRC、ccRCC scRNA ICB、ccRCC spatial）。
+</div>
+
+</body>
+</html>

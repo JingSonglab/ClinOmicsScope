@@ -1,0 +1,354 @@
+<svg style="background:#ffffff" width="1110" height="380" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 1110 380">
+<rect width="1110" height="380" x="0" y="0" fill="none"></rect>
+<path d="M65.9 332.5L1090 332.5" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr7-cls-44"></path>
+<path d="M65.9 282.5L1090 282.5" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr7-cls-44"></path>
+<path d="M65.9 233.5L1090 233.5" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr7-cls-44"></path>
+<path d="M65.9 184.5L1090 184.5" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr7-cls-44"></path>
+<path d="M65.9 134.5L1090 134.5" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr7-cls-44"></path>
+<path d="M65.9 85.5L1090 85.5" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr7-cls-44"></path>
+<path d="M65.9 36.5L1090 36.5" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr7-cls-44"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" xml:space="preserve" y="-6.5" transform="matrix(0,-1,1,0,21,184)" fill="#000">mean z-score</text>
+<path d="M66.5 332L66.5 36" fill="none" stroke="#000" stroke-linecap="round" class="zr7-cls-44"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6.5" transform="translate(577.95 362)" fill="#000">Grade</text>
+<path d="M65.9 332.5L1090 332.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linecap="round" class="zr7-cls-44"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(57.9 332)" fill="#000">-2</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(57.9 282.6667)" fill="#000">-1.5</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(57.9 233.3333)" fill="#000">-1</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(57.9 184)" fill="#000">-0.5</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(57.9 134.6667)" fill="#000">0</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(57.9 85.3333)" fill="#000">0.5</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(57.9 36)" fill="#000">1</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6.5" transform="translate(168.31 340)" fill="#000">G1</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6.5" transform="translate(373.13 340)" fill="#000">G2</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6.5" transform="translate(577.95 340)" fill="#000">G3</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6.5" transform="translate(782.77 340)" fill="#000">G4</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6.5" transform="translate(987.59 340)" fill="#000">Gx</text>
+<path d="M168.31 105.7771L168.31 55.2795" fill="#000" stroke="#0072B2" class="zr7-cls-44"></path>
+<path d="M164.81 105.7771L171.81 105.7771" fill="#000" stroke="#0072B2" class="zr7-cls-44"></path>
+<path d="M164.81 55.2795L171.81 55.2795" fill="#000" stroke="#0072B2" class="zr7-cls-44"></path>
+<path d="M373.13 108.4115L373.13 98.0712" fill="#000" stroke="#0072B2" class="zr7-cls-44"></path>
+<path d="M369.63 108.4115L376.63 108.4115" fill="#000" stroke="#0072B2" class="zr7-cls-44"></path>
+<path d="M369.63 98.0712L376.63 98.0712" fill="#000" stroke="#0072B2" class="zr7-cls-44"></path>
+<path d="M577.95 114.4301L577.95 103.9912" fill="#000" stroke="#0072B2" class="zr7-cls-44"></path>
+<path d="M574.45 114.4301L581.45 114.4301" fill="#000" stroke="#0072B2" class="zr7-cls-44"></path>
+<path d="M574.45 103.9912L581.45 103.9912" fill="#000" stroke="#0072B2" class="zr7-cls-44"></path>
+<path d="M782.77 155.1992L782.77 135.7619" fill="#000" stroke="#0072B2" class="zr7-cls-44"></path>
+<path d="M779.27 155.1992L786.27 155.1992" fill="#000" stroke="#0072B2" class="zr7-cls-44"></path>
+<path d="M779.27 135.7619L786.27 135.7619" fill="#000" stroke="#0072B2" class="zr7-cls-44"></path>
+<path d="M987.59 276.1645L987.59 208.4595" fill="#000" stroke="#0072B2" class="zr7-cls-44"></path>
+<path d="M984.09 276.1645L991.09 276.1645" fill="#000" stroke="#0072B2" class="zr7-cls-44"></path>
+<path d="M984.09 208.4595L991.09 208.4595" fill="#000" stroke="#0072B2" class="zr7-cls-44"></path>
+<path d="M168.31 122.5208L168.31 81.8701" fill="#000" stroke="#E69F00" class="zr7-cls-44"></path>
+<path d="M164.81 122.5208L171.81 122.5208" fill="#000" stroke="#E69F00" class="zr7-cls-44"></path>
+<path d="M164.81 81.8701L171.81 81.8701" fill="#000" stroke="#E69F00" class="zr7-cls-44"></path>
+<path d="M373.13 107.7011L373.13 99.4328" fill="#000" stroke="#E69F00" class="zr7-cls-44"></path>
+<path d="M369.63 107.7011L376.63 107.7011" fill="#000" stroke="#E69F00" class="zr7-cls-44"></path>
+<path d="M369.63 99.4328L376.63 99.4328" fill="#000" stroke="#E69F00" class="zr7-cls-44"></path>
+<path d="M577.95 105.8955L577.95 98.1995" fill="#000" stroke="#E69F00" class="zr7-cls-44"></path>
+<path d="M574.45 105.8955L581.45 105.8955" fill="#000" stroke="#E69F00" class="zr7-cls-44"></path>
+<path d="M574.45 98.1995L581.45 98.1995" fill="#000" stroke="#E69F00" class="zr7-cls-44"></path>
+<path d="M782.77 114.5485L782.77 103.9517" fill="#000" stroke="#E69F00" class="zr7-cls-44"></path>
+<path d="M779.27 114.5485L786.27 114.5485" fill="#000" stroke="#E69F00" class="zr7-cls-44"></path>
+<path d="M779.27 103.9517L786.27 103.9517" fill="#000" stroke="#E69F00" class="zr7-cls-44"></path>
+<path d="M987.59 363.1195L987.59 255.1781" fill="#000" stroke="#E69F00" class="zr7-cls-44"></path>
+<path d="M984.09 363.1195L991.09 363.1195" fill="#000" stroke="#E69F00" class="zr7-cls-44"></path>
+<path d="M984.09 255.1781L991.09 255.1781" fill="#000" stroke="#E69F00" class="zr7-cls-44"></path>
+<path d="M168.31 146.3291L168.31 97.1733" fill="#000" stroke="#009E73" class="zr7-cls-44"></path>
+<path d="M164.81 146.3291L171.81 146.3291" fill="#000" stroke="#009E73" class="zr7-cls-44"></path>
+<path d="M164.81 97.1733L171.81 97.1733" fill="#000" stroke="#009E73" class="zr7-cls-44"></path>
+<path d="M373.13 152.7819L373.13 141.5536" fill="#000" stroke="#009E73" class="zr7-cls-44"></path>
+<path d="M369.63 152.7819L376.63 152.7819" fill="#000" stroke="#009E73" class="zr7-cls-44"></path>
+<path d="M369.63 141.5536L376.63 141.5536" fill="#000" stroke="#009E73" class="zr7-cls-44"></path>
+<path d="M577.95 162.7867L577.95 151.5979" fill="#000" stroke="#009E73" class="zr7-cls-44"></path>
+<path d="M574.45 162.7867L581.45 162.7867" fill="#000" stroke="#009E73" class="zr7-cls-44"></path>
+<path d="M574.45 151.5979L581.45 151.5979" fill="#000" stroke="#009E73" class="zr7-cls-44"></path>
+<path d="M782.77 176.9157L782.77 153.2949" fill="#000" stroke="#009E73" class="zr7-cls-44"></path>
+<path d="M779.27 176.9157L786.27 176.9157" fill="#000" stroke="#009E73" class="zr7-cls-44"></path>
+<path d="M779.27 153.2949L786.27 153.2949" fill="#000" stroke="#009E73" class="zr7-cls-44"></path>
+<path d="M987.59 150.4237L987.59 34.7864" fill="#000" stroke="#009E73" class="zr7-cls-44"></path>
+<path d="M984.09 150.4237L991.09 150.4237" fill="#000" stroke="#009E73" class="zr7-cls-44"></path>
+<path d="M984.09 34.7864L991.09 34.7864" fill="#000" stroke="#009E73" class="zr7-cls-44"></path>
+<path d="M168.31 159.1656L168.31 81.8504" fill="#000" stroke="#CC79A7" class="zr7-cls-44"></path>
+<path d="M164.81 159.1656L171.81 159.1656" fill="#000" stroke="#CC79A7" class="zr7-cls-44"></path>
+<path d="M164.81 81.8504L171.81 81.8504" fill="#000" stroke="#CC79A7" class="zr7-cls-44"></path>
+<path d="M373.13 121.2973L373.13 109.6349" fill="#000" stroke="#CC79A7" class="zr7-cls-44"></path>
+<path d="M369.63 121.2973L376.63 121.2973" fill="#000" stroke="#CC79A7" class="zr7-cls-44"></path>
+<path d="M369.63 109.6349L376.63 109.6349" fill="#000" stroke="#CC79A7" class="zr7-cls-44"></path>
+<path d="M577.95 128.4704L577.95 116.8277" fill="#000" stroke="#CC79A7" class="zr7-cls-44"></path>
+<path d="M574.45 128.4704L581.45 128.4704" fill="#000" stroke="#CC79A7" class="zr7-cls-44"></path>
+<path d="M574.45 116.8277L581.45 116.8277" fill="#000" stroke="#CC79A7" class="zr7-cls-44"></path>
+<path d="M782.77 107.0696L782.77 88.9544" fill="#000" stroke="#CC79A7" class="zr7-cls-44"></path>
+<path d="M779.27 107.0696L786.27 107.0696" fill="#000" stroke="#CC79A7" class="zr7-cls-44"></path>
+<path d="M779.27 88.9544L786.27 88.9544" fill="#000" stroke="#CC79A7" class="zr7-cls-44"></path>
+<path d="M987.59 353.6179L987.59 203.388" fill="#000" stroke="#CC79A7" class="zr7-cls-44"></path>
+<path d="M984.09 353.6179L991.09 353.6179" fill="#000" stroke="#CC79A7" class="zr7-cls-44"></path>
+<path d="M984.09 203.388L991.09 203.388" fill="#000" stroke="#CC79A7" class="zr7-cls-44"></path>
+<path d="M168.31 180.9611L168.31 142.1061" fill="#000" stroke="#56B4E9" class="zr7-cls-44"></path>
+<path d="M164.81 180.9611L171.81 180.9611" fill="#000" stroke="#56B4E9" class="zr7-cls-44"></path>
+<path d="M164.81 142.1061L171.81 142.1061" fill="#000" stroke="#56B4E9" class="zr7-cls-44"></path>
+<path d="M373.13 149.3877L373.13 137.6859" fill="#000" stroke="#56B4E9" class="zr7-cls-44"></path>
+<path d="M369.63 149.3877L376.63 149.3877" fill="#000" stroke="#56B4E9" class="zr7-cls-44"></path>
+<path d="M369.63 137.6859L376.63 137.6859" fill="#000" stroke="#56B4E9" class="zr7-cls-44"></path>
+<path d="M577.95 119.2747L577.95 106.1323" fill="#000" stroke="#56B4E9" class="zr7-cls-44"></path>
+<path d="M574.45 119.2747L581.45 119.2747" fill="#000" stroke="#56B4E9" class="zr7-cls-44"></path>
+<path d="M574.45 106.1323L581.45 106.1323" fill="#000" stroke="#56B4E9" class="zr7-cls-44"></path>
+<path d="M782.77 77.292L782.77 52.1912" fill="#000" stroke="#56B4E9" class="zr7-cls-44"></path>
+<path d="M779.27 77.292L786.27 77.292" fill="#000" stroke="#56B4E9" class="zr7-cls-44"></path>
+<path d="M779.27 52.1912L786.27 52.1912" fill="#000" stroke="#56B4E9" class="zr7-cls-44"></path>
+<path d="M987.59 264.2357L987.59 195.0901" fill="#000" stroke="#56B4E9" class="zr7-cls-44"></path>
+<path d="M984.09 264.2357L991.09 264.2357" fill="#000" stroke="#56B4E9" class="zr7-cls-44"></path>
+<path d="M984.09 195.0901L991.09 195.0901" fill="#000" stroke="#56B4E9" class="zr7-cls-44"></path>
+<path d="M168.31 137.4096L168.31 63.9227" fill="#000" stroke="#D55E00" class="zr7-cls-44"></path>
+<path d="M164.81 137.4096L171.81 137.4096" fill="#000" stroke="#D55E00" class="zr7-cls-44"></path>
+<path d="M164.81 63.9227L171.81 63.9227" fill="#000" stroke="#D55E00" class="zr7-cls-44"></path>
+<path d="M373.13 137.7352L373.13 126.724" fill="#000" stroke="#D55E00" class="zr7-cls-44"></path>
+<path d="M369.63 137.7352L376.63 137.7352" fill="#000" stroke="#D55E00" class="zr7-cls-44"></path>
+<path d="M369.63 126.724L376.63 126.724" fill="#000" stroke="#D55E00" class="zr7-cls-44"></path>
+<path d="M577.95 150.0192L577.95 137.0149" fill="#000" stroke="#D55E00" class="zr7-cls-44"></path>
+<path d="M574.45 150.0192L581.45 150.0192" fill="#000" stroke="#D55E00" class="zr7-cls-44"></path>
+<path d="M574.45 137.0149L581.45 137.0149" fill="#000" stroke="#D55E00" class="zr7-cls-44"></path>
+<path d="M782.77 137.5872L782.77 100.0741" fill="#000" stroke="#D55E00" class="zr7-cls-44"></path>
+<path d="M779.27 137.5872L786.27 137.5872" fill="#000" stroke="#D55E00" class="zr7-cls-44"></path>
+<path d="M779.27 100.0741L786.27 100.0741" fill="#000" stroke="#D55E00" class="zr7-cls-44"></path>
+<path d="M987.59 183.4475L987.59 64.8304" fill="#000" stroke="#D55E00" class="zr7-cls-44"></path>
+<path d="M984.09 183.4475L991.09 183.4475" fill="#000" stroke="#D55E00" class="zr7-cls-44"></path>
+<path d="M984.09 64.8304L991.09 64.8304" fill="#000" stroke="#D55E00" class="zr7-cls-44"></path>
+<path d="M168.31 129.1117L168.31 85.9944" fill="#000" stroke="#F0E442" class="zr7-cls-44"></path>
+<path d="M164.81 129.1117L171.81 129.1117" fill="#000" stroke="#F0E442" class="zr7-cls-44"></path>
+<path d="M164.81 85.9944L171.81 85.9944" fill="#000" stroke="#F0E442" class="zr7-cls-44"></path>
+<path d="M373.13 148.5392L373.13 136.1072" fill="#000" stroke="#F0E442" class="zr7-cls-44"></path>
+<path d="M369.63 148.5392L376.63 148.5392" fill="#000" stroke="#F0E442" class="zr7-cls-44"></path>
+<path d="M369.63 136.1072L376.63 136.1072" fill="#000" stroke="#F0E442" class="zr7-cls-44"></path>
+<path d="M577.95 162.2835L577.95 149.5555" fill="#000" stroke="#F0E442" class="zr7-cls-44"></path>
+<path d="M574.45 162.2835L581.45 162.2835" fill="#000" stroke="#F0E442" class="zr7-cls-44"></path>
+<path d="M574.45 149.5555L581.45 149.5555" fill="#000" stroke="#F0E442" class="zr7-cls-44"></path>
+<path d="M782.77 167.8976L782.77 142.8757" fill="#000" stroke="#F0E442" class="zr7-cls-44"></path>
+<path d="M779.27 167.8976L786.27 167.8976" fill="#000" stroke="#F0E442" class="zr7-cls-44"></path>
+<path d="M779.27 142.8757L786.27 142.8757" fill="#000" stroke="#F0E442" class="zr7-cls-44"></path>
+<path d="M987.59 172.308L987.59 66.8728" fill="#000" stroke="#F0E442" class="zr7-cls-44"></path>
+<path d="M984.09 172.308L991.09 172.308" fill="#000" stroke="#F0E442" class="zr7-cls-44"></path>
+<path d="M984.09 66.8728L991.09 66.8728" fill="#000" stroke="#F0E442" class="zr7-cls-44"></path>
+<path d="M168.31 75.6147L168.31 29.2216" fill="#000" stroke="#999999" class="zr7-cls-44"></path>
+<path d="M164.81 75.6147L171.81 75.6147" fill="#000" stroke="#999999" class="zr7-cls-44"></path>
+<path d="M164.81 29.2216L171.81 29.2216" fill="#000" stroke="#999999" class="zr7-cls-44"></path>
+<path d="M373.13 106.2309L373.13 93.8779" fill="#000" stroke="#999999" class="zr7-cls-44"></path>
+<path d="M369.63 106.2309L376.63 106.2309" fill="#000" stroke="#999999" class="zr7-cls-44"></path>
+<path d="M369.63 93.8779L376.63 93.8779" fill="#000" stroke="#999999" class="zr7-cls-44"></path>
+<path d="M577.95 155.7813L577.95 142.6784" fill="#000" stroke="#999999" class="zr7-cls-44"></path>
+<path d="M574.45 155.7813L581.45 155.7813" fill="#000" stroke="#999999" class="zr7-cls-44"></path>
+<path d="M574.45 142.6784L581.45 142.6784" fill="#000" stroke="#999999" class="zr7-cls-44"></path>
+<path d="M782.77 201.0101L782.77 175.6725" fill="#000" stroke="#999999" class="zr7-cls-44"></path>
+<path d="M779.27 201.0101L786.27 201.0101" fill="#000" stroke="#999999" class="zr7-cls-44"></path>
+<path d="M779.27 175.6725L786.27 175.6725" fill="#000" stroke="#999999" class="zr7-cls-44"></path>
+<path d="M987.59 337.1405L987.59 263.1208" fill="#000" stroke="#999999" class="zr7-cls-44"></path>
+<path d="M984.09 337.1405L991.09 337.1405" fill="#000" stroke="#999999" class="zr7-cls-44"></path>
+<path d="M984.09 263.1208L991.09 263.1208" fill="#000" stroke="#999999" class="zr7-cls-44"></path>
+<path d="M168.31 130.1181L168.31 99.9853" fill="#000" stroke="#882255" class="zr7-cls-44"></path>
+<path d="M164.81 130.1181L171.81 130.1181" fill="#000" stroke="#882255" class="zr7-cls-44"></path>
+<path d="M164.81 99.9853L171.81 99.9853" fill="#000" stroke="#882255" class="zr7-cls-44"></path>
+<path d="M373.13 125.3427L373.13 112.22" fill="#000" stroke="#882255" class="zr7-cls-44"></path>
+<path d="M369.63 125.3427L376.63 125.3427" fill="#000" stroke="#882255" class="zr7-cls-44"></path>
+<path d="M369.63 112.22L376.63 112.22" fill="#000" stroke="#882255" class="zr7-cls-44"></path>
+<path d="M577.95 129.1019L577.95 114.5387" fill="#000" stroke="#882255" class="zr7-cls-44"></path>
+<path d="M574.45 129.1019L581.45 129.1019" fill="#000" stroke="#882255" class="zr7-cls-44"></path>
+<path d="M574.45 114.5387L581.45 114.5387" fill="#000" stroke="#882255" class="zr7-cls-44"></path>
+<path d="M782.77 171.0451L782.77 148.6675" fill="#000" stroke="#882255" class="zr7-cls-44"></path>
+<path d="M779.27 171.0451L786.27 171.0451" fill="#000" stroke="#882255" class="zr7-cls-44"></path>
+<path d="M779.27 148.6675L786.27 148.6675" fill="#000" stroke="#882255" class="zr7-cls-44"></path>
+<path d="M987.59 254.9019L987.59 180.3099" fill="#000" stroke="#882255" class="zr7-cls-44"></path>
+<path d="M984.09 254.9019L991.09 254.9019" fill="#000" stroke="#882255" class="zr7-cls-44"></path>
+<path d="M984.09 180.3099L991.09 180.3099" fill="#000" stroke="#882255" class="zr7-cls-44"></path>
+<g clip-path="url(#zr7-c0)">
+<path d="M168.31 80.5283L373.13 103.2413L577.95 109.2107L782.77 145.4805L987.59 242.312" fill="none" stroke="#0072B2" stroke-width="2" stroke-linejoin="bevel" class="zr7-cls-46"></path>
+</g>
+<g clip-path="url(#zr7-c1)">
+<path d="M168.31 102.1955L373.13 103.5669L577.95 102.0475L782.77 109.2501L987.59 309.1488" fill="none" stroke="#E69F00" stroke-width="2" stroke-linejoin="bevel" class="zr7-cls-46"></path>
+</g>
+<g clip-path="url(#zr7-c2)">
+<path d="M168.31 121.7512L373.13 147.1677L577.95 157.1923L782.77 165.1053L987.59 92.6051" fill="none" stroke="#009E73" stroke-width="2" stroke-linejoin="bevel" class="zr7-cls-46"></path>
+</g>
+<g clip-path="url(#zr7-c3)">
+<path d="M168.31 120.508L373.13 115.4661L577.95 122.6491L782.77 98.012L987.59 278.5029" fill="none" stroke="#CC79A7" stroke-width="2" stroke-linejoin="bevel" class="zr7-cls-46"></path>
+</g>
+<g clip-path="url(#zr7-c4)">
+<path d="M168.31 161.5336L373.13 143.5368L577.95 112.7035L782.77 64.7416L987.59 229.6629" fill="none" stroke="#56B4E9" stroke-width="2" stroke-linejoin="bevel" class="zr7-cls-46"></path>
+</g>
+<g clip-path="url(#zr7-c5)">
+<path d="M168.31 100.6661L373.13 132.2296L577.95 143.5171L782.77 118.8307L987.59 124.1389" fill="none" stroke="#D55E00" stroke-width="2" stroke-linejoin="bevel" class="zr7-cls-46"></path>
+</g>
+<g clip-path="url(#zr7-c6)">
+<path d="M168.31 107.5531L373.13 142.3232L577.95 155.9195L782.77 155.3867L987.59 119.5904" fill="none" stroke="#F0E442" stroke-width="2" stroke-linejoin="bevel" class="zr7-cls-46"></path>
+</g>
+<g clip-path="url(#zr7-c7)">
+<path d="M168.31 52.4181L373.13 100.0544L577.95 149.2299L782.77 188.3413L987.59 300.1307" fill="none" stroke="#999999" stroke-width="2" stroke-linejoin="bevel" class="zr7-cls-46"></path>
+</g>
+<g clip-path="url(#zr7-c8)">
+<path d="M168.31 115.0517L373.13 118.7813L577.95 121.8203L782.77 159.8563L987.59 217.6059" fill="none" stroke="#882255" stroke-width="2" stroke-linejoin="bevel" class="zr7-cls-46"></path>
+</g>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,168.31,80.5283)" fill="#0072B2" class="zr7-cls-47"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,373.13,103.2413)" fill="#0072B2" class="zr7-cls-47"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,577.95,109.2107)" fill="#0072B2" class="zr7-cls-47"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,782.77,145.4805)" fill="#0072B2" class="zr7-cls-47"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,987.59,242.312)" fill="#0072B2" class="zr7-cls-47"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,168.31,102.1955)" fill="#E69F00" class="zr7-cls-48"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,373.13,103.5669)" fill="#E69F00" class="zr7-cls-48"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,577.95,102.0475)" fill="#E69F00" class="zr7-cls-48"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,782.77,109.2501)" fill="#E69F00" class="zr7-cls-48"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,987.59,309.1488)" fill="#E69F00" class="zr7-cls-48"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,168.31,121.7512)" fill="#009E73" class="zr7-cls-49"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,373.13,147.1677)" fill="#009E73" class="zr7-cls-49"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,577.95,157.1923)" fill="#009E73" class="zr7-cls-49"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,782.77,165.1053)" fill="#009E73" class="zr7-cls-49"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,987.59,92.6051)" fill="#009E73" class="zr7-cls-49"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,168.31,120.508)" fill="#CC79A7" class="zr7-cls-50"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,373.13,115.4661)" fill="#CC79A7" class="zr7-cls-50"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,577.95,122.6491)" fill="#CC79A7" class="zr7-cls-50"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,782.77,98.012)" fill="#CC79A7" class="zr7-cls-50"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,987.59,278.5029)" fill="#CC79A7" class="zr7-cls-50"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,168.31,161.5336)" fill="#56B4E9" class="zr7-cls-51"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,373.13,143.5368)" fill="#56B4E9" class="zr7-cls-51"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,577.95,112.7035)" fill="#56B4E9" class="zr7-cls-51"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,782.77,64.7416)" fill="#56B4E9" class="zr7-cls-51"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,987.59,229.6629)" fill="#56B4E9" class="zr7-cls-51"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,168.31,100.6661)" fill="#D55E00" class="zr7-cls-52"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,373.13,132.2296)" fill="#D55E00" class="zr7-cls-52"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,577.95,143.5171)" fill="#D55E00" class="zr7-cls-52"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,782.77,118.8307)" fill="#D55E00" class="zr7-cls-52"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,987.59,124.1389)" fill="#D55E00" class="zr7-cls-52"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,168.31,107.5531)" fill="#F0E442" class="zr7-cls-53"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,373.13,142.3232)" fill="#F0E442" class="zr7-cls-53"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,577.95,155.9195)" fill="#F0E442" class="zr7-cls-53"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,782.77,155.3867)" fill="#F0E442" class="zr7-cls-53"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,987.59,119.5904)" fill="#F0E442" class="zr7-cls-53"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,168.31,52.4181)" fill="#999999" class="zr7-cls-54"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,373.13,100.0544)" fill="#999999" class="zr7-cls-54"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,577.95,149.2299)" fill="#999999" class="zr7-cls-54"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,782.77,188.3413)" fill="#999999" class="zr7-cls-54"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,987.59,300.1307)" fill="#999999" class="zr7-cls-54"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,168.31,115.0517)" fill="#882255" class="zr7-cls-55"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,373.13,118.7813)" fill="#882255" class="zr7-cls-55"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,577.95,121.8203)" fill="#882255" class="zr7-cls-55"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,782.77,159.8563)" fill="#882255" class="zr7-cls-55"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3,0,0,3,987.59,217.6059)" fill="#882255" class="zr7-cls-55"></path>
+<path d="M-5 -6l684 0l0 25l-684 0Z" transform="translate(218 6)" fill="rgb(0,0,0)" fill-opacity="0" stroke="#b7b9be" stroke-width="0" class="zr7-cls-44"></path>
+<path d="M0 7L25 7" transform="translate(219 5.5)" fill="#000" stroke="#0072B2" stroke-width="2" stroke-linecap="butt" stroke-miterlimit="10" class="zr7-cls-44"></path>
+<path d="M18.1 7A5.6 5.6 0 1 1 18.1 6.9994" transform="translate(219 5.5)" fill="#0072B2" class="zr7-cls-44"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" x="30" y="7" transform="translate(219 5.5)" fill="#54555a">VEGFA</text>
+<path d="M-1 0.5l74 0l0 13l-74 0Z" transform="translate(219 5.5)" fill="none" class="zr7-cls-56"></path>
+<path d="M0 7L25 7" transform="translate(301 5.5)" fill="#000" stroke="#E69F00" stroke-width="2" stroke-linecap="butt" stroke-miterlimit="10" class="zr7-cls-44"></path>
+<path d="M18.1 7A5.6 5.6 0 1 1 18.1 6.9994" transform="translate(301 5.5)" fill="#E69F00" class="zr7-cls-44"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" x="30" y="7" transform="translate(301 5.5)" fill="#54555a">CA9</text>
+<path d="M-1 0.5l58 0l0 13l-58 0Z" transform="translate(301 5.5)" fill="none" class="zr7-cls-56"></path>
+<path d="M0 7L25 7" transform="translate(367 5.5)" fill="#000" stroke="#009E73" stroke-width="2" stroke-linecap="butt" stroke-miterlimit="10" class="zr7-cls-44"></path>
+<path d="M18.1 7A5.6 5.6 0 1 1 18.1 6.9994" transform="translate(367 5.5)" fill="#009E73" class="zr7-cls-44"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" x="30" y="7" transform="translate(367 5.5)" fill="#54555a">HIF1A</text>
+<path d="M-1 0.5l66 0l0 13l-66 0Z" transform="translate(367 5.5)" fill="none" class="zr7-cls-56"></path>
+<path d="M0 7L25 7" transform="translate(441 5.5)" fill="#000" stroke="#CC79A7" stroke-width="2" stroke-linecap="butt" stroke-miterlimit="10" class="zr7-cls-44"></path>
+<path d="M18.1 7A5.6 5.6 0 1 1 18.1 6.9994" transform="translate(441 5.5)" fill="#CC79A7" class="zr7-cls-44"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" x="30" y="7" transform="translate(441 5.5)" fill="#54555a">SLC2A1</text>
+<path d="M-1 0.5l78 0l0 13l-78 0Z" transform="translate(441 5.5)" fill="none" class="zr7-cls-56"></path>
+<path d="M0 7L25 7" transform="translate(527 5.5)" fill="#000" stroke="#56B4E9" stroke-width="2" stroke-linecap="butt" stroke-miterlimit="10" class="zr7-cls-44"></path>
+<path d="M18.1 7A5.6 5.6 0 1 1 18.1 6.9994" transform="translate(527 5.5)" fill="#56B4E9" class="zr7-cls-44"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" x="30" y="7" transform="translate(527 5.5)" fill="#54555a">PDCD1</text>
+<path d="M-1 0.5l72 0l0 13l-72 0Z" transform="translate(527 5.5)" fill="none" class="zr7-cls-56"></path>
+<path d="M0 7L25 7" transform="translate(607 5.5)" fill="#000" stroke="#D55E00" stroke-width="2" stroke-linecap="butt" stroke-miterlimit="10" class="zr7-cls-44"></path>
+<path d="M18.1 7A5.6 5.6 0 1 1 18.1 6.9994" transform="translate(607 5.5)" fill="#D55E00" class="zr7-cls-44"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" x="30" y="7" transform="translate(607 5.5)" fill="#54555a">CD274</text>
+<path d="M-1 0.5l72 0l0 13l-72 0Z" transform="translate(607 5.5)" fill="none" class="zr7-cls-56"></path>
+<path d="M0 7L25 7" transform="translate(687 5.5)" fill="#000" stroke="#F0E442" stroke-width="2" stroke-linecap="butt" stroke-miterlimit="10" class="zr7-cls-44"></path>
+<path d="M18.1 7A5.6 5.6 0 1 1 18.1 6.9994" transform="translate(687 5.5)" fill="#F0E442" class="zr7-cls-44"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" x="30" y="7" transform="translate(687 5.5)" fill="#54555a">VHL</text>
+<path d="M-1 0.5l57 0l0 13l-57 0Z" transform="translate(687 5.5)" fill="none" class="zr7-cls-56"></path>
+<path d="M0 7L25 7" transform="translate(752 5.5)" fill="#000" stroke="#999999" stroke-width="2" stroke-linecap="butt" stroke-miterlimit="10" class="zr7-cls-44"></path>
+<path d="M18.1 7A5.6 5.6 0 1 1 18.1 6.9994" transform="translate(752 5.5)" fill="#999999" class="zr7-cls-44"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" x="30" y="7" transform="translate(752 5.5)" fill="#54555a">EPAS1</text>
+<path d="M-1 0.5l68 0l0 13l-68 0Z" transform="translate(752 5.5)" fill="none" class="zr7-cls-56"></path>
+<path d="M0 7L25 7" transform="translate(828 5.5)" fill="#000" stroke="#882255" stroke-width="2" stroke-linecap="butt" stroke-miterlimit="10" class="zr7-cls-44"></path>
+<path d="M18.1 7A5.6 5.6 0 1 1 18.1 6.9994" transform="translate(828 5.5)" fill="#882255" class="zr7-cls-44"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" x="30" y="7" transform="translate(828 5.5)" fill="#54555a">EGFR</text>
+<path d="M-1 0.5l65 0l0 13l-65 0Z" transform="translate(828 5.5)" fill="none" class="zr7-cls-56"></path>
+<defs >
+<clipPath id="zr7-c0">
+<path d="M64 35l1028 0l0 298l-1028 0Z" fill="#000" class="zr7-cls-45"></path>
+</clipPath>
+<clipPath id="zr7-c1">
+<path d="M64 35l1028 0l0 298l-1028 0Z" fill="#000" class="zr7-cls-45"></path>
+</clipPath>
+<clipPath id="zr7-c2">
+<path d="M64 35l1028 0l0 298l-1028 0Z" fill="#000" class="zr7-cls-45"></path>
+</clipPath>
+<clipPath id="zr7-c3">
+<path d="M64 35l1028 0l0 298l-1028 0Z" fill="#000" class="zr7-cls-45"></path>
+</clipPath>
+<clipPath id="zr7-c4">
+<path d="M64 35l1028 0l0 298l-1028 0Z" fill="#000" class="zr7-cls-45"></path>
+</clipPath>
+<clipPath id="zr7-c5">
+<path d="M64 35l1028 0l0 298l-1028 0Z" fill="#000" class="zr7-cls-45"></path>
+</clipPath>
+<clipPath id="zr7-c6">
+<path d="M64 35l1028 0l0 298l-1028 0Z" fill="#000" class="zr7-cls-45"></path>
+</clipPath>
+<clipPath id="zr7-c7">
+<path d="M64 35l1028 0l0 298l-1028 0Z" fill="#000" class="zr7-cls-45"></path>
+</clipPath>
+<clipPath id="zr7-c8">
+<path d="M64 35l1028 0l0 298l-1028 0Z" fill="#000" class="zr7-cls-45"></path>
+</clipPath>
+</defs>
+<style ><![CDATA[
+.zr7-cls-44:hover {
+pointer-events:none;
+}
+.zr7-cls-45:hover {
+cursor:pointer;
+fill:rgba(0,0,0,1);
+}
+.zr7-cls-46:hover {
+cursor:pointer;
+}
+.zr7-cls-47:hover {
+cursor:pointer;
+fill:rgba(0,125,195,1);
+}
+.zr7-cls-48:hover {
+cursor:pointer;
+fill:rgba(253,174,0,1);
+}
+.zr7-cls-49:hover {
+cursor:pointer;
+fill:rgba(0,173,126,1);
+}
+.zr7-cls-50:hover {
+cursor:pointer;
+fill:rgba(224,133,183,1);
+}
+.zr7-cls-51:hover {
+cursor:pointer;
+fill:rgba(94,198,255,1);
+}
+.zr7-cls-52:hover {
+cursor:pointer;
+fill:rgba(234,103,0,1);
+}
+.zr7-cls-53:hover {
+cursor:pointer;
+fill:rgba(255,250,72,1);
+}
+.zr7-cls-54:hover {
+cursor:pointer;
+fill:rgba(168,168,168,1);
+}
+.zr7-cls-55:hover {
+cursor:pointer;
+fill:rgba(149,37,93,1);
+}
+.zr7-cls-56:hover {
+cursor:pointer;
+fill:rgba(0,0,0,0);
+}
+
+]]>
+
+</style>
+</svg>

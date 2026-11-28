@@ -1,0 +1,66 @@
+<svg style="background:#ffffff" width="1110" height="380" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 1110 380">
+<rect width="1110" height="380" x="0" y="0" fill="none"></rect>
+<path d="M64.9 280.5L1086 280.5" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr2-cls-0"></path>
+<path d="M64.9 257.5L1086 257.5" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr2-cls-0"></path>
+<path d="M64.9 211.5L1086 211.5" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr2-cls-0"></path>
+<path d="M64.9 166.5L1086 166.5" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr2-cls-0"></path>
+<path d="M64.9 120.5L1086 120.5" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr2-cls-0"></path>
+<path d="M64.9 75.5L1086 75.5" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr2-cls-0"></path>
+<path d="M64.9 29.5L1086 29.5" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr2-cls-0"></path>
+<path d="M64.9 16.5L1086 16.5" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr2-cls-0"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6.5" transform="matrix(0,-1,1,0,21,148)" fill="#000">-log10(FDR)</text>
+<path d="M65.5 280L65.5 16" fill="none" stroke="#000" stroke-linecap="round" class="zr2-cls-0"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" xml:space="preserve" y="6.5" transform="translate(575.45 326)" fill="#000">Clinical variables</text>
+<path d="M64.9 280.5L1086 280.5" fill="none" stroke="#000" stroke-linecap="round" class="zr2-cls-0"></path>
+<path d="M64.9 280.5L59.9 280.5" fill="none" stroke="#000" class="zr2-cls-0"></path>
+<path d="M64.9 257.5L59.9 257.5" fill="none" stroke="#000" class="zr2-cls-0"></path>
+<path d="M64.9 211.5L59.9 211.5" fill="none" stroke="#000" class="zr2-cls-0"></path>
+<path d="M64.9 166.5L59.9 166.5" fill="none" stroke="#000" class="zr2-cls-0"></path>
+<path d="M64.9 120.5L59.9 120.5" fill="none" stroke="#000" class="zr2-cls-0"></path>
+<path d="M64.9 75.5L59.9 75.5" fill="none" stroke="#000" class="zr2-cls-0"></path>
+<path d="M64.9 29.5L59.9 29.5" fill="none" stroke="#000" class="zr2-cls-0"></path>
+<path d="M64.9 16.5L59.9 16.5" fill="none" stroke="#000" class="zr2-cls-0"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(56.9 280)" fill="#000">-1</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(56.9 257.2414)" fill="#000">0</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(56.9 211.7241)" fill="#000">2</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(56.9 166.2069)" fill="#000">4</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(56.9 120.6897)" fill="#000">6</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(56.9 75.1724)" fill="#000">8</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(56.9 29.6552)" fill="#000">10</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(56.9 16)" fill="#000">10.6</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6.5" transform="translate(447.8125 288)" fill="#000">Grade</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" xml:space="preserve" y="6.5" transform="translate(958.3625 288)" fill="#000">Overall survival</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="19.5" transform="translate(958.3625 288)" fill="#000">(OS)</text>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(8.852,0,0,8.852,447.8125,196.4251)" fill="#0958d9" fill-opacity="0.95" stroke="#fff" stroke-width="0.16944426482554986" stroke-opacity="0.95" filter="url(#zr2-s0)" class="zr2-cls-1"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(5.37,0,0,5.37,958.3625,249.7758)" fill="#c0c4cc" fill-opacity="0.6" stroke="#fff" stroke-width="0.27930485322638593" stroke-opacity="0.6" filter="url(#zr2-s1)" class="zr2-cls-2"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;font-weight:700;" transform="translate(447.8125 196.4251)" fill="#fff" fill-opacity="0.95" filter="url(#zr2-s2)">−</text>
+<path d="M64.9 228L1086 228" fill="none" stroke="#faad14" stroke-width="1.5" stroke-dasharray="6,3" class="zr2-cls-0"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:11px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;font-weight:600;" xml:space="preserve" y="-5.5" transform="translate(1081 222.6552)" fill="#d46b08">FDR = 0.05</text>
+<defs >
+<filter id="zr2-s0" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.3388885296510997 0.3388885296510997" flood-color="rgb(0,0,0)" flood-opacity="0.12"></feDropShadow>
+</filter>
+<filter id="zr2-s1" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.5586097064527719 0.5586097064527719" flood-color="rgb(0,0,0)" flood-opacity="0.12"></feDropShadow>
+</filter>
+<filter id="zr2-s2" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="1.5 1.5" flood-color="rgb(0,0,0)" flood-opacity="0.3"></feDropShadow>
+</filter>
+</defs>
+<style ><![CDATA[
+.zr2-cls-0:hover {
+pointer-events:none;
+}
+.zr2-cls-1:hover {
+cursor:pointer;
+fill:rgba(9,96,238,1);
+}
+.zr2-cls-2:hover {
+cursor:pointer;
+fill:rgba(211,215,224,1);
+}
+
+]]>
+
+</style>
+</svg>

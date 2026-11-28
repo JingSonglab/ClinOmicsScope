@@ -1,0 +1,84 @@
+<svg width="300" height="380" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 300 380">
+<rect width="300" height="380" x="0" y="0" fill="none"></rect>
+<path d="M36.5762 340.5L292 340.5" fill="none" stroke="#dbdee4" class="zr7-cls-32"></path>
+<path d="M36.5762 277.5L292 277.5" fill="none" stroke="#dbdee4" class="zr7-cls-32"></path>
+<path d="M36.5762 214.5L292 214.5" fill="none" stroke="#dbdee4" class="zr7-cls-32"></path>
+<path d="M36.5762 151.5L292 151.5" fill="none" stroke="#dbdee4" class="zr7-cls-32"></path>
+<path d="M36.5762 89.5L292 89.5" fill="none" stroke="#dbdee4" class="zr7-cls-32"></path>
+<path d="M36.5762 26.5L292 26.5" fill="none" stroke="#dbdee4" class="zr7-cls-32"></path>
+<path d="M36.5 340L36.5 26" fill="none" stroke="#000" stroke-linecap="round" class="zr7-cls-32"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:11px;font-family:sans-serif;" y="5.5" transform="translate(164.2881 364)" fill="#000">group</text>
+<path d="M36.5762 340.5L292 340.5" fill="none" stroke="#000" stroke-linecap="round" class="zr7-cls-32"></path>
+<path d="M36.5762 340.5L31.5762 340.5" fill="none" stroke="#000" class="zr7-cls-32"></path>
+<path d="M36.5762 277.5L31.5762 277.5" fill="none" stroke="#000" class="zr7-cls-32"></path>
+<path d="M36.5762 214.5L31.5762 214.5" fill="none" stroke="#000" class="zr7-cls-32"></path>
+<path d="M36.5762 151.5L31.5762 151.5" fill="none" stroke="#000" class="zr7-cls-32"></path>
+<path d="M36.5762 89.5L31.5762 89.5" fill="none" stroke="#000" class="zr7-cls-32"></path>
+<path d="M36.5762 26.5L31.5762 26.5" fill="none" stroke="#000" class="zr7-cls-32"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:sans-serif;" transform="translate(28.5762 340)" fill="#000">0%</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:sans-serif;" transform="translate(28.5762 277.2)" fill="#000">20%</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:sans-serif;" transform="translate(28.5762 214.4)" fill="#000">40%</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:sans-serif;" transform="translate(28.5762 151.6)" fill="#000">60%</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:sans-serif;" transform="translate(28.5762 88.8)" fill="#000">80%</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:10px;font-family:sans-serif;" transform="translate(28.5762 26)" fill="#000">100%</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:11px;font-family:sans-serif;" y="5.5" transform="translate(79.1468 348)" fill="#000">Female</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:11px;font-family:sans-serif;" y="5.5" transform="translate(164.2881 348)" fill="#000">Male</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:11px;font-family:sans-serif;" y="5.5" transform="translate(249.4294 348)" fill="#000">NA</text>
+<path d="M57.1468 340l44 0l0 -1.2245l-44 0Z" fill="#E69F00" class="zr7-cls-33"></path>
+<path d="M142.2881 340l44 0l0 -5.3071l-44 0Z" fill="#E69F00" class="zr7-cls-33"></path>
+<path d="M227.4294 340l44 0l0 0l-44 0Z" fill="#E69F00" class="zr7-cls-33"></path>
+<path d="M57.1468 338.7755l44 0l0 -8.9528l-44 0Z" fill="#56B4E9" class="zr7-cls-34"></path>
+<path d="M142.2881 334.6929l44 0l0 -2.7579l-44 0Z" fill="#56B4E9" class="zr7-cls-34"></path>
+<path d="M227.4294 340l44 0l0 0l-44 0Z" fill="#56B4E9" class="zr7-cls-34"></path>
+<path d="M57.1468 329.8227l44 0l0 -13.2228l-44 0Z" fill="#009E73" class="zr7-cls-35"></path>
+<path d="M142.2881 331.935l44 0l0 -10.4562l-44 0Z" fill="#009E73" class="zr7-cls-35"></path>
+<path d="M227.4294 340l44 0l0 0l-44 0Z" fill="#009E73" class="zr7-cls-35"></path>
+<path d="M57.1468 316.5999l44 0l0 -23.0648l-44 0Z" fill="#F0E442" class="zr7-cls-36"></path>
+<path d="M142.2881 321.4788l44 0l0 -3.6475l-44 0Z" fill="#F0E442" class="zr7-cls-36"></path>
+<path d="M227.4294 340l44 0l0 0l-44 0Z" fill="#F0E442" class="zr7-cls-36"></path>
+<path d="M57.1468 293.5352l44 0l0 -0.5576l-44 0Z" fill="#0072B2" class="zr7-cls-37"></path>
+<path d="M142.2881 317.8313l44 0l0 -1.224l-44 0Z" fill="#0072B2" class="zr7-cls-37"></path>
+<path d="M227.4294 340l44 0l0 0l-44 0Z" fill="#0072B2" class="zr7-cls-37"></path>
+<path d="M57.1468 292.9776l44 0l0 -45.6214l-44 0Z" fill="#D55E00" class="zr7-cls-38"></path>
+<path d="M142.2881 316.6073l44 0l0 -65.4627l-44 0Z" fill="#D55E00" class="zr7-cls-38"></path>
+<path d="M227.4294 340l44 0l0 0l-44 0Z" fill="#D55E00" class="zr7-cls-38"></path>
+<path d="M57.1468 247.3562l44 0l0 -221.3562l-44 0Z" fill="#CC79A7" class="zr7-cls-39"></path>
+<path d="M142.2881 251.1447l44 0l0 -225.1447l-44 0Z" fill="#CC79A7" class="zr7-cls-39"></path>
+<path d="M227.4294 340l44 0l0 0l-44 0Z" fill="#CC79A7" class="zr7-cls-39"></path>
+<style ><![CDATA[
+.zr7-cls-32:hover {
+pointer-events:none;
+}
+.zr7-cls-33:hover {
+cursor:pointer;
+fill:rgba(253,174,0,1);
+}
+.zr7-cls-34:hover {
+cursor:pointer;
+fill:rgba(94,198,255,1);
+}
+.zr7-cls-35:hover {
+cursor:pointer;
+fill:rgba(0,173,126,1);
+}
+.zr7-cls-36:hover {
+cursor:pointer;
+fill:rgba(255,250,72,1);
+}
+.zr7-cls-37:hover {
+cursor:pointer;
+fill:rgba(0,125,195,1);
+}
+.zr7-cls-38:hover {
+cursor:pointer;
+fill:rgba(234,103,0,1);
+}
+.zr7-cls-39:hover {
+cursor:pointer;
+fill:rgba(224,133,183,1);
+}
+
+]]>
+
+</style>
+</svg>

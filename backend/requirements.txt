@@ -1,0 +1,26 @@
+# ClinOmicsScope analysis backend dependencies
+# The service reuses the project venv (db_MetaDataScope/venv), so this file
+# documents the closure the analysis engine actually needs — the corpus-side
+# extras (sentence-transformers, faiss, meilisearch) are not required here.
+
+# Core
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.0.0
+
+# Analysis engine: survival, clustering, ROC, dimensionality reduction
+numpy>=1.24.0
+scipy>=1.10.0
+scikit-learn>=1.2.0
+lifelines>=0.27.0
+umap-learn>=0.5.3
+pandas>=2.0.0
+
+# Corpus access (per-project sqlite + duckdb indices)
+duckdb>=1.0.0
+
+# Compressed scRNA / spatial matrices
+zstandard>=0.25.0
+
+# Upload endpoint (multipart form bodies)
+python-multipart>=0.0.9

@@ -1,0 +1,103 @@
+<svg style="background:#ffffff" width="1110" height="360" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 1110 360">
+<rect width="1110" height="360" x="0" y="0" fill="none"></rect>
+<path d="M253.5 16L253.5 312" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr21-cls-88"></path>
+<path d="M324.5 16L324.5 312" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr21-cls-88"></path>
+<path d="M671.5 16L671.5 312" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr21-cls-88"></path>
+<path d="M960.5 16L960.5 312" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr21-cls-88"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" xml:space="preserve" y="6.5" transform="translate(606.5 342)" fill="#000">Hazard ratio (log scale)</text>
+<path d="M253 312.5L960 312.5" fill="none" stroke="#000" stroke-width="1.2" stroke-linecap="round" class="zr21-cls-88"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" xml:space="preserve" transform="translate(245 295.5556)" fill="#000">Grade: G2 vs rest</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" xml:space="preserve" transform="translate(245 262.6667)" fill="#000">Grade: G3 vs rest</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" xml:space="preserve" transform="translate(245 229.7778)" fill="#000">Grade: G4 vs rest</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" xml:space="preserve" transform="translate(245 196.8889)" fill="#000">Grade: Gx vs rest</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" xml:space="preserve" transform="translate(245 164)" fill="#000">Stage: Stage I vs rest</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" xml:space="preserve" transform="translate(245 131.1111)" fill="#000">Stage: Stage Iii vs rest</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" xml:space="preserve" transform="translate(245 98.2222)" fill="#000">Stage: Stage Iv vs rest</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" xml:space="preserve" transform="translate(245 65.3333)" fill="#000">Stage: Stage Ii vs rest</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" xml:space="preserve" transform="translate(245 32.4444)" fill="#000">multi-gene z-score (Expr) High vs Low</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6.5" transform="translate(324.0235 320)" fill="#000">0.1</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6.5" transform="translate(670.9179 320)" fill="#000">1</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6.5" transform="translate(960 320)" fill="#000">6.813072000000001</text>
+<g clip-path="url(#zr21-c0)">
+<path d="M487.1552 32.4444L589.2415 32.4444" fill="none" stroke="#E69F00" stroke-width="2" stroke-linejoin="bevel" class="zr21-cls-88"></path>
+</g>
+<g clip-path="url(#zr21-c1)">
+<path d="M636.8855 65.3333L727.0098 65.3333" fill="none" stroke="#0072B2" stroke-width="2" stroke-linejoin="bevel" class="zr21-cls-88"></path>
+</g>
+<g clip-path="url(#zr21-c2)">
+<path d="M815.915 98.2222L911.1649 98.2222" fill="none" stroke="#E69F00" stroke-width="2" stroke-linejoin="bevel" class="zr21-cls-88"></path>
+</g>
+<g clip-path="url(#zr21-c3)">
+<path d="M270.0735 131.1111L862.9053 131.1111" fill="none" stroke="#0072B2" stroke-width="2" stroke-linejoin="bevel" class="zr21-cls-88"></path>
+</g>
+<g clip-path="url(#zr21-c4)">
+<path d="M441.984 164L544.0502 164" fill="none" stroke="#E69F00" stroke-width="2" stroke-linejoin="bevel" class="zr21-cls-88"></path>
+</g>
+<g clip-path="url(#zr21-c5)">
+<path d="M674.7849 196.8889L772.9978 196.8889" fill="none" stroke="#E69F00" stroke-width="2" stroke-linejoin="bevel" class="zr21-cls-88"></path>
+</g>
+<g clip-path="url(#zr21-c6)">
+<path d="M850.9473 229.7778L942.9265 229.7778" fill="none" stroke="#E69F00" stroke-width="2" stroke-linejoin="bevel" class="zr21-cls-88"></path>
+</g>
+<g clip-path="url(#zr21-c7)">
+<path d="M494.0361 262.6667L664.3436 262.6667" fill="none" stroke="#E69F00" stroke-width="2" stroke-linejoin="bevel" class="zr21-cls-88"></path>
+</g>
+<g clip-path="url(#zr21-c8)">
+<path d="M573.2965 295.5555L662.7139 295.5555" fill="none" stroke="#E69F00" stroke-width="2" stroke-linejoin="bevel" class="zr21-cls-88"></path>
+</g>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(4.5,0,0,4.5,538.203,32.4444)" fill="#E69F00" fill-opacity="0.8" class="zr21-cls-89"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(4.5,0,0,4.5,681.9534,65.3333)" fill="#0072B2" fill-opacity="0.8" class="zr21-cls-90"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(4.5,0,0,4.5,863.5401,98.2222)" fill="#E69F00" fill-opacity="0.8" class="zr21-cls-89"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(4.5,0,0,4.5,566.4923,131.1111)" fill="#0072B2" fill-opacity="0.8" class="zr21-cls-90"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(4.5,0,0,4.5,493.0091,164)" fill="#E69F00" fill-opacity="0.8" class="zr21-cls-89"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(4.5,0,0,4.5,723.8944,196.8889)" fill="#E69F00" fill-opacity="0.8" class="zr21-cls-89"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(4.5,0,0,4.5,896.9368,229.7778)" fill="#E69F00" fill-opacity="0.8" class="zr21-cls-89"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(4.5,0,0,4.5,579.171,262.6667)" fill="#E69F00" fill-opacity="0.8" class="zr21-cls-89"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(4.5,0,0,4.5,617.9989,295.5556)" fill="#E69F00" fill-opacity="0.8" class="zr21-cls-89"></path>
+<path d="M671.5 312L671.5 16" fill="none" stroke="#999" stroke-dasharray="4,2" class="zr21-cls-88"></path>
+<defs >
+<clipPath id="zr21-c0">
+<path d="M251 15l710 0l0 298l-710 0Z" fill="#000" class="zr21-cls-88"></path>
+</clipPath>
+<clipPath id="zr21-c1">
+<path d="M251 15l710 0l0 298l-710 0Z" fill="#000" class="zr21-cls-88"></path>
+</clipPath>
+<clipPath id="zr21-c2">
+<path d="M251 15l710 0l0 298l-710 0Z" fill="#000" class="zr21-cls-88"></path>
+</clipPath>
+<clipPath id="zr21-c3">
+<path d="M251 15l710 0l0 298l-710 0Z" fill="#000" class="zr21-cls-88"></path>
+</clipPath>
+<clipPath id="zr21-c4">
+<path d="M251 15l710 0l0 298l-710 0Z" fill="#000" class="zr21-cls-88"></path>
+</clipPath>
+<clipPath id="zr21-c5">
+<path d="M251 15l710 0l0 298l-710 0Z" fill="#000" class="zr21-cls-88"></path>
+</clipPath>
+<clipPath id="zr21-c6">
+<path d="M251 15l710 0l0 298l-710 0Z" fill="#000" class="zr21-cls-88"></path>
+</clipPath>
+<clipPath id="zr21-c7">
+<path d="M251 15l710 0l0 298l-710 0Z" fill="#000" class="zr21-cls-88"></path>
+</clipPath>
+<clipPath id="zr21-c8">
+<path d="M251 15l710 0l0 298l-710 0Z" fill="#000" class="zr21-cls-88"></path>
+</clipPath>
+</defs>
+<style ><![CDATA[
+.zr21-cls-88:hover {
+pointer-events:none;
+}
+.zr21-cls-89:hover {
+cursor:pointer;
+fill:rgba(253,174,0,1);
+}
+.zr21-cls-90:hover {
+cursor:pointer;
+fill:rgba(0,125,195,1);
+}
+
+]]>
+
+</style>
+</svg>

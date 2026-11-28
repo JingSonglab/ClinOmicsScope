@@ -1,0 +1,240 @@
+<svg style="background:#ffffff" width="1110" height="380" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 1110 380">
+<rect width="1110" height="380" x="0" y="0" fill="none"></rect>
+<path d="M64.9 280.5L1086 280.5" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr1-cls-0"></path>
+<path d="M64.9 257.5L1086 257.5" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr1-cls-0"></path>
+<path d="M64.9 211.5L1086 211.5" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr1-cls-0"></path>
+<path d="M64.9 166.5L1086 166.5" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr1-cls-0"></path>
+<path d="M64.9 120.5L1086 120.5" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr1-cls-0"></path>
+<path d="M64.9 75.5L1086 75.5" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr1-cls-0"></path>
+<path d="M64.9 29.5L1086 29.5" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr1-cls-0"></path>
+<path d="M64.9 16.5L1086 16.5" fill="none" stroke="#f0f0f0" stroke-dasharray="4,2" class="zr1-cls-0"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="-6.5" transform="matrix(0,-1,1,0,21,148)" fill="#000">-log10(FDR)</text>
+<path d="M65.5 280L65.5 16" fill="none" stroke="#000" stroke-linecap="round" class="zr1-cls-0"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" xml:space="preserve" y="6.5" transform="translate(575.45 326)" fill="#000">Clinical variables</text>
+<path d="M64.9 280.5L1086 280.5" fill="none" stroke="#000" stroke-linecap="round" class="zr1-cls-0"></path>
+<path d="M64.9 280.5L59.9 280.5" fill="none" stroke="#000" class="zr1-cls-0"></path>
+<path d="M64.9 257.5L59.9 257.5" fill="none" stroke="#000" class="zr1-cls-0"></path>
+<path d="M64.9 211.5L59.9 211.5" fill="none" stroke="#000" class="zr1-cls-0"></path>
+<path d="M64.9 166.5L59.9 166.5" fill="none" stroke="#000" class="zr1-cls-0"></path>
+<path d="M64.9 120.5L59.9 120.5" fill="none" stroke="#000" class="zr1-cls-0"></path>
+<path d="M64.9 75.5L59.9 75.5" fill="none" stroke="#000" class="zr1-cls-0"></path>
+<path d="M64.9 29.5L59.9 29.5" fill="none" stroke="#000" class="zr1-cls-0"></path>
+<path d="M64.9 16.5L59.9 16.5" fill="none" stroke="#000" class="zr1-cls-0"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(56.9 280)" fill="#000">-1</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(56.9 257.2414)" fill="#000">0</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(56.9 211.7241)" fill="#000">2</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(56.9 166.2069)" fill="#000">4</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(56.9 120.6897)" fill="#000">6</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(56.9 75.1724)" fill="#000">8</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(56.9 29.6552)" fill="#000">10</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" transform="translate(56.9 16)" fill="#000">10.6</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6.5" transform="translate(371.23 288)" fill="#000">Grade</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="6.5" transform="translate(575.45 288)" fill="#000">Stage</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" xml:space="preserve" y="6.5" transform="translate(983.89 288)" fill="#000">Overall survival</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" y="19.5" transform="translate(983.89 288)" fill="#000">(OS)</text>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(4.299,0,0,4.299,371.23,213.0952)" fill="#91caff" fill-opacity="0.7" stroke="#fff" stroke-width="0.23259822549339712" stroke-opacity="0.7" filter="url(#zr1-s0)" class="zr1-cls-1"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.666,0,0,3.666,575.45,235.8581)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.272764219255822" stroke-opacity="0.38" filter="url(#zr1-s1)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,575.45,250.1989)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,575.45,255.2397)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(5.204,0,0,5.204,575.45,209.6035)" fill="#0958d9" fill-opacity="0.7" stroke="#fff" stroke-width="0.1921498046129173" stroke-opacity="0.7" filter="url(#zr1-s3)" class="zr1-cls-3"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,983.89,252.8317)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.598,0,0,3.598,371.23,236.4843)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.27796419041139936" stroke-opacity="0.38" filter="url(#zr1-s4)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,575.45,249.9689)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,575.45,255.3294)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,575.45,255.8404)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,575.45,251.6393)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.677,0,0,3.677,983.89,227.9352)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.27197736618713586" stroke-opacity="0.38" filter="url(#zr1-s5)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,371.23,254.9203)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.64,0,0,3.64,575.45,235.8581)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2747519351444443" stroke-opacity="0.38" filter="url(#zr1-s6)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,575.45,257.2414)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(4.502,0,0,4.502,575.45,219.8698)" fill="#91caff" fill-opacity="0.7" stroke="#fff" stroke-width="0.22214262230091922" stroke-opacity="0.7" filter="url(#zr1-s7)" class="zr1-cls-1"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,575.45,255.0665)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,983.89,253.5582)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,371.23,250.1989)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,575.45,255.9451)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,575.45,254.1994)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,575.45,249.9689)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,575.45,250.1989)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,983.89,254.9203)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(5.085,0,0,5.085,371.23,171.3346)" fill="#d4380d" fill-opacity="0.7" stroke="#fff" stroke-width="0.19666838901114975" stroke-opacity="0.7" filter="url(#zr1-s8)" class="zr1-cls-4"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(5.326,0,0,5.326,575.45,156.9001)" fill="#0958d9" fill-opacity="0.7" stroke="#fff" stroke-width="0.1877494281971484" stroke-opacity="0.7" filter="url(#zr1-s9)" class="zr1-cls-3"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(4.11,0,0,4.11,575.45,243.0945)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.24332666789508997" stroke-opacity="0.38" filter="url(#zr1-s10)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(4.214,0,0,4.214,575.45,228.9275)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2373049962907079" stroke-opacity="0.38" filter="url(#zr1-s11)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(4.351,0,0,4.351,575.45,233.3684)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.22980718404574385" stroke-opacity="0.38" filter="url(#zr1-s12)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,983.89,240.0417)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,371.23,245.8451)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,575.45,255.0665)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(5.254,0,0,5.254,575.45,219.8698)" fill="#ffa39e" fill-opacity="0.7" stroke="#fff" stroke-width="0.19031522336576617" stroke-opacity="0.7" filter="url(#zr1-s13)" class="zr1-cls-5"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,575.45,248.3412)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,575.45,255.0665)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(4.112,0,0,4.112,983.89,210.3817)" fill="#0958d9" fill-opacity="0.7" stroke="#fff" stroke-width="0.2431875323576198" stroke-opacity="0.7" filter="url(#zr1-s14)" class="zr1-cls-3"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.733,0,0,3.733,371.23,233.3684)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2678589684121629" stroke-opacity="0.38" filter="url(#zr1-s15)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.633,0,0,3.633,575.45,235.8581)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.27522825646327054" stroke-opacity="0.38" filter="url(#zr1-s16)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,575.45,254.9203)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.689,0,0,3.689,575.45,239.817)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2710530002839758" stroke-opacity="0.38" filter="url(#zr1-s17)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,575.45,249.9689)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,983.89,252.8317)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(5.857,0,0,5.857,371.23,120.6897)" fill="#0958d9" fill-opacity="0.7" stroke="#fff" stroke-width="0.17074658980004212" stroke-opacity="0.7" filter="url(#zr1-s18)" class="zr1-cls-3"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(5.877,0,0,5.877,575.45,120.6897)" fill="#d4380d" fill-opacity="0.7" stroke="#fff" stroke-width="0.17014435249895657" stroke-opacity="0.7" filter="url(#zr1-s19)" class="zr1-cls-4"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.611,0,0,3.611,575.45,249.7672)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.27694519016246066" stroke-opacity="0.38" filter="url(#zr1-s20)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.824,0,0,3.824,575.45,236.4843)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.261502803470864" stroke-opacity="0.38" filter="url(#zr1-s21)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(6.164,0,0,6.164,575.45,171.3346)" fill="#0958d9" fill-opacity="0.7" stroke="#fff" stroke-width="0.16223293411387685" stroke-opacity="0.7" filter="url(#zr1-s22)" class="zr1-cls-3"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(4.662,0,0,4.662,983.89,171.3346)" fill="#0958d9" fill-opacity="0.7" stroke="#fff" stroke-width="0.2145215139375079" stroke-opacity="0.7" filter="url(#zr1-s23)" class="zr1-cls-3"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.602,0,0,3.602,371.23,236.4843)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.27766189003513503" stroke-opacity="0.38" filter="url(#zr1-s24)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.979,0,0,3.979,575.45,226.2938)" fill="#ffa39e" fill-opacity="0.7" stroke="#fff" stroke-width="0.2513336412472219" stroke-opacity="0.7" filter="url(#zr1-s25)" class="zr1-cls-5"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,575.45,254.9203)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(3.5,0,0,3.5,575.45,249.9689)" fill="#c0c4cc" fill-opacity="0.38" stroke="#fff" stroke-width="0.2857142857142857" stroke-opacity="0.38" filter="url(#zr1-s2)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(4.68,0,0,4.68,575.45,223.6021)" fill="#91caff" fill-opacity="0.7" stroke="#fff" stroke-width="0.2136958406181728" stroke-opacity="0.7" filter="url(#zr1-s26)" class="zr1-cls-1"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(4.035,0,0,4.035,983.89,212.0153)" fill="#91caff" fill-opacity="0.7" stroke="#fff" stroke-width="0.24782304797218987" stroke-opacity="0.7" filter="url(#zr1-s27)" class="zr1-cls-1"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(12,0,0,12,371.23,234.3265)" fill="#c0c4cc" stroke="#1f1f1f" stroke-width="0.20833333333333334" filter="url(#zr1-s28)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(12.11,0,0,12.11,575.45,233.1666)" fill="#c0c4cc" stroke="#1f1f1f" stroke-width="0.20643612773527056" filter="url(#zr1-s29)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(12,0,0,12,575.45,256.0683)" fill="#c0c4cc" stroke="#1f1f1f" stroke-width="0.20833333333333334" filter="url(#zr1-s28)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(12,0,0,12,575.45,251.5535)" fill="#c0c4cc" stroke="#1f1f1f" stroke-width="0.20833333333333334" filter="url(#zr1-s28)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(12.984,0,0,12.984,575.45,233.1666)" fill="#c0c4cc" stroke="#1f1f1f" stroke-width="0.19255120986024485" filter="url(#zr1-s30)" class="zr1-cls-2"></path>
+<path d="M1 0A1 1 0 1 1 1 -0.0001" transform="matrix(12.027,0,0,12.027,983.89,233.1666)" fill="#c0c4cc" stroke="#1f1f1f" stroke-width="0.20786476590837208" filter="url(#zr1-s31)" class="zr1-cls-2"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:11px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;font-weight:700;" transform="translate(371.23 213.0952)" fill="#fff" fill-opacity="0.7" filter="url(#zr1-s32)">−</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:11px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;font-weight:700;" transform="translate(575.45 209.6035)" fill="#fff" fill-opacity="0.7" filter="url(#zr1-s32)">−</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:11px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;font-weight:700;" transform="translate(575.45 219.8698)" fill="#fff" fill-opacity="0.7" filter="url(#zr1-s32)">−</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:11px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;font-weight:700;" transform="translate(371.23 171.3346)" fill="#fff" fill-opacity="0.7" filter="url(#zr1-s32)">+</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:11px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;font-weight:700;" transform="translate(575.45 156.9001)" fill="#fff" fill-opacity="0.7" filter="url(#zr1-s32)">−</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:11px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;font-weight:700;" transform="translate(575.45 219.8698)" fill="#fff" fill-opacity="0.7" filter="url(#zr1-s32)">+</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:11px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;font-weight:700;" transform="translate(983.89 210.3817)" fill="#fff" fill-opacity="0.7" filter="url(#zr1-s32)">−</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:11px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;font-weight:700;" transform="translate(371.23 120.6897)" fill="#fff" fill-opacity="0.7" filter="url(#zr1-s32)">−</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:11px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;font-weight:700;" transform="translate(575.45 120.6897)" fill="#fff" fill-opacity="0.7" filter="url(#zr1-s32)">+</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:11px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;font-weight:700;" transform="translate(575.45 171.3346)" fill="#fff" fill-opacity="0.7" filter="url(#zr1-s32)">−</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:11px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;font-weight:700;" transform="translate(983.89 171.3346)" fill="#fff" fill-opacity="0.7" filter="url(#zr1-s32)">−</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:11px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;font-weight:700;" transform="translate(575.45 226.2938)" fill="#fff" fill-opacity="0.7" filter="url(#zr1-s32)">+</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:11px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;font-weight:700;" transform="translate(575.45 223.6021)" fill="#fff" fill-opacity="0.7" filter="url(#zr1-s32)">−</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:11px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;font-weight:700;" transform="translate(983.89 212.0153)" fill="#fff" fill-opacity="0.7" filter="url(#zr1-s32)">−</text>
+<path d="M64.9 228L1086 228" fill="none" stroke="#faad14" stroke-width="1.5" stroke-dasharray="6,3" class="zr1-cls-0"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:11px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;font-weight:600;" xml:space="preserve" y="-5.5" transform="translate(1081 222.6552)" fill="#d46b08">FDR = 0.05</text>
+<defs >
+<filter id="zr1-s0" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.46519645098679424 0.46519645098679424" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s1" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.545528438511644 0.545528438511644" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s2" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.5714285714285714 0.5714285714285714" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s3" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.3842996092258346 0.3842996092258346" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s4" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.5559283808227987 0.5559283808227987" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s5" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.5439547323742717 0.5439547323742717" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s6" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.5495038702888886 0.5495038702888886" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s7" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.44428524460183844 0.44428524460183844" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s8" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.3933367780222995 0.3933367780222995" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s9" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.3754988563942968 0.3754988563942968" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s10" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.48665333579017994 0.48665333579017994" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s11" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.4746099925814158 0.4746099925814158" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s12" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.4596143680914877 0.4596143680914877" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s13" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.38063044673153235 0.38063044673153235" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s14" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.4863750647152396 0.4863750647152396" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s15" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.5357179368243258 0.5357179368243258" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s16" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.5504565129265411 0.5504565129265411" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s17" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.5421060005679516 0.5421060005679516" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s18" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.34149317960008424 0.34149317960008424" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s19" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.34028870499791314 0.34028870499791314" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s20" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.5538903803249213 0.5538903803249213" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s21" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.523005606941728 0.523005606941728" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s22" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.3244658682277537 0.3244658682277537" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s23" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.4290430278750158 0.4290430278750158" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s24" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.5553237800702701 0.5553237800702701" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s25" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.5026672824944438 0.5026672824944438" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s26" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.4273916812363456 0.4273916812363456" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s27" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.49564609594437975 0.49564609594437975" flood-color="rgb(0,0,0)" flood-opacity="0.1"></feDropShadow>
+</filter>
+<filter id="zr1-s28" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.3333333333333333 0.3333333333333333" flood-color="rgb(0,0,0)" flood-opacity="0.18"></feDropShadow>
+</filter>
+<filter id="zr1-s29" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.3302978043764329 0.3302978043764329" flood-color="rgb(0,0,0)" flood-opacity="0.18"></feDropShadow>
+</filter>
+<filter id="zr1-s30" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.30808193577639176 0.30808193577639176" flood-color="rgb(0,0,0)" flood-opacity="0.18"></feDropShadow>
+</filter>
+<filter id="zr1-s31" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="0.3325836254533953 0.3325836254533953" flood-color="rgb(0,0,0)" flood-opacity="0.18"></feDropShadow>
+</filter>
+<filter id="zr1-s32" x="-100%" y="-100%" width="300%" height="300%">
+<feDropShadow dx="0" dy="0" stdDeviation="1.5 1.5" flood-color="rgb(0,0,0)" flood-opacity="0.3"></feDropShadow>
+</filter>
+</defs>
+<style ><![CDATA[
+.zr1-cls-0:hover {
+pointer-events:none;
+}
+.zr1-cls-1:hover {
+cursor:pointer;
+fill:rgba(159,222,255,1);
+}
+.zr1-cls-2:hover {
+cursor:pointer;
+fill:rgba(211,215,224,1);
+}
+.zr1-cls-3:hover {
+cursor:pointer;
+fill:rgba(9,96,238,1);
+}
+.zr1-cls-4:hover {
+cursor:pointer;
+fill:rgba(233,61,14,1);
+}
+.zr1-cls-5:hover {
+cursor:pointer;
+fill:rgba(255,179,173,1);
+}
+
+]]>
+
+</style>
+</svg>

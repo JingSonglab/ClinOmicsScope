@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MetaDataScope — Analysis page user guide</title>
+<style>
+  /* Page margins live here (not on body): Chromium draws the running header/footer
+     inside the @page margin band, so a 0 margin let the header sit on top of the
+     first text line. Values mirror the margin= passed to page.pdf(). */
+  @page { size: A4; margin: 18mm 13mm 17mm; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #1f2d3d; font-size: 10.6pt; line-height: 1.55;
+         padding: 0; }
+  h1.doc { font-size: 25pt; line-height: 1.18; margin: 0 0 6px; color: #0f3557; letter-spacing: -0.4px; }
+  h2 { font-size: 15.5pt; color: #12395c; margin: 22px 0 8px; padding-bottom: 5px;
+       border-bottom: 2px solid #d7e3ee; page-break-after: avoid; }
+  h3 { font-size: 12.4pt; color: #1a5276; margin: 16px 0 5px; page-break-after: avoid; }
+  h4 { font-size: 10.8pt; color: #1a5276; margin: 12px 0 4px; page-break-after: avoid; }
+  p { margin: 6px 0 8px; }
+  ul, ol { margin: 6px 0 10px; padding-left: 20px; }
+  li { margin: 3px 0; }
+  code, .mono { font-family: Consolas, monospace; font-size: 9.4pt; background: #f3f7fa;
+                padding: 1px 4px; border-radius: 3px; }
+  .muted { color: #6b7c8d; }
+  .lead { font-size: 11.6pt; color: #33475b; }
+  .cover { height: 246mm; display: flex; flex-direction: column; justify-content: center; }
+  .cover .kicker { font-size: 10pt; letter-spacing: 2px; text-transform: uppercase; color: #2e6da4; font-weight: 700; }
+  .cover .sub { font-size: 12.5pt; color: #33475b; margin: 10px 0 0; }
+  .cover .meta { font-size: 9.6pt; color: #6b7c8d; margin-top: 26px; line-height: 1.8; }
+  .cover .rule { height: 4px; width: 90px; background: #2e6da4; margin: 14px 0 18px; border-radius: 2px; }
+  .toc { font-size: 10.2pt; list-style: none; padding-left: 0; }
+  .toc li { margin: 3px 0; }
+  .toc .part { font-weight: 700; color: #12395c; margin-top: 10px; }
+  .toc li:not(.part) { padding-left: 1.6em; }
+  .toc a { color: inherit; text-decoration: none; }
+  .pagebreak { page-break-before: always; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 9.3pt; }
+  th, td { border: 1px solid #dbe3ea; padding: 4px 6px; vertical-align: top; text-align: left; }
+  th { background: #eef4f9; color: #12395c; font-weight: 700; }
+  td.k { white-space: nowrap; font-weight: 700; color: #12395c; width: 26%; }
+  /* Screenshots keep their aspect ratio and never grow past a share of the page:
+     a narrow 552px panel used to be stretched to the full column (1220px tall,
+     taller than the A4 text box, which pushed a blank page), and a full-width
+     1800x1292 shot filled half a page so only one figure fitted per page. */
+  figure.fig { margin: 10px 0 12px; page-break-inside: avoid; }
+  figure.fig .frame { border: 1px solid #dbe3ea; border-radius: 6px; padding: 4px; background: #fff;
+                      text-align: center; }
+  /* Landscape screenshots fill the column (max 480px tall). Portrait panels are only
+     552px wide at capture time, so a 400px cap shrank them to a third of the page —
+     they get their own taller budget instead. */
+  figure.fig img { width: auto; max-width: 100%; max-height: 480px; display: block; margin: 0 auto;
+                   border-radius: 4px; }
+  figure.fig img.tall { max-height: 720px; }
+  /* Close-ups frame only the result pane, so they carry far more detail per mm */
+  figure.fig img.closeup { max-height: 800px; }
+  /* Tables may split across pages; repeating the head keeps the second half readable. */
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+  figcaption { font-size: 9.2pt; color: #6b7c8d; margin-top: 5px; }
+  .box { border: 1px solid #d6e4ff; background: #fafcff; border-radius: 8px; padding: 9px 12px; margin: 10px 0; }
+  .box.warn { border-color: #ffe1b3; background: #fffdf7; }
+  .box .t { font-weight: 700; color: #12395c; }
+  .kv { font-size: 9.6pt; }
+  .footer-note { font-size: 8.8pt; color: #7b8a99; border-top: 1px solid #e2e8ee; padding-top: 6px; margin-top: 16px; }
+
+  /* ── typography & layout polish (appended last, overrides the base rules) ───── */
+  h2 { margin: 26px 0 10px; letter-spacing: .2px; }
+  h3 { margin: 20px 0 6px; padding-bottom: 3px; border-bottom: 1px solid #e9eff5; }
+  p { orphans: 2; widows: 2; }
+  ul, ol { margin: 6px 0 11px; }
+  /* tables: clearer head rule + zebra rows so wide tables stay readable */
+  thead th { border-bottom: 2px solid #cfdde9; background: #f2f7fb; }
+  tbody tr:nth-child(even) { background: #f9fbfd; }
+  /* figures: soft frame, caption hung off a rule */
+  figure.fig { margin: 14px 0 16px; }
+  figure.fig .frame { border-color: #e3eaf1; box-shadow: 0 1px 2px rgba(16,48,80,.05); }
+  figcaption { padding-left: 9px; border-left: 3px solid #e3ebf3; }
+  /* contents: parts read as headings, entries breathe */
+  .toc li { margin: 4px 0; }
+  .toc .part { margin-top: 14px; padding-bottom: 3px; border-bottom: 1px solid #e9eff5; }
+  .box { box-shadow: 0 1px 3px rgba(16,48,80,.04); }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="kicker">MetaDataScope · User Guide</div>
+  <h1 class="doc">The Analysis Page,<br>Explained Step by Step</h1>
+  <div class="rule"></div>
+  <p class="sub">Omics–clinical enrichment across 640 public datasets: how to pick a dataset, choose genes and
+  clinical variables, run the job, and read all fifteen result tabs — with worked examples and annotated screenshots.</p>
+  <div class="meta">
+    Page covered: <b>/analysis</b> (navigation: <b>Analysis</b>)<br>
+    Written for: users with basic biology background but <b>no</b> statistics or programming experience<br>
+    Screenshots: taken on the live site with the page's own built-in examples<br>
+    Companion web page: <b>/docs/analysis</b><br>
+    Version: 2026.10
+  </div>
+</div>
+
+<div class="pagebreak"></div>
+<h2 id="contents">Contents</h2>
+<ol class="toc">
+  <li class="part">Part 1 — Getting oriented</li>
+  <li>1. What the Analysis page does (and what it does not do)</li>
+  <li>2. The dataset catalog: four hubs plus the Integrative Hub</li>
+  <li>3. The page map: three steps, then fifteen result tabs</li>
+  <li class="part">Part 2 — Running an analysis</li>
+  <li>4. Step 1 — choosing a dataset and an omics layer</li>
+  <li>5. Step 2 — genes, probes and multi-gene signatures</li>
+  <li>6. Step 3 — clinical and metadata variables</li>
+  <li>7. Running the job: progress, queueing and limits</li>
+  <li class="part">Part 3 — Reading the fifteen result tabs</li>
+  <li>8. Bubble — the enrichment overview</li>
+  <li>9. Network — interaction and co-expression</li>
+  <li>10. Boxplot — group differences</li>
+  <li>11. Profile — gene trends across clinical levels</li>
+  <li>12. Survival — Kaplan–Meier and Cox</li>
+  <li>13. Forest — hazard ratios with confidence intervals</li>
+  <li>14. Sankey — how patients flow between groups</li>
+  <li>15. Heatmap — gene × group matrix</li>
+  <li>16. Association — clinical and co-expression correlations</li>
+  <li>17. ROC — discrimination of a binary endpoint</li>
+  <li>18. GSEA — pathway-level enrichment</li>
+  <li>19. Pathview — KEGG pathway maps</li>
+  <li>20. Spatial — spot-level transcriptomics</li>
+  <li>21. scRNA — cell-type composition</li>
+  <li>22. 3D Embedding — samples in PCA/UMAP space</li>
+  <li class="part">Part 4 — Methods and numbers</li>
+  <li>23. How one comparison is built</li>
+  <li>24. Every statistical test the page uses</li>
+  <li>25. Clinical variables and derived scores</li>
+  <li>26. Limits, caveats and what the page cannot tell you</li>
+  <li class="part">Part 5 — Your own data and reference</li>
+  <li>27. Analysing your own data</li>
+  <li>28. Plain-language glossary</li>
+  <li>29. Questions people ask first</li>
+  <li>30. One-page quick reference</li>
+</ol>
+
+<div class="pagebreak"></div>
+<h2>Part 1 — Getting oriented</h2>
+
+<h3>1. What the Analysis page does (and what it does not do)</h3>
+<p class="lead">The page tests whether an omics feature is associated with a clinical variable. You choose a
+dataset, one or more features (genes / probes / CpG sites / phosphosites /
+genes with mutations), and one or more clinical or metadata variables. The server then runs a battery of
+statistical tests and shows the results as fifteen linked views.</p>
+<p>“Omics feature” spans nine layers: <b>mRNA expression</b> (Expr), <b>DNA methylation</b> (Meth),
+<b>copy-number alteration</b> (CNA), <b>mutation</b> (MUT), <b>protein</b> (Prot), <b>phosphoprotein</b>
+(Phospho), <b>acetylation</b> (Acetyl), <b>glycosylation</b> (Glyco) and <b>ubiquitination</b> (Ubi) — each
+dataset exposes only the layers it actually has. “Clinical variable” spans staging, histology, receptors,
+treatment and response, immune and pathway scores, and the survival endpoints OS / DSS / PFI.</p>
+<p><b>What it does not do.</b> It is not a differential-expression pipeline (there is no “case vs control gene
+list” output) and it does not fit multi-omics models. Every association is univariate by default; the only
+multivariate analysis is the <i>adjusted</i> Cox panel in the Survival tab, and that adjusts one gene at a time.</p>
+
+<h3>2. The dataset catalog: four hubs plus the Integrative Hub</h3>
+<p>All 640 datasets are indexed with the same 167-field standard, so the same wizard works everywhere.</p>
+<table>
+  <thead>
+  <tr><th>Hub</th><th>Datasets</th><th>What it holds</th></tr></thead>
+  <tbody>
+  <tr><td class="k">GDC / TCGA</td><td>68</td><td>TCGA + TARGET projects with clinical follow-up: the workhorse for
+    bulk expression, methylation, CNA, mutation and protein, with OS / DSS / PFI.</td></tr>
+  <tr><td class="k">cBioPortal</td><td>383</td><td>Published cancer cohorts (many ICI trials): mostly expression and
+    mutation, with response and treatment fields.</td></tr>
+  <tr><td class="k">GEO &amp; ICI</td><td>141</td><td>Curated GEO series: expression-centric, strong on treatment
+    response, weaker on survival.</td></tr>
+  <tr><td class="k">PDC Proteomics</td><td>11</td><td>Proteomics cohorts (protein / phospho layers).</td></tr>
+  <tr><td class="k">Integrative Hub</td><td>37</td><td>In-house cohorts: <b>15 scRNA</b> (4.49 million cells) and
+    <b>22 spatial</b> (22.2 million spots) across ccRCC, colorectal, oesophageal, head &amp; neck and gastric cancer.
+    These reuse the same OCEA statistics: the per-sample mean log1p expression from the single-cell / spot matrix
+    stands in for bulk expression, so Bubble / Boxplot / GSEA / associations all work normally.</td></tr>
+
+  </tbody></table>
+<p>Dataset ids are unique across hubs (a repeated project name gets a <code>__ge</code> style suffix). Every
+dataset is also reachable from the main search and the Recommendation page, so a dataset you found there can be
+analysed here directly.</p>
+
+<h3>3. The page map: three steps, then fifteen result tabs</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-01-landing" alt="Top of the Analysis page: title, example buttons and the three-step wizard"></div>
+  <figcaption>Figure 1 —   The top of the page. Three buttons load a complete worked example (bulk TCGA, scRNA,
+  spatial); below them the wizard runs left to right: <b>1. Dataset</b> → <b>2. Omics &amp; Genes</b> →
+  <b>3. Clinical / Metadata</b>, then <b>Run OCEA Analysis</b>.</figcaption>
+</figure>
+<p>Everything above the wizard is orientation only. The three example buttons are the fastest way to see the
+page working: each one fills all three steps with a sensible combination and you only have to press
+<b>Run OCEA Analysis</b>.</p>
+<div class="box">
+  <div class="t">Reading order that works for a first session</div>
+  <p>Press an example → look at <b>Bubble</b> (does anything associate at all?) → open <b>Boxplot</b> for one
+  significant row (what does the difference look like?) → if a survival endpoint was selected, open
+  <b>Survival</b>. That triangle already answers most practical questions; the remaining tabs refine it.</p>
+</div>
+
+<h2>Part 2 — Running an analysis</h2>
+
+<h3>4. Step 1 — choosing a dataset and an omics layer</h3>
+<figure class="fig">
+  <div class="frame"><img class="tall" data-fig="fig-02-dataset" alt="Step 1 card: dataset picker with omics support and sample counts"></div>
+  <figcaption>Figure 2 —   <b>1. Dataset</b>. Pick from the catalog (search by name, disease or technology) or
+  upload your own matrix. The card lists the omics layers the dataset supports and how many samples it has.</figcaption>
+</figure>
+<p>The picker is a type-ahead over the whole catalog; typing “KIRC”, “lung” or “ICI” narrows it. Only the omics
+layers that exist for that dataset can be selected in Step 2 — a dataset with expression only will not offer
+methylation. Sample counts matter: below roughly 20 samples the categorical tests lose power, and survival
+panels need at least 10 patients with at least one event.</p>
+<p>If you arrive from the search or recommendation page, the dataset id carries over; the wizard simply opens
+with it selected.</p>
+
+<h4>Every control in step 1</h4>
+<table>
+  <thead>
+  <tr><th>Control</th><th>What it does</th><th>How to use it</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Search box</td><td>Filters the 640-dataset catalog as you type — dataset id, disease or technology.</td>
+    <td>Type three or four characters ("KIRC", "lung", "ICI"); the list below narrows immediately. Clearing it restores the full catalog.</td></tr>
+  <tr><td class="k">Describe your study</td><td>A free-text box that ranks datasets against a sentence instead of a keyword.</td>
+    <td>Type what you need in plain words ("breast cancer with ER status, TMB and survival") and press <b>Search</b> or <b>Enter</b>. The line under the button reports how many datasets matched.</td></tr>
+  <tr><td class="k">Search</td><td>Runs the description search.</td>
+    <td>Re-run it after editing the sentence; the results replace the previous list rather than adding to it.</td></tr>
+  <tr><td class="k">Clear (eraser icon)</td><td>Clears the search text, the filters and the current selection in one click.</td>
+    <td>Use it when you have narrowed the catalog experimentally and want the full list back.</td></tr>
+  <tr><td class="k">Hub group header</td><td>Datasets are grouped per repository (GDC / cBioPortal / GEO / PDC / Integrative Hub); a group with more than 20 entries starts collapsed.</td>
+    <td>Click the header to expand or collapse that hub — the quickest way to see what a single repository offers.</td></tr>
+  <tr><td class="k">Expand all / Collapse all</td><td>Toggles every hub group at once (shown when more than one group is listed).</td>
+    <td>Use "Collapse all" to compare the sizes of the hubs, or "Expand all" when you are hunting for a dataset whose hub you do not know.</td></tr>
+  <tr><td class="k">Dataset row</td><td>One line per dataset: source · omics layers it provides · patient count.</td>
+    <td>Click to select. The card turns blue, step 2 unlocks, and the row tells you which layers are available before you commit.</td></tr>
+  <tr><td class="k">Example buttons ("Try an example")</td><td>Fill the whole wizard with a known-good dataset, gene set and clinical variables.</td>
+    <td>The fastest way to see all fifteen tabs populated, and the way the screenshots in this guide were produced.</td></tr>
+  <tr><td class="k">Upload Data</td><td>Leave the catalog and analyse your own matrix instead.</td>
+    <td>Opens the upload panel — see chapter 27 and the separate upload guide.</td></tr>
+  <tr><td class="k">User guide (PDF)</td><td>Downloads this manual (EN or 中文) or opens the online documentation.</td>
+    <td>Both editions carry the same chapters; the figures are identical.</td></tr>
+
+  </tbody></table>
+<figure class="fig">
+  <div class="frame"><img class="tall" data-fig="fig-20-step1-search" alt="Step 1 dataset search filtered by KIRC, with hub-grouped result rows"></div>
+  <figcaption>Figure 3 —   Step 1 with the search box in use: typing <b>KIRC</b> narrows the catalog to the kidney cohorts,
+  grouped per hub, each row showing its omics layers and patient count.</figcaption>
+</figure>
+
+<h3>5. Step 2 — genes, probes and multi-gene signatures</h3>
+<figure class="fig">
+  <div class="frame"><img class="tall" data-fig="fig-03-genes" alt="Step 2 card: omics type selector and gene entry with signature support"></div>
+  <figcaption>Figure 4 —   <b>2. Omics &amp; Genes</b>. The omics type is fixed by the dataset; the gene box takes
+  symbols (or probes / CpG ids / phosphosite ids, depending on the layer). Two or more features are averaged into
+  a <b>z-score signature</b> — that is the multi-gene mode.</figcaption>
+</figure>
+<ul>
+  <li><b>One feature</b> → every test is run on that feature's values.</li>
+  <li><b>Two to fifty features</b> → each feature is z-scored within the dataset, then averaged into one
+  signature score; the score is what gets split at the median and tested. The Bubble tab still lists the single
+  features separately, so a signature never hides the individual genes.</li>
+  <li><b>“Gene Not Found?”</b> opens a lookup that maps aliases and other identifiers onto the symbols the
+  dataset uses (built from <code>org.Hs.eg.db</code>), and tells you whether the gene exists in this dataset.</li>
+  <li>The hard cap is 50 features × 10 clinical variables = 500 tested pairs per job.</li>
+</ul>
+
+<h4>Every control in step 2</h4>
+<table>
+  <thead>
+  <tr><th>Control</th><th>What it does</th><th>How to use it</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Omics type</td><td>Lists only the layers this dataset actually has.</td>
+    <td>Pick the layer to test; switching layers clears the gene list, because probes and CpG ids are layer-specific.</td></tr>
+  <tr><td class="k">Gene / probe box</td><td>Type-ahead over the dataset's own feature list.</td>
+    <td>Type a symbol (or probe / phosphosite id) and pick from the suggestions. Press <b>Add</b> to append it, or paste a column of genes — one per line — and press Add once.</td></tr>
+  <tr><td class="k">Add</td><td>Commits the typed feature(s) to the list.</td>
+    <td>Enter inside the box does the same. The button is disabled while the availability check is still running, and the hard cap is 50 features.</td></tr>
+  <tr><td class="k">Methylation: gene box → CpG list</td><td>For a methylation layer, typing a gene lists its CpG probes underneath instead of adding the gene.</td>
+    <td>Click the probes you want (each becomes a feature); a gene-level methylation value is not offered, because the probes are the measured unit.</td></tr>
+  <tr><td class="k">Green / red hint</td><td>Instant availability check while you type.</td>
+    <td>Green = the feature exists in this dataset and layer; red = it does not (check the spelling, or the alias via the lookup below).</td></tr>
+  <tr><td class="k">Gene Not Found?</td><td>Looks up aliases and other identifiers (symbol, alias, Entrez, Ensembl, UniProt, RefSeq, GenBank, UCSC, PFAM, PROSITE) and maps them onto the symbols the dataset uses.</td>
+    <td>Open it, choose the ID type, search, then <b>Add</b> the resolved canonical symbol straight into the list.</td></tr>
+  <tr><td class="k">Signature note</td><td>Explains the two-gene threshold.</td>
+    <td>Two or more features are averaged into a z-score signature — that is the only thing that changes, the analysis itself is identical.</td></tr>
+
+  </tbody></table>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-22-gene-lookup" alt="Gene Lookup and Conversion dialog with ID type selector and search box"></div>
+  <figcaption>Figure 5 —   <b>Gene Not Found?</b> opens the Gene Lookup &amp; Conversion dialog: choose the ID type (symbol
+  also matches aliases, Entrez, Ensembl, UniProt), search, and the resolved symbol is what you add to step 2.</figcaption>
+</figure>
+
+<h3>6. Step 3 — clinical and metadata variables</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-04-clinical" alt="Step 3 card: grouped clinical variable picker"></div>
+  <figcaption>Figure 6 —   <b>3. Clinical / Metadata</b>. Variables are grouped: staging and histology, receptors
+  and molecular status, treatment and response, immune / pathway scores, and the survival endpoints. Tick up to
+  ten.</figcaption>
+</figure>
+<p>Selecting a <b>survival endpoint</b> (OS, DSS or PFI) is what makes the Survival and Forest tabs appear; any
+other variable is tested as High vs Low. “High vs Low” is defined per variable type in section 23, and the exact
+cut-offs matter, so read that section once before interpreting a marginal P value.</p>
+<div class="box warn">
+  <div class="t">If a variable looks empty</div>
+  <p>A clinical variable is only offered when it has enough usable values in that dataset (at least two groups
+  with enough samples, or a continuous range). Variables dropped from the picker are not a bug — the dataset
+  simply lacks the annotations.</p>
+</div>
+
+<h4>Every control in step 3</h4>
+<table>
+  <thead>
+  <tr><th>Control</th><th>What it does</th><th>How to use it</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Search clinical features</td><td>Filters the variable list of this dataset.</td>
+    <td>Type "pStage", "OS", "ER", "TMB" to jump straight to the variable you care about — faster than scrolling the groups.</td></tr>
+  <tr><td class="k">Expand all</td><td>Opens every variable group at once.</td>
+    <td>Use it when you are hunting for a variable whose group name you do not recognise.</td></tr>
+  <tr><td class="k">Group headers</td><td>Staging / receptors / treatment / scores / survival endpoints.</td>
+    <td>Click a header to open or close that group; the number of variables inside is shown next to it.</td></tr>
+  <tr><td class="k">Checkboxes</td><td>One tick = one tested variable.</td>
+    <td>Up to ten per job. The counter next to the card title tracks how many are selected.</td></tr>
+  <tr><td class="k">Survival endpoints</td><td>OS / DSS / PFI behave differently from the rest.</td>
+    <td>Ticking one adds the Survival and Forest tabs; it is analysed with Cox + log-rank instead of Fisher.</td></tr>
+
+  </tbody></table>
+
+<h3>7. Running the job: progress, queueing and limits</h3>
+<p>Pressing <b>Run OCEA Analysis</b> submits an asynchronous job and returns immediately; the progress bar walks
+through the result modules as they finish. A hub-sized dataset typically completes in about one second, a
+500-sample TCGA project in about ten seconds, and a job that needs every module (GSEA plus KEGG maps) may take a
+minute.</p>
+<table>
+  <thead>
+  <tr><th>Limit</th><th>Value</th><th>What happens when you hit it</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Features per job</td><td>50</td><td>Rejected at submit time with a clear message.</td></tr>
+  <tr><td class="k">Clinical variables per job</td><td>10</td><td>Same.</td></tr>
+  <tr><td class="k">Feature × clinical pairs</td><td>500</td><td>Same — split the job instead.</td></tr>
+  <tr><td class="k">Concurrent jobs (whole server)</td><td>4</td><td>Further jobs wait in a FIFO queue (up to 100) and start automatically.</td></tr>
+  <tr><td class="k">Submissions per minute</td><td>10</td><td>“Rate limit exceeded” — wait a few seconds.</td></tr>
+  <tr><td class="k">Hard ceiling per job</td><td>20 min</td><td>Job marked failed and cancelled.</td></tr>
+  <tr><td class="k">Result lifetime</td><td>2 h</td><td>Refresh after that and the result is gone; re-run.</td></tr>
+
+  </tbody></table>
+<p>Results are per-job, not shared between users, and the page keeps the job id in the URL so a refresh can pick
+the result back up while it is still alive.</p>
+
+<h4>The run controls</h4>
+<table>
+  <thead><tr><th>Control</th><th>What it does</th><th>How to use it</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Run OCEA Analysis</td><td>Submits the job and returns immediately.</td>
+    <td>The button stays disabled until a dataset, at least one feature and at least one clinical variable are chosen — that is the wizard's own guard against a half-filled job.</td></tr>
+  <tr><td class="k">Queued… #<i>n</i> in line</td><td>Your position in the FIFO queue when the server is already running four jobs.</td>
+    <td>Nothing to do — the job starts automatically. Reloading the page does not lose the place as long as the job id stays in the URL.</td></tr>
+  <tr><td class="k">Progress bar (<i>x</i> of <i>y</i> analysis modules complete…)</td><td>Module-level progress, not a time estimate.</td>
+    <td>GSEA and the KEGG maps are the last modules; a bar that stops on them is normal, not stuck.</td></tr>
+  <tr><td class="k">Red error alert</td><td>The reason the job failed (invalid input, dataset too small, timeout).</td>
+    <td>Read it before retrying: most failures are fixed by splitting the job rather than by pressing Run again.</td></tr>
+  <tr><td class="k">New Analysis</td><td>Clears the current result and returns to an empty wizard.</td>
+    <td>Your History entry survives, so nothing is lost — use it to start a second, independent comparison.</td></tr>
+  <tr><td class="k">History</td><td>Your past analyses (dataset, layer, gene count, variable count, timestamp).</td>
+    <td>Click an entry or its <b>Apply</b> to re-fill the three wizard boxes, then run it again — the result itself is not stored, only the inputs.</td></tr>
+  <tr><td class="k">Delete (bin icon) / Clear All</td><td>Removes one history entry, or your whole history.</td>
+    <td>History is personal and stored per user; clearing it does not touch any computed result.</td></tr>
+  </tbody></table>
+
+<h4>Shared controls — explained once</h4>
+<p>Every result tab carries the same small set of controls. They behave identically everywhere, so they are
+described here rather than repeated fifteen times; the per-tab tables in Part 3 only cover what is specific to
+that tab.</p>
+<table>
+  <thead><tr><th>Control</th><th>What it does</th><th>How to use it</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Tab strip</td><td>Fifteen result views for the same analysis.</td>
+    <td>Click a tab to switch; the active tab is highlighted. Every tab keeps the same dataset, genes and variables, and switching never re-runs the job.</td></tr>
+  <tr><td class="k">Palette (rainbow disc, top right of a chart)</td><td>Per-chart colour scheme: <b>Default</b> (semantic colours) plus ten numbered palettes (<code>#1 #2 #4 #5 #7 #8 #11 #13 #16 #17</code>).</td>
+    <td>The choice applies to the current chart only, so a page can hold two figures with different schemes. Use a numbered palette when the default hues clash with a journal's or a deck's colours; it also recolours legends and ramps instantly.</td></tr>
+  <tr><td class="k">Abbr <b>?</b></td><td>Glossary of the abbreviations used in that tab (OR, HR, FDR, NES, TME, …).</td>
+    <td>Hover it when a column header or an axis label is unclear — it is faster than the glossary chapter.</td></tr>
+  <tr><td class="k"><b>?</b> next to a control or panel title</td><td>The method note for that control or panel: what is computed, from which data, with which test.</td>
+    <td>Read it before quoting a number that came from a control you changed — it also states the caveats (e.g. unadjusted P values).</td></tr>
+  <tr><td class="k">💡 Interpretation panel</td><td>A collapsible "what this shows / how to read it" block, open by default, with a link to the matching docs chapter.</td>
+    <td>Collapse it once you know the tab; the state is reused while you stay on the page.</td></tr>
+  <tr><td class="k">Green summary strip</td><td>One sentence summarising the strongest finding of that tab for this job.</td>
+    <td>Good for a slide caption; not a substitute for the table or the confidence interval.</td></tr>
+  <tr><td class="k">Full methods &amp; interpretation — docs</td><td>Jumps to the matching section of the online documentation (each tab has its own anchor).</td>
+    <td>Use it when you need the formula or the reference behind the panel.</td></tr>
+  <tr><td class="k">SVG / PNG (top right of every chart)</td><td>Save the chart as vector or bitmap, semi-transparent until you hover it.</td>
+    <td>SVG is vector and is what journals ask for; PNG is faster to paste. WebGL charts (3D Embedding) and very large spatial plots export PNG only — the page says so if you try.</td></tr>
+  <tr><td class="k">Hover tooltips</td><td>Exact values behind a mark: bubble, box, point, cell, node or edge.</td>
+    <td>Always quote numbers from the tooltip or the table, never estimated from an axis.</td></tr>
+  <tr><td class="k">Clickable legends</td><td>In Profile, ROC and the network, a legend entry shows / hides its series or curve.</td>
+    <td>The quickest way to compare two or three genes without re-running anything; the export follows your selection.</td></tr>
+  <tr><td class="k">Draggable colour legend (visualMap)</td><td>In Heatmap, Association, Pathview and the spatial maps, the legend doubles as a range filter.</td>
+    <td>Drag the handles to isolate strong values; drag back to the full range to reset. Purely visual — nothing is recomputed.</td></tr>
+  <tr><td class="k">Slider under a wide matrix</td><td>Association's clinical matrix carries a zoom slider (and wheel zoom).</td>
+    <td>Move along the variables when ten of them no longer fit the width.</td></tr>
+  <tr><td class="k">Tables inside a tab</td><td>Columns sort on click, pagination is 10 rows per page, and some cells open a hover card (2×2 table, Cox summary, pair counts).</td>
+    <td>Sorting and paging are client-side and instant; the table always holds every row, even when the chart shows a summary.</td></tr>
+  <tr><td class="k">Explanatory empty states</td><td>When a panel cannot be computed, the message says what data it would need.</td>
+    <td>Read it before re-running: it distinguishes "this dataset cannot do it" from "your selection left nothing to plot".</td></tr>
+  </tbody></table>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-23-result-toolbar" alt="Results tab strip with the fifteen result tabs and the toolbar controls"></div>
+  <figcaption>Figure 7 —   The results toolbar right above the charts: the fifteen tabs, and the query metadata
+  (dataset, signature, clinical variables) the whole result set belongs to.</figcaption>
+</figure>
+
+<h2>Part 3 — Reading the fifteen result tabs</h2>
+<p class="muted">Every tab shows the same dataset, genes and clinical variables. The tab strip is your navigation;
+the export buttons in the top-right of each chart save PNG or SVG. All example screenshots below come from
+<b>TCGA-KIRC</b> (bulk, 9-gene hypoxia/immune signature × grade / stage / OS), <b>ccRCC scRNA (ICB)</b> and
+<b>ccRCC spatial</b>.</p>
+
+<h3>8. Bubble — the enrichment overview</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-05-bulk-bubble" alt="Bubble tab: enrichment bubble chart and the association table"></div>
+  <figcaption>Figure 8 —   <b>Bubble</b>. x = clinical variable, y = gene (or the multi-gene score), bubble size =
+  effect, colour = direction / significance; the table underneath lists every tested pair with its P and FDR.</figcaption>
+</figure>
+<figure class="fig">
+  <div class="frame"><img class="closeup" data-fig="fig-24-bubble-closeup" alt="close-up of the chart area"></div>
+  <figcaption>Figure 9 —  <b>Close-up of the Bubble chart</b> (same analysis, chart pane only): every bubble is one tested pair, so the label density that is unreadable in the full-page shot becomes legible here. The result table below the chart lists the same pairs as sortable rows.</figcaption>
+</figure>
+
+<p>This is the tab to read first. Each bubble is one statistical test: <b>Fisher's exact test</b> for a
+categorical clinical variable, <b>Cox likelihood ratio</b> for a survival endpoint. Read it in three passes:</p>
+<ol>
+  <li><b>Is anything there?</b> Look for red (or strongly coloured) bubbles — those are FDR-significant. On a
+  large TCGA cohort a few dozen pairs usually survive; on a small GEO series often none do.</li>
+  <li><b>Is it coherent?</b> A whole row of bubbles (one gene associating across several variables) or a whole
+  column (one variable associating with several genes) is far more convincing than a single isolated bubble —
+  isolated hits in a 500-test job are what multiple testing is designed to punish.</li>
+  <li><b>Which direction?</b> Hover a bubble for the odds ratio and the group sizes. The table columns are
+  sortable; the FDR column is corrected within its own test family (single genes and the multi-gene score are
+  corrected separately).</li>
+</ol>
+<div class="box">
+  <div class="t">P vs FDR</div>
+  <p>P is the per-test probability; FDR (Benjamini–Hochberg) is what you should trust when many pairs were
+  tested. A row with P = 0.01 in a 400-test job has an FDR around 0.2 — suggestive, not established.</p>
+</div>
+
+
+<h4>Controls in this tab</h4>
+<table>
+  <thead><tr><th>Control</th><th>What it does</th><th>How to use it</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Palette (rainbow disc, top right)</td><td>Re-colours the significant / non-significant bubble fills for this chart only.</td>
+    <td>Pick <b>Default</b> for the semantic red/blue scheme, or a numbered scheme when the chart sits next to another figure and the palettes must not clash.</td></tr>
+  <tr><td class="k">Abbr <b>?</b> (top right)</td><td>Glossary of every abbreviation the tab uses (OR, HR, FDR, CNA, …).</td>
+    <td>Hover it whenever a column header or a bubble label means nothing to you.</td></tr>
+  <tr><td class="k">💡 Interpretation panel</td><td>What the chart shows, how it was computed and how to read it — plus a link to the matching docs chapter.</td>
+    <td>Collapsed state is remembered per visit; open it the first time you use the tab.</td></tr>
+  <tr><td class="k">Green summary strip</td><td>One sentence describing the strongest hit of this analysis (dataset, gene, variable, FDR).</td>
+    <td>Use it as a caption for a slide, but quote the table row (with the 2×2 counts) when you need the numbers.</td></tr>
+  <tr><td class="k">Hover a bubble</td><td>Tooltip with gene, variable, layer, P, FDR, OR/HR with 95% CI and the underlying counts.</td>
+    <td>The only place the exact effect size is shown in the plot; for anything you intend to publish, confirm it against the table below.</td></tr>
+  <tr><td class="k"><b>+</b> / <b>−</b> inside a bubble</td><td>Direction of the association: <b>+</b> = the high group is enriched in the <i>latter</i> level of the 2×2 table (OR &gt; 1), <b>−</b> = in the <i>former</i> (OR &lt; 1).</td>
+    <td>Read it before quoting an OR — the same OR of 2.4 means "high in responders" or "high in non-responders" depending on the level order shown in the tooltip.</td></tr>
+  <tr><td class="k">Bubble size and outline</td><td>Size = |log2(OR)| (or the HR effect); a heavy dark outline marks the multi-gene score, a small grey dot is a single feature.</td>
+    <td>Big outlined bubbles are the ones to report; a big outlined bubble with a pale fill is a strong effect that is not significant.</td></tr>
+  <tr><td class="k">Orange dashed line</td><td>The FDR = 0.05 guide in <code>−log10(FDR)</code> space.</td>
+    <td>Bubbles below the line are not significant. The y axis is capped at 10; anything stronger is jittered just above the cap.</td></tr>
+  <tr><td class="k">Colour swatches under the title</td><td>Legend for the six fill states: up/down × FDR&lt;0.01, 0.01–0.05, not significant.</td>
+    <td>Check the two pale colours — a "0.01–0.05" bubble is worth a second look, not a headline.</td></tr>
+  <tr><td class="k">Table column headers</td><td>Sort the result table (client-side, no recomputation).</td>
+    <td>Sort by FDR to read the ranking, by Clinical to see one variable's whole block, or by Gene to review a signature member by member.</td></tr>
+  <tr><td class="k">Row order</td><td>The multi-gene score rows are pinned first, then every family is ordered by FDR.</td>
+    <td>Useful when a 9-gene signature produces 400 rows — the score you care about never hides on page 12.</td></tr>
+  <tr><td class="k">2×2 table cell</td><td>Hover it for the contingency table (both-high / high-only / low-only / both-low counts) or the Cox summary.</td>
+    <td>Quote these counts when a reviewer asks how many patients the OR is based on — a large OR from 6 patients is not evidence.</td></tr>
+  <tr><td class="k">Table pagination</td><td>10 rows per page, with the total row count.</td>
+    <td>The table holds every tested pair; the chart is the summary, the table is the record.</td></tr>
+  <tr><td class="k">SVG / PNG (top-right of the chart)</td><td>Save the bubble chart.</td>
+    <td>SVG for a journal or a slide you will edit; PNG for a quick message.</td></tr>
+  </tbody></table>
+
+<h3>9. Network — interaction and co-expression</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-06-bulk-network" alt="Network tab: interaction network with co-expression edges"></div>
+  <figcaption>Figure 10 —   <b>Network</b>. Nodes are your features plus their interaction partners; edges combine
+  prior knowledge (STRING / OmniPath / regulation layers) with in-dataset Spearman co-expression.</figcaption>
+</figure>
+<figure class="fig">
+  <div class="frame"><img class="closeup" data-fig="fig-28-network-closeup" alt="close-up of the panel"></div>
+  <figcaption>Figure 11 — <b>Close-up of the network canvas</b>: your features plus their interaction partners, with edge weight blending prior knowledge and in-dataset co-expression. Drag nodes to untangle; the layout switch (fcose / grid) is described above.</figcaption>
+</figure>
+
+<p>The network answers “who does this gene travel with in this cohort?”. Edge weight blends prior interaction
+confidence with the observed co-expression, and with a clinical variable selected the panel can highlight
+<i>differential</i> co-expression — pairs that are co-expressed only inside one group. Useful sanity checks: the
+selected genes should cluster together, and known complexes (e.g. hypoxia genes) should come out as a module.</p>
+
+
+<h4>Controls on the canvas</h4>
+<table>
+  <thead><tr><th>Control</th><th>What it does</th><th>How to use it</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Palette (rainbow disc, top left)</td><td>Re-colours node and edge roles for this canvas only.</td>
+    <td>Default keeps the semantic colours (oncogene red, TSG blue, drug target yellow, immune green); a numbered scheme is easier to tell apart in print.</td></tr>
+  <tr><td class="k">fcose / grid</td><td>Layout switch.</td>
+    <td><b>fcose</b> is force-directed (default): connected genes pull together, so modules appear as clumps. <b>grid</b> places nodes on an even lattice — use it to count nodes or to spot isolated ones.</td></tr>
+  <tr><td class="k"><i>n</i> nodes · <i>m</i> edges (top line)</td><td>What is actually drawn, and "of N" when the view is capped.</td>
+    <td>The canvas stops at 500 nodes; the <b>?</b> next to it says so. When the counter shows "500 of 3 180", the picture is a sample, not the network.</td></tr>
+  <tr><td class="k">Default filtering applied (<i>k</i>)</td><td>Hover list of the filters the server applied before drawing (score threshold, evidence channels, k-core, …).</td>
+    <td>Read it before concluding that a known partner is "missing" — it may have been filtered upstream rather than absent from the data.</td></tr>
+  <tr><td class="k">Clinical-enriched edges (dcoexp) + |dcorr| ≥</td><td>Dashed cyan edges, one per gene pair whose co-expression differs between the clinical target group and the rest.</td>
+    <td>The spinner (<b>0–1</b>, default <b>0.15</b>) filters the dashed layer live, without recomputing anything: raise it to keep only the largest differential pairs. The variable shown in brackets is the one used — change it under Advanced filters.</td></tr>
+  <tr><td class="k">Click a node</td><td>Opens the detail card for that gene.</td>
+    <td>Read degree, node type and the annotation blocks (see below); click the ✕ or empty canvas to close it.</td></tr>
+  <tr><td class="k">Drag a node / wheel</td><td>Move nodes; zoom the canvas.</td>
+    <td>Drag one or two nodes to untangle a clump — the layout is not recomputed, so your manual arrangement survives until you re-run.</td></tr>
+  <tr><td class="k">PNG / SVG</td><td>Save the canvas as you see it.</td>
+    <td>SVG keeps text crisp when you enlarge the figure; the current zoom and layout are what gets saved.</td></tr>
+  <tr><td class="k">JSON</td><td>Downloads the <i>full</i> network (node + edge list, no 500-node cap).</td>
+    <td>Feed it to Cytoscape or Gephi for publication styling, or to your own script when you need the complete edge table.</td></tr>
+  <tr><td class="k">Legend rail (right side)</td><td>Shape = node type, fill = node role, line colour = evidence source, arrow = direction, dashed = ceRNA, cyan dashed = dcoexp.</td>
+    <td>Glance at it once per figure — a green arrow and a grey line are different kinds of evidence and should not be quoted with the same confidence.</td></tr>
+  </tbody></table>
+
+<h4>Advanced filters — every parameter</h4>
+<figure class="fig">
+  <div class="frame"><img class="closeup" data-fig="fig-30-network-advanced" alt="Network tab: the expanded Advanced filters panel with every parameter"></div>
+  <figcaption>Figure 12 — <b>The Advanced filters panel, expanded</b> (Network tab): the dcoexp clinical variable, STRING confidence, network depth, the six layer switches (co-expression, ceRNA, k-core, seed-connected, shared pathways, TF co-expression), the tissue-baseline filter, the two multi-select evidence gates (STRING channels, OmniPath quality) and the <b>Re-run</b> button that applies them.</figcaption>
+</figure>
+
+<p>The grey <b>Advanced filters</b> bar above the canvas opens the full parameter set. Two rules matter:</p>
+<ul>
+  <li><b>Changing an option does not redraw by itself</b> — press <b>Re-run</b> at the bottom of the panel. That is
+  deliberate: you can set six filters and rebuild once, instead of six rebuilds.</li>
+  <li>The two exceptions that redraw automatically are the analysis itself (new dataset, layer or gene list) and
+  the <b>dcoexp clinical variable</b> — the differential co-expression layer has to be recomputed server-side.</li>
+</ul>
+<table>
+  <thead><tr><th>Parameter</th><th>Default</th><th>What it does</th><th>When to change it</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Clin-enriched edges (dcoexp)</td><td>first significant variable</td>
+    <td>Chooses the <i>one</i> clinical variable used for the dashed differential-co-expression layer. Only variables that are FDR-significant in the Bubble tab are offered (their FDR is shown in brackets).</td>
+    <td>Pick the variable you actually care about. Using one variable keeps the layer readable — two overlays at once turn the canvas into noise.</td></tr>
+  <tr><td class="k">STRING confidence</td><td>≥ 400</td>
+    <td>Minimum STRING <code>combined_score</code> for a protein–protein interaction to be drawn (400 low / 600 medium / 700 high / 800 very high / 1000 highest).</td>
+    <td>Raise it when the canvas is a hairball of low-confidence links; lower it to 400 (or below) when a known interaction is missing.</td></tr>
+  <tr><td class="k">Network depth</td><td>1</td>
+    <td>How many interaction steps away from your genes partners are collected: 1 = direct partners, 2 = partners of partners.</td>
+    <td>Use 2 for an exploratory view of the neighbourhood; keep 1 for anything you will report, because depth 2 mixes your genes' partners with genes that are two steps away.</td></tr>
+  <tr><td class="k">Co-expression (Spearman)</td><td>on</td>
+    <td>Adds in-dataset Spearman co-expression as an extra evidence layer, computed on the current cohort.</td>
+    <td>Leave it on: it is the only edge type computed from <i>your</i> patients rather than a public database. Turn it off to see the prior-knowledge skeleton alone.</td></tr>
+  <tr><td class="k">Compute ceRNA</td><td>off</td>
+    <td>Adds miRNA-mediated ceRNA edges (lncRNA/mRNA sharing a miRNA response element) when the reference layer is available.</td>
+    <td>Only for ncRNA projects; the ceRNA layer is sparse and can dominate the layout visually (dashed edges).</td></tr>
+  <tr><td class="k">K-core</td><td>off</td>
+    <td>Repeatedly removes genes with fewer than <i>k</i> links until every remaining node has ≥ <i>k</i>; your own genes are always kept.</td>
+    <td>Switch to <b>2</b> when you want the dense core and the hubs only. It will delete rare regulators that act through one partner — never use it to argue a gene is "not connected".</td></tr>
+  <tr><td class="k">Seed-connected</td><td>off</td>
+    <td>Keeps only nodes reachable from your genes (breadth-first search from the seed set).</td>
+    <td>Turn it on to cut unrelated branches when depth = 2. If your seed genes do not interact at all, the network can shrink to almost nothing.</td></tr>
+  <tr><td class="k">Shared pathways</td><td>off</td>
+    <td>Keeps a partner only if it shares at least one KEGG / Reactome pathway with one of your genes.</td>
+    <td>For a functional-module figure. Cross-pathway crosstalk (the interesting part in some papers) is removed by design.</td></tr>
+  <tr><td class="k">TF co-expression ≥ 2 cell types</td><td>off</td>
+    <td>Keeps a TF → target edge only when the pair is co-expressed in at least two cell types (from the single-cell reference), dropping one-cell-line artefacts.</td>
+    <td>Use it when the TF layer dominates the canvas with regulation seen in a single cell line.</td></tr>
+  <tr><td class="k">Co-expression p &lt; 0.05</td><td>on</td>
+    <td>Keeps only seed–seed co-expression edges with a two-sided p &lt; 0.05 (needs ≥ 10 shared patients).</td>
+    <td>Keep it on. In a very small cohort almost no pair passes, which empties the layer — that is information, not a bug.</td></tr>
+  <tr><td class="k">Tissue baseline expression (GTEx)</td><td>off, 1.0</td>
+    <td>Keeps only partners that are expressed in the tissue your cohort comes from (GTEx TPM / HPA nTPM; the tissue is inferred from the cancer type). The number next to the switch is the minimum expression.</td>
+    <td>Turn it on when the canvas is full of genes that cannot be expressed in this tissue. Lower the threshold to 0.5 to keep low-but-real expression.</td></tr>
+  <tr><td class="k">STRING evidence channels</td><td>none (no restriction)</td>
+    <td>Requires an edge to score &gt; 0 in at least one ticked channel: <b>experiments</b> (wet-lab), <b>database</b>, <b>textmining</b>, <b>coexpression</b>.</td>
+    <td>Tick <i>experiments</i> (often with <i>database</i>) for a defensible PPI figure; text-mining-only links are literature co-mentions, not evidence.</td></tr>
+  <tr><td class="k">OmniPath quality</td><td>none (no restriction)</td>
+    <td>Quality gate for directed regulation edges: <b>multi-database consensus</b> (several resources agree on direction), <b>curated ≥ 2×</b> (annotated by hand at least twice), <b>≥ 2 sources</b>.</td>
+    <td>Tick them when you plan to interpret activation / inhibition direction; the cheapest one to start with is "≥ 2 sources".</td></tr>
+  <tr><td class="k">Re-run</td><td>—</td>
+    <td>Rebuilds the network with the current parameter set (a few seconds; longer for depth 2 plus ceRNA).</td>
+    <td>Always press it after changing anything above. A spinner replaces the canvas while the request runs.</td></tr>
+  </tbody></table>
+
+<h4>What each filter costs you</h4>
+<p>Every filter above removes edges; none of them adds evidence. In the order they usually bite:</p>
+<p><b>K-core 2</b> — keeps the dense core (method: delete nodes below degree <i>k</i> until all survivors have ≥ <i>k</i> links; your seeds are exempt).
+Gain: a readable core of hubs. Cost: low-connectivity regulators acting through a single partner disappear.</p>
+<p><b>Seed-connected</b> — keeps the subgraph reachable from your genes (BFS). Gain: no unrelated branches. Cost: if the seeds are mutually disconnected, the subgraph splits and shrinks sharply.</p>
+<p><b>Shared pathways</b> — keeps partners whose pathway set intersects the seeds' set. Gain: the network collapses into interpretable functional modules. Cost: genuine cross-pathway crosstalk is deleted.</p>
+<p><b>TF co-expression ≥ 2 cell types</b> — keeps a TF → target edge only if its cell-type list has ≥ 2 entries. Gain: drops single-cell-line coincidences. Cost: rare but real regulation seen once is lost.</p>
+<p><b>STRING evidence channels</b> — keeps an edge if one ticked channel scores &gt; 0. Gain: no pure text-mining links. Cost: real edges carried by a single evidence type vanish.</p>
+<p><b>OmniPath quality</b> — consensus / curated twice / two sources. Gain: trustworthy activation–inhibition direction. Cost: single-database reports are dropped.</p>
+<p><b>Co-expression p &lt; 0.05</b> — seed–seed Spearman with a two-sided p &lt; 0.05. Gain: no noisy weak correlations. Cost: in small cohorts the whole co-expression layer can empty.</p>
+<p><b>Tissue baseline (GTEx)</b> — partner must be expressed in this tissue above the threshold. Gain: no genes that cannot be expressed here. Cost: genes with genuinely low (but functional) expression are cut; tune the number rather than switching the filter off.</p>
+
+<h4>Node colours, shapes and the legend rail</h4>
+<p><b>Shape = what the gene is</b>: ellipse = protein / other, triangle = transcription factor, diamond = ligand or miRNA,
+square = receptor, hexagon = lncRNA, rounded rectangle = enzyme or transporter. <b>Fill = what it is known for</b>:
+oncogene, tumour-suppressor, drug target, immune gene, otherwise neutral — and the order follows the palette you pick.</p>
+<p><b>Edges</b>: colour = evidence source (purple dashed = ceRNA, red/green = inhibition/activation from a directed
+regulation layer, green = STRING action, orange = TF → target, blue = ligand → receptor, cyan dashed = dcoexp),
+arrow = direction, width = the blended confidence. An edge with a large width but a grey colour is a strong
+<i>combined</i> score with no specific evidence type behind it — check the node card before believing the arrow.</p>
+
+<h4>The node detail card</h4>
+<p>Clicking a node opens a card with the gene's annotation blocks: node type and degree, protein family,
+protein role, cancer role (oncogene / TSG), immune annotation, drug targets with the drug-development level
+(TDL), subcellular location, cell markers, KEGG pathways, GO terms, gene ids (Entrez / Ensembl) and, where
+relevant, the EC number and actionability level. Cards are what turn the network from a picture into a
+screening tool — a partner that is a <i>drug target with a known TDL</i> is a much better follow-up candidate
+than a hub gene with no annotation.</p>
+
+<h4>Reading the canvas</h4>
+<p>Three checks, in this order: (1) do your own genes sit close together? If a 9-gene signature scatters into
+nine corners, the signature is not one programme. (2) Is the module you expected there (hypoxia genes with
+VEGL / CA9, proliferation with MKI67 / TOP2A)? (3) Turn on dcoexp for the variable you care about: dashed cyan
+edges mark pairs that co-express only inside the target group — the part of the network that is specific to the
+phenotype rather than to the tissue.</p>
+<p class="muted" style="font-size:9.2pt">The shared controls — Palette (colour scheme), the <b>Abbr</b> and <b>?</b> tooltips, the <b>💡</b> interpretation panel (the per-chart <b>💡 BioNote</b> in the Spatial and scRNA tabs), the <b>docs</b> anchor and the SVG / PNG export — behave the same in every tab; they are explained once in chapter 7.</p>
+
+<h3>10. Boxplot — group differences</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-07-bulk-boxplot" alt="Boxplot tab: omics values per clinical group with tumour vs normal panel"></div>
+  <figcaption>Figure 13 —   <b>Boxplot</b>. One box per clinical level, per gene; the panel on the side compares
+  tumour with normal where the dataset has normal samples. P from Kruskal–Wallis (each group needs ≥ 5 samples).</figcaption>
+</figure>
+<figure class="fig">
+  <div class="frame"><img class="closeup" data-fig="fig-25-boxplot-closeup" alt="close-up of the chart area"></div>
+  <figcaption>Figure 14 —  <b>Close-up of the Boxplot panel</b>: one box per clinical level with the group sizes printed above it. Read the medians and the spread before the P value.</figcaption>
+</figure>
+
+<p>This is where a significant bubble becomes interpretable: the test says <i>that</i> groups differ, the boxplot
+shows <i>how</i> — median shift, spread, sample counts and outliers. Check the group sizes above all: a
+significant P built on 3 versus 60 samples usually means the tiny group is noisy, not that the biology is
+strong.</p>
+
+
+<h4>Controls in this tab</h4>
+<table>
+  <thead><tr><th>Control</th><th>What it does</th><th>How to use it</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Clinical variable selector</td><td>Chooses which variable the boxes are grouped by.</td>
+    <td>Each option carries that variable's overall Kruskal–Wallis P, so you can switch to the variable with the real signal without going back to the Bubble tab. The selected variable is the only thing that changes — the omics values are fixed by the job.</td></tr>
+  <tr><td class="k">Boxes</td><td>One box per level of the variable, one panel per gene, with the group size printed above each box.</td>
+    <td>Read median shift first, spread second, P value last. A group with n &lt; 5 is not shown as a box (Kruskal–Wallis needs ≥ 5 per group).</td></tr>
+  <tr><td class="k">Hover a box or a point</td><td>Tooltip with the group, median, quartiles and (for points) the individual value.</td>
+    <td>Use it to quote a median difference precisely instead of estimating it from the axis.</td></tr>
+  <tr><td class="k">Many-groups notice</td><td>Appears when a variable has many levels: it reports the number of groups, the plot height and the label space reserved for the longest label.</td>
+    <td>Confirms that nothing was truncated — when a level name is very long the chart grows instead of cutting the label.</td></tr>
+  <tr><td class="k">Tumour vs normal panel (right)</td><td>Separate two-group comparison (Mann–Whitney P) for datasets that also carry normal samples.</td>
+    <td>Read it as a second, independent axis of evidence: a gene that separates tumour from normal <i>and</i> tracks a clinical variable is a stronger candidate. It is absent for tumour-only cohorts.</td></tr>
+  <tr><td class="k">Two export pairs</td><td>The group boxplot and the tumour-vs-normal panel are two separate charts, each with its own SVG / PNG.</td>
+    <td>Export each one you need — saving the left chart does not save the right one.</td></tr>
+  <tr><td class="k">Palette</td><td>Re-colours the boxes (one colour per level) for this chart.</td>
+    <td>Use it to match a journal's scheme or to keep the level colours identical across the Boxplot, Profile and Heatmap tabs.</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">The shared controls — Palette (colour scheme), the <b>Abbr</b> and <b>?</b> tooltips, the <b>💡</b> interpretation panel (the per-chart <b>💡 BioNote</b> in the Spatial and scRNA tabs), the <b>docs</b> anchor and the SVG / PNG export — behave the same in every tab; they are explained once in chapter 7.</p>
+
+<h3>11. Profile — gene trends across clinical levels</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-08-bulk-profile" alt="Profile tab: one line per gene across the ordered levels of a clinical variable"></div>
+  <figcaption>Figure 15 —   <b>Profile</b>. One line per gene; the x axis is the ordered levels of the chosen clinical
+  variable, the y axis the mean z-score inside each level, and the whiskers are ± SEM. It shows whether a group
+  difference is a monotone trend or a single step.</figcaption>
+</figure>
+<p>The boxplot answers "do the groups differ?"; this panel answers "does the change follow the levels?". Each
+gene (or each member of a multi-gene signature) is one line, the points are group means of the z-scored values and
+the small whiskers are the standard error — so a line that climbs from stage I to stage IV is a dose–response
+pattern, while a line that is flat until the last level and then jumps is a contrast between one subgroup and
+the rest. Both can be statistically significant, but only the first suggests a graded biological process.</p>
+<p>Requirements: at least two features (a single gene has nothing to be compared against) and a clinical variable
+with at least two levels. Levels are placed in their natural order — roman numerals (I, II, III, IV), numbers and
+the usual stage names are sorted as such rather than alphabetically.</p>
+
+
+<h4>Controls in this tab</h4>
+<table>
+  <thead><tr><th>Control</th><th>What it does</th><th>How to use it</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Clinical variable selector</td><td>Chooses which variable provides the x axis.</td>
+    <td>Switch variables to compare trend shapes; the per-group means are recomputed from the same job, so nothing is re-run.</td></tr>
+  <tr><td class="k">Line per gene</td><td>One coloured line per feature, coloured in palette order.</td>
+    <td>Keep an eye on the legend: with a 9-gene signature the lines are read by colour, and a palette with low contrast makes two genes look like one.</td></tr>
+  <tr><td class="k">± SEM whiskers</td><td>Standard error of the mean at each point (mean / √n of that group).</td>
+    <td>Overlapping whiskers mean the group difference is small relative to the spread — check the Bubble tab's FDR before calling it a trend.</td></tr>
+  <tr><td class="k">Hover a point</td><td>Tooltip: gene, variable, mean z, ± SEM and the group's n.</td>
+    <td>Quote the n from here; between-level comparisons with n &lt; 5 are unstable.</td></tr>
+  <tr><td class="k">Legend (top, scrollable)</td><td>Gene names; long signatures scroll instead of overflowing.</td>
+    <td>Click a legend entry to hide that gene when its line hides the others.</td></tr>
+  <tr><td class="k">SVG / PNG</td><td>Save the panel.</td>
+    <td>Save the version with the variable you plan to show — each variable is a separate render.</td></tr>
+  <tr><td class="k">Palette</td><td>Re-colours the lines.</td>
+    <td>Use the same palette in Boxplot and Profile when the two figures share a legend.</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">The shared controls — Palette (colour scheme), the <b>Abbr</b> and <b>?</b> tooltips, the <b>💡</b> interpretation panel (the per-chart <b>💡 BioNote</b> in the Spatial and scRNA tabs), the <b>docs</b> anchor and the SVG / PNG export — behave the same in every tab; they are explained once in chapter 7.</p>
+
+<h3>12. Survival — Kaplan–Meier and Cox</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-09-bulk-survival" alt="Survival tab: Kaplan-Meier curves and the Cox regression panel"></div>
+  <figcaption>Figure 16 —   <b>Survival</b>. Kaplan–Meier curves for High vs Low with the log-rank P, plus the Cox
+  proportional-hazards panel (HR, 95% CI) and an adjusted model when clinical covariates were selected.</figcaption>
+</figure>
+<figure class="fig">
+  <div class="frame"><img class="closeup" data-fig="fig-26-survival-closeup" alt="close-up of the chart area"></div>
+  <figcaption>Figure 17 —  <b>Close-up of the Survival tab</b>: Kaplan–Meier curves with the log-rank P, then the Cox panel giving HR and 95% CI per gene.</figcaption>
+</figure>
+
+<p>Two things to read separately: the <b>log-rank P</b> (do the curves differ at all) and the <b>hazard ratio</b>
+(how big is the effect, per unit of the split). A curve pair that separates late with wide confidence bands is
+weaker evidence than one that separates early with tight bands. The adjusted panel fits one gene at a time
+together with the selected clinical variables — if an association disappears after adjustment, it was largely
+explained by stage, grade or age.</p>
+
+
+<h4>Controls in this tab</h4>
+<p class="muted" style="font-size:9.6pt">Survival has no option to set: every endpoint the dataset carries
+(OS / DSS / PFI) is fitted automatically for every feature, and one square panel per gene × endpoint is drawn.
+What you can change is what you <i>see</i> — the list below covers every element of a panel.</p>
+<table>
+  <thead><tr><th>Control / element</th><th>What it does</th><th>How to use it</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Panel grid</td><td>Two panels per row, one per gene × survival endpoint.</td>
+    <td>Panels appear for every endpoint ticked in step 3 — tick OS only if you want a single row of figures.</td></tr>
+  <tr><td class="k">High / Low curves</td><td>The two groups produced by the median (or best) cut-off of the feature.</td>
+    <td>Always read the cut-off line printed inside the panel (below) before comparing panels — a different cut-off is a different experiment.</td></tr>
+  <tr><td class="k">Translucent band</td><td>Greenwood 95% confidence band of each curve.</td>
+    <td>Wide, overlapping bands = weak evidence, even when the log-rank P looks small at the end of follow-up.</td></tr>
+  <tr><td class="k">Censoring ticks</td><td>One tick per censored patient.</td>
+    <td>Many ticks bunched at one time means little follow-up beyond that point — the tail of the curve is then mostly extrapolation.</td></tr>
+  <tr><td class="k">No. at risk rows</td><td>Patients still at risk at each x-axis tick, per group.</td>
+    <td>The first thing to check: a curve that "separates" after the risk table has dropped to 3 patients is noise.</td></tr>
+  <tr><td class="k">Log-rank P, HR, 95% CI, cut-off</td><td>Printed inside the panel, bottom left.</td>
+    <td>Quote HR with its CI, not the P alone; a HR of 0.62 [0.41–0.94] is a real effect, 0.62 [0.30–1.28] is not.</td></tr>
+  <tr><td class="k">SVG / PNG (per panel)</td><td>Each panel exports on its own.</td>
+    <td>Export only the panels you will show; a 9-gene × 3-endpoint grid is 27 separate files.</td></tr>
+  <tr><td class="k">Palette</td><td>Re-colours the High / Low curves.</td>
+    <td>Keep High/Low colours consistent with the Boxplot levels when both appear in one figure.</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">The shared controls — Palette (colour scheme), the <b>Abbr</b> and <b>?</b> tooltips, the <b>💡</b> interpretation panel (the per-chart <b>💡 BioNote</b> in the Spatial and scRNA tabs), the <b>docs</b> anchor and the SVG / PNG export — behave the same in every tab; they are explained once in chapter 7.</p>
+
+<h3>13. Forest — hazard ratios with confidence intervals</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-10-bulk-forest" alt="Forest tab: hazard ratios with confidence intervals"></div>
+  <figcaption>Figure 18 —   <b>Forest</b>. One row per gene: HR on a log axis with its 95% CI; crossing 1.0 means no
+  evidence of an effect on the endpoint.</figcaption>
+</figure>
+<p>The forest plot is the compact summary when several genes are on the same endpoint: it lines up effect sizes
+so you can see which gene carries the signal and whether the confidence intervals overlap. Rows whose CI crosses
+the vertical line at 1.0 are the ones the KM panels will show as “not separated”.</p>
+
+
+<h4>Controls in this tab</h4>
+<table>
+  <thead><tr><th>Control</th><th>What it does</th><th>How to use it</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Endpoint selector</td><td>Chooses which survival endpoint the forest summarises (OS / DSS / PFI).</td>
+    <td>Switch it to check whether a gene's hazard ratio is stable across endpoints — a signal present only for OS can be driven by other-cause mortality.</td></tr>
+  <tr><td class="k">Rows</td><td>One row per feature, with its HR and 95% CI on a log axis.</td>
+    <td>Sort your reading by the CI width: a short CI is a solid estimate, a wide one is an underpowered guess.</td></tr>
+  <tr><td class="k">Vertical line at HR = 1</td><td>The null effect.</td>
+    <td>Any CI crossing this line is "no evidence of an effect" — do not report it as a trend.</td></tr>
+  <tr><td class="k">Multivariate Cox (adjusted) block</td><td>A second forest, one per endpoint, fitting each gene's High/Low group together with the clinical variables you ticked in step 3.</td>
+    <td>Compare it with the unadjusted forest row by row: if the HR moves towards 1.0, the association was largely explained by stage / grade / age. The block is absent (with an explanation) when no usable clinical covariate was selected.</td></tr>
+  <tr><td class="k">SVG / PNG</td><td>Save the unadjusted forest; the adjusted forests export individually.</td>
+    <td>One export per chart — the adjusted block is a separate figure.</td></tr>
+  <tr><td class="k">Palette</td><td>Re-colours the HR points.</td>
+    <td>Useful when overlaid confidence intervals from many genes become hard to tell apart.</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">The shared controls — Palette (colour scheme), the <b>Abbr</b> and <b>?</b> tooltips, the <b>💡</b> interpretation panel (the per-chart <b>💡 BioNote</b> in the Spatial and scRNA tabs), the <b>docs</b> anchor and the SVG / PNG export — behave the same in every tab; they are explained once in chapter 7.</p>
+
+<h3>14. Sankey — how patients flow between groups</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-11-bulk-sankey" alt="Sankey tab: patient flow between omics groups and clinical levels"></div>
+  <figcaption>Figure 19 —   <b>Sankey</b>. Patients flow from the omics group (High / Low) into the clinical levels;
+  the width of each ribbon is the number of patients.</figcaption>
+</figure>
+<p>Sankey makes the 2×2 table behind Fisher's test visible. Enrichment (more patients than expected in one
+corner) is exactly what the odds ratio measures; a very unbalanced picture with tiny ribbons is a warning that
+the test rests on a handful of patients.</p>
+
+
+<h4>Controls in this tab</h4>
+<table>
+  <thead><tr><th>Control</th><th>What it does</th><th>How to use it</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Ribbon hover</td><td>Patient count and the two categories of one flow.</td>
+    <td>Read the four 2×2 cells here — that is exactly the table Fisher's test used.</td></tr>
+  <tr><td class="k">Layer order</td><td>Left to right: features (or the omics group), then the clinical variables in the order you ticked them.</td>
+    <td>Re-tick the variables in a different order in step 3 if you want a different left-to-right flow.</td></tr>
+  <tr><td class="k">Which variables are plotted (inside the 💡 panel)</td><td>Lists the variables that made it into the diagram and, explicitly, the ones that did not, with the reason (e.g. only one level, too few patients with both annotations).</td>
+    <td>Read it before wondering why a variable is missing: a Sankey needs patients annotated on <i>both</i> sides, so a sparsely annotated variable silently drops out.</td></tr>
+  <tr><td class="k">SVG / PNG</td><td>Save the flow diagram.</td>
+    <td>The ribbon widths and colours are what you will be quoting — export before you change the palette.</td></tr>
+  <tr><td class="k">Palette</td><td>Re-colours the nodes and ribbons.</td>
+    <td>With more than four levels, pick a scheme with enough distinguishable colours; adjacent ribbons of the same hue read as one flow.</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">The shared controls — Palette (colour scheme), the <b>Abbr</b> and <b>?</b> tooltips, the <b>💡</b> interpretation panel (the per-chart <b>💡 BioNote</b> in the Spatial and scRNA tabs), the <b>docs</b> anchor and the SVG / PNG export — behave the same in every tab; they are explained once in chapter 7.</p>
+
+<h3>15. Heatmap — gene × group matrix</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-12-bulk-heatmap" alt="Heatmap tab: gene by group mean z-score matrix"></div>
+  <figcaption>Figure 20 —   <b>Heatmap</b>. Rows = genes, columns = clinical groups, cell = mean z-score (blue down,
+  white average, orange up; axis fixed at −1…+1).</figcaption>
+</figure>
+<p>Because rows are deliberately <i>not</i> clustered here, the matrix keeps your input order — useful when the
+genes form a known pathway. A block of rows sharing one pattern indicates coordinated regulation across the
+groups; a single odd row is a candidate for a technical artefact. Drag the legend to filter cells.</p>
+
+
+<h4>Controls in this tab</h4>
+<table>
+  <thead><tr><th>Control</th><th>What it does</th><th>How to use it</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Clinical variable selector</td><td>Re-cuts the columns by another variable.</td>
+    <td>Because rows keep your input order, switching the variable is the cheapest way to see which gene block tracks which clinical axis.</td></tr>
+  <tr><td class="k">Colour legend (right)</td><td>Blue = below the dataset mean, white = average, orange = above; the scale is fixed at −1…+1 (z-scores).</td>
+    <td>Fixed limits mean colours are comparable between two runs of the page — do not rescale unless you say so in the legend.</td></tr>
+  <tr><td class="k">Legend drag</td><td>Filters which cells are shown in the scale (snaps to 0.1).</td>
+    <td>Drag either handle to isolate the strongest shifts, then reset by dragging back to −1 / +1.</td></tr>
+  <tr><td class="k">Cell hover</td><td>Gene, group and the exact mean z-score.</td>
+    <td>Read the number here rather than estimating it from the colour; the emphasis border marks the cell under the cursor.</td></tr>
+  <tr><td class="k">Chart height</td><td>Grows with the number of rows (≈ 40 px per gene) instead of compressing them.</td>
+    <td>A 40-gene signature therefore produces a long figure — export at full height rather than shrinking it in a slide.</td></tr>
+  <tr><td class="k">SVG / PNG</td><td>Save the matrix.</td>
+    <td>SVG keeps the row labels sharp when the figure is placed at full page width.</td></tr>
+  <tr><td class="k">Palette</td><td>Changes the low → mid → high ramp.</td>
+    <td>Replace the default blue/white/orange with a diverging scheme only when colour-blind safety or journal style requires it.</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">The shared controls — Palette (colour scheme), the <b>Abbr</b> and <b>?</b> tooltips, the <b>💡</b> interpretation panel (the per-chart <b>💡 BioNote</b> in the Spatial and scRNA tabs), the <b>docs</b> anchor and the SVG / PNG export — behave the same in every tab; they are explained once in chapter 7.</p>
+
+<h3>16. Association — clinical and co-expression correlations</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-13-bulk-association" alt="Association tab: clinical-clinical and gene-gene association matrices"></div>
+  <figcaption>Figure 21 —   <b>Association</b>. Categorical × categorical → Cramér's V; continuous × continuous →
+  Spearman ρ; categorical × continuous → η². Gene–gene co-expression uses Spearman with hierarchical ordering.</figcaption>
+</figure>
+<p>This tab is about the <i>variables</i>, not the selected genes: it tells you whether two clinical variables
+are redundant (stage and grade usually are), and which genes move together across samples. If a clinical
+variable you plan to interpret is strongly associated with another one, an apparent gene association may just be
+carrying the second variable. With a mutation layer, the same tab shows co-occurrence / mutual exclusivity
+between gene pairs (Fisher + BH).</p>
+
+
+<h4>Controls in this tab</h4>
+<p class="muted" style="font-size:9.6pt">There is no option to set — the tab is computed for the variables you
+ticked plus the gene pairs of this job. Every interactive element is listed below.</p>
+<table>
+  <thead><tr><th>Control / element</th><th>What it does</th><th>How to use it</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Clinical × clinical matrix</td><td>Association between every pair of the variables you ticked (Cramér's V / Spearman ρ / η², depending on the types).</td>
+    <td>Hover a cell for the coefficient, its P and the significance stars; the diagonal is the variable itself.</td></tr>
+  <tr><td class="k">Colour legend + slider (right)</td><td>Strength scale (0–1) of the matrix; the slider under the x axis zooms the column range.</td>
+    <td>Drag the slider or use the wheel to move along a wide matrix — 10 variables still fit, more do not.</td></tr>
+  <tr><td class="k">Gene × gene co-expression matrix</td><td>Spearman ρ between your features, ordered by hierarchical clustering.</td>
+    <td>Adjacent rows/columns are therefore similar genes — a compact block is a co-regulated module, a lone bright cell is a pair worth following up.</td></tr>
+  <tr><td class="k">Co-expression cell hover</td><td>ρ, its P and the number of shared patients.</td>
+    <td>Check n: a ρ of 0.9 over 12 patients is not the same evidence as over 300.</td></tr>
+  <tr><td class="k">Co-expression legend drag</td><td>Filters the ρ range shown.</td>
+    <td>Use it to isolate strong positive (red) or strong negative (blue) pairs.</td></tr>
+  <tr><td class="k">Mutation co-occurrence heatmap (MUT layer only)</td><td>Fisher exact test per gene pair on patient-level 2×2 tables, BH-corrected; red = mutually exclusive, blue = co-occurring.</td>
+    <td>Read the OR direction in the tooltip — the colour encodes −log10(FDR), not the effect size.</td></tr>
+  <tr><td class="k">Co-occurrence pair table</td><td>Every tested pair with direction, OR, P, FDR and the four cell counts.</td>
+    <td>Sort by FDR; more than one gene is required, and a gene mutated in nobody yields an explanatory empty state instead of a blank plot.</td></tr>
+  <tr><td class="k">SVG / PNG (per matrix)</td><td>Three separate charts, three separate exports.</td>
+    <td>Export the matrix you are discussing — the clinical matrix and the gene matrix have different file names.</td></tr>
+  <tr><td class="k">Palette</td><td>Re-colours all matrices in the tab.</td>
+    <td>Keep the default for the mutation heatmap: its red/blue convention (exclusive / co-occurring) is the one readers expect.</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">The shared controls — Palette (colour scheme), the <b>Abbr</b> and <b>?</b> tooltips, the <b>💡</b> interpretation panel (the per-chart <b>💡 BioNote</b> in the Spatial and scRNA tabs), the <b>docs</b> anchor and the SVG / PNG export — behave the same in every tab; they are explained once in chapter 7.</p>
+
+<h3>17. ROC — discrimination of a binary endpoint</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-14-bulk-roc" alt="ROC tab: ROC curves with AUC per gene"></div>
+  <figcaption>Figure 22 —   <b>ROC</b>. Each gene is scored against every binary clinical variable; AUC near 1 means
+  the gene separates the two groups well, 0.5 means chance.</figcaption>
+</figure>
+<p>ROC asks a slightly different question from the bubble: not “do the medians differ” but “can this gene rank
+samples into the right group”. AUC 0.7–0.8 is a moderate signal in expression data, above 0.9 in a modest cohort
+usually deserves suspicion of leakage or a group definition that is itself derived from the gene.</p>
+
+
+<h4>Controls in this tab</h4>
+<table>
+  <thead><tr><th>Control</th><th>What it does</th><th>How to use it</th></tr></thead>
+  <tbody>
+  <tr><td class="k">AUC legend (right of the plot)</td><td>One entry per curve — tumor vs normal plus every binary clinical variable — labelled with its AUC.</td>
+    <td>Click an entry to hide or show that curve; use it to compare two or three candidates without the others in the way.</td></tr>
+  <tr><td class="k">Curve orientation</td><td>Every curve is flipped so that AUC ≥ 0.5; the legend name gives the positive direction.</td>
+    <td>Do not read the curve's position as "higher expression in group X" — the direction is in the legend entry, not the shape.</td></tr>
+  <tr><td class="k">Dashed diagonal</td><td>The chance line (AUC = 0.5).</td>
+    <td>A curve that hugs it has no discriminative power, whatever the P value of the underlying group test said.</td></tr>
+  <tr><td class="k">Hover a curve</td><td>Gene, variable and the (FPR, TPR) point of the curve.</td>
+    <td>Use it to quote sensitivity at a fixed specificity (e.g. TPR where FPR = 0.2).</td></tr>
+  <tr><td class="k">Skipped variables line</td><td>Lists the variables that produced no curve (not binary, or too few patients in one group).</td>
+    <td>Read it before concluding that a variable was ignored — a three-level variable cannot give a ROC curve.</td></tr>
+  <tr><td class="k">SVG / PNG</td><td>Save the plot as it is (including your hidden-curve selection).</td>
+    <td>Export after hiding the curves you do not want, instead of cropping afterwards.</td></tr>
+  <tr><td class="k">Palette</td><td>Re-colours the curves.</td>
+    <td>With many curves, use the legend entries (which keep the colour swatch) rather than the lines themselves to identify a gene.</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">The shared controls — Palette (colour scheme), the <b>Abbr</b> and <b>?</b> tooltips, the <b>💡</b> interpretation panel (the per-chart <b>💡 BioNote</b> in the Spatial and scRNA tabs), the <b>docs</b> anchor and the SVG / PNG export — behave the same in every tab; they are explained once in chapter 7.</p>
+
+<h3>18. GSEA — pathway-level enrichment</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-15-bulk-gsea" alt="GSEA tab: enrichment bars with NES, P and FDR"></div>
+  <figcaption>Figure 23 —   <b>GSEA</b>. Gene sets ranked by normalised enrichment score (NES) for one clinical
+  contrast, with nominal P and FDR. The plot appears after ten permutations and refines through 50 → 100 → 500.</figcaption>
+</figure>
+<figure class="fig">
+  <div class="frame"><img class="closeup" data-fig="fig-27-gsea-closeup" alt="close-up of the chart area"></div>
+  <figcaption>Figure 24 —  <b>Close-up of the GSEA tab</b>: gene sets ranked by NES with nominal P and FDR, and the running-sum curve of the selected set underneath.</figcaption>
+</figure>
+
+<p>GSEA turns “my gene moved” into “this pathway moved”. Choose the contrast (the two clinical levels being
+compared) at the top; the running-sum curve shows where the gene-set members sit in the ranked gene list, and the
+barcodes mark the individual hits. Read NES with its FDR: an FDR of 0.25 is the usual exploratory cut-off in
+GSEA, not 0.05. Because the computation is progressive, a preliminary ranking that reorders itself slightly
+while permutations accumulate is expected.</p>
+
+
+<h4>Controls in this tab</h4>
+<table>
+  <thead><tr><th>Control</th><th>What it does</th><th>How to use it</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Contrast selector (searchable)</td><td>Chooses the clinical contrast: one level against all the others (2 levels → 1 contrast, 3 levels → 3, 4 → 4).</td>
+    <td>Type to filter the list. The paragraph above the chart names the two groups (A / B) that the current selection compares, so the sign of NES can be read unambiguously.</td></tr>
+  <tr><td class="k">Bar chart (NES)</td><td>One bar per enriched gene set, positive = up in group A (orange), negative = up in group B (blue), grey = not significant (nominal P ≥ 0.05).</td>
+    <td>Read the FDR, not the bar length: with 500 permutations, FDR 0.25 is the usual exploratory cut-off for GSEA.</td></tr>
+  <tr><td class="k">Click a bar</td><td>Loads that gene set's running-enrichment curve underneath.</td>
+    <td>Look at where the peak sits and how many leading-edge members it has — a set enriched by three genes is not a pathway-level shift.</td></tr>
+  <tr><td class="k">Running-enrichment curve</td><td>Classic GSEA curve for the selected set: the running sum, the hit barcodes and the peak marked with a pin.</td>
+    <td>Peak on the left = the set's members sit at the top of the ranking (up in A); peak on the right = up in B.</td></tr>
+  <tr><td class="k">Progress strip</td><td>Shows how many permutations are done (target 500). The chart is usable from ~10 permutations onward.</td>
+    <td>Numbers keep refining while it runs: "preliminary" means NES and FDR can still move. Wait for 500 before quoting an FDR near the cut-off.</td></tr>
+  <tr><td class="k">Result table</td><td>Every gene set with NES, normalised P, FDR, size and leading edge; sortable, 10 rows per page.</td>
+    <td>Sort by FDR for the ranking, by NES for the direction, or use "Size" to drop very small sets. The leading-edge column lists the genes that produced the signal — that is the list to take to a follow-up.</td></tr>
+  <tr><td class="k">DB tag</td><td>Which collection the set came from (KEGG, Reactome, GO, …).</td>
+    <td>When two identical names appear with different DB tags, quote the tag with the name.</td></tr>
+  <tr><td class="k">SVG / PNG</td><td>Bar chart and curve are separate charts, each with its own export.</td>
+    <td>Export both when the curve carries the argument.</td></tr>
+  <tr><td class="k">Palette</td><td>Re-colours the NES bars.</td>
+    <td>Keep the default positive/negative colour logic if the figure has no legend — readers assume orange = up in the named group.</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">The shared controls — Palette (colour scheme), the <b>Abbr</b> and <b>?</b> tooltips, the <b>💡</b> interpretation panel (the per-chart <b>💡 BioNote</b> in the Spatial and scRNA tabs), the <b>docs</b> anchor and the SVG / PNG export — behave the same in every tab; they are explained once in chapter 7.</p>
+
+<h3>19. Pathview — KEGG pathway maps</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-16-bulk-pathview" alt="Pathview tab: KEGG pathway map with hit genes highlighted"></div>
+  <figcaption>Figure 25 —   <b>Pathview</b>. Pathways with at least five hit genes, ranked by the most significant
+  gene FDR; the top three are drawn on their KEGG map with the hit genes highlighted.</figcaption>
+</figure>
+<p>Pathview answers “where do my genes sit in the pathway diagram?”. The colour follows the gene's association
+strength, so a pathway lighting up on one side tells you which arm of the pathway moves with the clinical
+variable. It is a presentation layer over the same statistics, not additional evidence.</p>
+
+
+<h4>Controls in this tab</h4>
+<table>
+  <thead><tr><th>Control</th><th>What it does</th><th>How to use it</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Pathway cards</td><td>One KEGG map per pathway, ranked by the most significant gene FDR, each titled with its KEGG id and hit count.</td>
+    <td>Every pathway needs at least five of your genes to be drawn; if the tab is empty, add genes rather than expecting a different ranking.</td></tr>
+  <tr><td class="k">Highlight hit (checkbox, per card)</td><td>Outlines your analysed genes with a red border on that map.</td>
+    <td>Switch it off when you want the colour ramp alone to carry the message, or on for a slide where the reader must find your genes fast.</td></tr>
+  <tr><td class="k">Colour ramp + value labels</td><td>Every detected pathway gene is coloured by its omics value on a five-step ramp; the min / mid / max printed under the ramp are this dataset's actual range.</td>
+    <td>Quote those three numbers when comparing two pathways — the same shade can mean different values in different datasets.</td></tr>
+  <tr><td class="k">Grey nodes</td><td>Genes on the map that were not detected in this dataset.</td>
+    <td>Grey is absence of data, not low expression; never read a grey node as a down-regulated gene.</td></tr>
+  <tr><td class="k">KEGG id link</td><td>Opens the original map on kegg.jp in a new tab.</td>
+    <td>Useful for reactions and direction arrows that the static PNG crops.</td></tr>
+  <tr><td class="k">SVG button (per card)</td><td>Downloads that single pathway as vector.</td>
+    <td>The right way to get one map for a figure — cleaner than a screenshot of the embedded image.</td></tr>
+  <tr><td class="k">Scroll area (per card)</td><td>Each map scrolls inside a fixed-height frame.</td>
+    <td>Scroll to the pathway arm you care about; the download always contains the full map, not the visible crop.</td></tr>
+  <tr><td class="k">Retry</td><td>Re-renders after a failed KEGG fetch.</td>
+    <td>KEGG rendering is the slowest step on the page (up to ~30 s); the button appears only if it fails.</td></tr>
+  <tr><td class="k">Palette</td><td>Re-colours the ramp without re-requesting the maps.</td>
+    <td>Switching the palette updates the embedded maps in place, so it is instant.</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">The shared controls — Palette (colour scheme), the <b>Abbr</b> and <b>?</b> tooltips, the <b>💡</b> interpretation panel (the per-chart <b>💡 BioNote</b> in the Spatial and scRNA tabs), the <b>docs</b> anchor and the SVG / PNG export — behave the same in every tab; they are explained once in chapter 7.</p>
+
+<h3>20. Spatial — spot-level transcriptomics</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-19-spatial-tab" alt="Spatial tab: cell-type map, interface, gene expression and L-R communication panels"></div>
+  <figcaption>Figure 26 —   <b>Spatial</b> (Integrative Hub only). Four panels: dominant cell type per spot, the
+  tumour–stroma interface, single-gene expression and a signature score — then L–R communication, L–R × clinical
+  and Moran's I.</figcaption>
+</figure>
+<figure class="fig">
+  <div class="frame"><img class="closeup" data-fig="fig-29-spatial-closeup" alt="close-up of the panel"></div>
+  <figcaption>Figure 27 — <b>Close-up of the spatial panels</b>: the spot-level cell-type map and the tumour–stroma interface, which are too small to read in the full-page shot.</figcaption>
+</figure>
+
+<p>Spatial datasets keep every spot's coordinates, so the page can show tissue architecture instead of one number
+per sample. The statistics you already know still apply, at two levels: <b>spot level</b> (expression, module
+score, ligand–receptor scores between neighbouring spots, Moran's I spatial autocorrelation with 199 shuffles) and
+<b>slide level</b> (cell-type fraction against a clinical variable, per-slide correlations). Practical notes: a
+slide needs at least a few hundred spots for the adjacency graph to mean anything, and the Moran panel is the
+heaviest computation on the page — it may take a few seconds and is queued behind other heavy requests.</p>
+
+
+<h4>Controls in this tab — slide level</h4>
+<table>
+  <thead><tr><th>Control</th><th>What it does</th><th>How to use it</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Slide selector (searchable)</td><td>Switches the tissue section. The label is <code>(technology) slide-id · ICB status</code>; the line right of it gives the spot count and the tissue type.</td>
+    <td>Type a slide id or a technology to filter. Every panel below recomputes for the new slide, so give it a second — the spot count is the cheapest sanity check that the right slide loaded.</td></tr>
+  <tr><td class="k">1.1 — Colour by</td><td>Three colourings of the same spots: <b>Major cell type</b>, <b>Deconvolution (dominant)</b> and <b>Cell type (raw)</b> (the last two appear only when the slide carries that annotation).</td>
+    <td>Major for a clean, coarse architecture; deconvolution when you need the dominant fraction per spot; raw to see the original annotation labels. Zoom past 4× and the dots become per-spot composition pies.</td></tr>
+  <tr><td class="k">1.2 — tumor_score threshold</td><td>Cut-off (0.3 / 0.4 / 0.5 / 0.6, default 0.4) that turns the deconvolution cancer-cell fraction into tumour / normal, with boundary spots where a normal spot touches a tumour one.</td>
+    <td>Lower (0.3–0.4): sensitive, catches infiltrating edges, but the tumour mask grows and gets noisier. Higher (0.5–0.6): strict tumour-majority semantics, cleaner normal set, may miss low-fraction invasive edges. The panel says "based on major cell type" when the slide has no deconvolution.</td></tr>
+  <tr><td class="k">1.3 — Gene picker</td><td>Single-gene expression per spot, coloured by <code>log1p(UMI)</code>; a type-ahead over this dataset's genes.</td>
+    <td>Type a symbol and pick from the list. The colour legend (visualMap) above the plot doubles as a filter — drag it to hide low-expression spots.</td></tr>
+  <tr><td class="k">1.4 — Signature picker</td><td>Module score = mean <code>log1p(UMI)</code> of 1–50 genes you add (Enter or <b>Add</b>; the × on a tag removes it).</td>
+    <td>Use it to ask where a programme is active rather than where one gene is high. The 50-gene cap keeps the score interpretable.</td></tr>
+  <tr><td class="k">Legend band (under each map)</td><td>Categorical legend for the cell-type colours, wrapped under the plot.</td>
+    <td>Read the class names here — the spatial maps themselves carry no labels.</td></tr>
+  <tr><td class="k">Zoom / minimap</td><td>Wheel to zoom, drag to pan; while zoomed a mini-map appears top-left with a draggable frame.</td>
+    <td>Drag the frame in the minimap to travel across a large section instead of panning repeatedly. Spot size is capped so a zoomed view stays readable.</td></tr>
+  <tr><td class="k">PNG / SVG (per plot)</td><td>Export each map on its own, at the current zoom.</td>
+    <td>Spatial plots hold millions of points: very large ones export PNG only (the SVG button reports that).</td></tr>
+  <tr><td class="k">💡 BioNote (per plot)</td><td>One sentence of biological reading for that map.</td>
+    <td>Read it when the colours are clear but the interpretation is not.</td></tr>
+  </tbody></table>
+
+<h4>Controls in this tab — statistics and communication</h4>
+<table>
+  <thead><tr><th>Control</th><th>What it does</th><th>How to use it</th></tr></thead>
+  <tbody>
+  <tr><td class="k">2.1 — Cell type + Clinical</td><td>Cell-type fraction against a clinical variable across slides (Spearman ρ, linear fit with 95% CI).</td>
+    <td>Cell types are grouped in the picker (TME major / deconvolution / raw). With a binary clinical variable the fit is a linear-probability approximation — read ρ and P, not the slope. P values are unadjusted.</td></tr>
+  <tr><td class="k">2.2 — Cell type A, Cell type B, Clinical group</td><td>Within-slide co-localisation of two deconvolution fractions (Spearman ρ per slide), then boxed by clinical group.</td>
+    <td>B cannot equal A (the picker excludes it). Requires per-spot fractions; without them the panel explains that deconvolution is missing and 2.1 still works.</td></tr>
+  <tr><td class="k">3 — Genes (L–R)</td><td>Ligands / receptors to score; a ligand × receptor pair is scored by summing co-expression over adjacent spot pairs.</td>
+    <td>Start with a pair you have a hypothesis for (e.g. SPP1 → CD44). The score is descriptive — it is not normalised for expression level and has no test, so use it to rank candidates.</td></tr>
+  <tr><td class="k">3 — By sender class / Type-pair heatmap</td><td>Two views of the same L–R scores: stacked by the sender spot's tissue class, or a sender × receiver cell-type heatmap.</td>
+    <td>Sender view answers "who sends it"; type-pair view answers "who receives it". The heatmap is row-normalised (share of each sender's signal) so type sizes do not dominate — raw scores stay in the tooltip.</td></tr>
+  <tr><td class="k">3 — L–R pair selector (heatmap view)</td><td>Chooses which pair's sender × receiver matrix is drawn.</td>
+    <td>Switch it to compare the routing of two pairs without leaving the tab.</td></tr>
+  <tr><td class="k">4 — Clinical + Genes (L–R by group)</td><td>Per-slide L–R score compared between two clinical groups (Mann–Whitney U, numeric variables split at the median).</td>
+    <td>Needs ≥ 2 groups with enough slides; the P values are per pair — read them as ranking, not as proof.</td></tr>
+  <tr><td class="k">5 — Genes (Moran's I)</td><td>Spatial autocorrelation of the selected genes across neighbouring spots (I &gt; 0 clustered, ≈ 0 random, &lt; 0 dispersed; P from 199 shuffles).</td>
+    <td>The heaviest computation in the tab: it is queued behind other heavy requests and may take a few seconds. A near-zero I means the gene has no spatial structure — a negative result worth reporting.</td></tr>
+  <tr><td class="k">Retry</td><td>Re-runs a panel that failed (e.g. a neighbour-scoring time-out).</td>
+    <td>One retry usually clears it; if it fails twice the cause is the slide, not the request.</td></tr>
+  <tr><td class="k">Availability notices</td><td>Explain a missing capability: no spatial data at all, no per-spot expression on this slide, no deconvolution fractions, no adjacency graph.</td>
+    <td>Read them before assuming a bug — each names the data the panel would need.</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">The shared controls — Palette (colour scheme), the <b>Abbr</b> and <b>?</b> tooltips, the <b>💡</b> interpretation panel (the per-chart <b>💡 BioNote</b> in the Spatial and scRNA tabs), the <b>docs</b> anchor and the SVG / PNG export — behave the same in every tab; they are explained once in chapter 7.</p>
+
+<h3>21. scRNA — cell-type composition</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-17-scrna-tab" alt="scRNA tab: meta-cell UMAP, lineage composition and marker heatmap"></div>
+  <figcaption>Figure 28 —   <b>scRNA</b> (Integrative Hub only). Meta-cell UMAP coloured by cell type or gene, a
+  lineage-level projection, per-sample composition bars and a marker heatmap.</figcaption>
+</figure>
+<p>Single-cell datasets contribute two different things. First, the same per-sample mean expression used by the
+OCEA tabs — so Bubble / Boxplot / GSEA treat a scRNA cohort exactly like a bulk one. Second, composition: the
+fraction of each cell type per sample, tested against clinical variables (composition × clinical) and against
+each other. When reading composition, remember it is compositional data: fractions sum to one, so one cell type
+rising forces others down.</p>
+
+
+<h4>Controls in this tab — the two UMAP panels</h4>
+<table>
+  <thead><tr><th>Control</th><th>What it does</th><th>How to use it</th></tr></thead>
+  <tbody>
+  <tr><td class="k">1.1 Colour by</td><td>Four colourings of the meta-cell overview: <b>Cell type</b>, <b>Gene expression</b>, <b>Signature (module)</b> and <b>QC metric</b>.</td>
+    <td>Cell type for anatomy, gene/signature for function, QC metric to judge data quality. Switching never re-clusters the embedding — only the colours change.</td></tr>
+  <tr><td class="k">1.1 Top / Sub cell type</td><td>Annotation level used when colouring by cell type (coarse major class vs fine subtype).</td>
+    <td>Start coarse; switch to sub when a class looks heterogeneous and you want to know which subtype drives it.</td></tr>
+  <tr><td class="k">1.1 Gene picker / Signature picker</td><td>Colours meta-cells by one gene (log1p) or by the mean module score of 2–50 genes.</td>
+    <td>The signatures you typed in step 2 are pre-filled in the signature plot; add a second programme to compare two signatures on the same map.</td></tr>
+  <tr><td class="k">1.1 QC metric</td><td>UMI counts, genes detected, % mitochondrial, % ribosomal.</td>
+    <td>Use % mitochondrial to spot stressed / dying cells forming their own island — that island is usually an artefact, not a cell type.</td></tr>
+  <tr><td class="k">1.1 link to right lineage (switch)</td><td>Highlights, on the overview, the cells of the lineage selected in 1.2.</td>
+    <td>Turn it on to locate a lineage in the whole ecosystem; turn it off to read the overview colours cleanly.</td></tr>
+  <tr><td class="k">1.2 Lineage selector (searchable)</td><td>The lineage to project on the right: each option shows its cell count and number of subtypes.</td>
+    <td>Pick the lineage your hypothesis is about; the ✕ clears it.</td></tr>
+  <tr><td class="k">1.2 Projection</td><td><b>Re-clustered UMAP</b> (the lineage's cells re-projected on their own) vs <b>Full-dataset UMAP</b> (the same cells placed on the global map).</td>
+    <td>Re-clustered exposes subtypes hidden in the overview; full-dataset shares coordinates with 1.1, so the two panels can be compared positionally.</td></tr>
+  <tr><td class="k">1.2 Colour by</td><td>Cell type / gene expression / signature — inside the lineage only.</td>
+    <td>Note that clinical variables are deliberately not offered here: this panel is about transcriptional identity.</td></tr>
+  <tr><td class="k">1.3 Violin panel</td><td>Gene expression by cell type (Gaussian-KDE violins, median bar, % expressing printed per group). Follows the gene selected in 1.1 / 1.2; appears only once a gene is chosen.</td>
+    <td>Read the % expressing before the shift: a gene expressed in 4 % of a cell type can still have a high violin.</td></tr>
+  <tr><td class="k">Zoom / pan / export</td><td>Wheel to zoom, drag to pan; each panel has its own PNG / SVG.</td>
+    <td>Export the zoomed region — the export follows the current view.</td></tr>
+  </tbody></table>
+
+<h4>Controls in this tab — composition and markers</h4>
+<table>
+  <thead><tr><th>Control</th><th>What it does</th><th>How to use it</th></tr></thead>
+  <tbody>
+  <tr><td class="k">2.1 Cell type + Clinical</td><td>Per-sample cell-type fraction against a clinical variable (Spearman ρ, linear fit with 95% CI).</td>
+    <td>Fractions are compositional, so ρ for one type is not independent of the others; P values are unadjusted single tests.</td></tr>
+  <tr><td class="k">2.2 Cell type + Clinical</td><td>The same fractions as grouped boxes with one jittered dot per sample.</td>
+    <td>Shows the spread behind 2.1's ρ — two groups can differ in mean without a single sample overlapping.</td></tr>
+  <tr><td class="k">3.1 Level / Lineage / Order by clinical</td><td>Stacked composition per sample: lineage level (about 7 classes) or one lineage's subtypes; samples ordered, and their label bands coloured, by a clinical variable.</td>
+    <td>Use the subtype level to show one lineage's internal shift; the band legend under the plot spells out the group colours.</td></tr>
+  <tr><td class="k">3.2 Markers / cell type</td><td>How many top markers per cell type to draw (top 4 / 6 / 8 / 10 / 15).</td>
+    <td>Fewer markers = a readable figure; more markers = a broader marker panel. Columns are marker genes coloured by their cell type.</td></tr>
+  <tr><td class="k">3.2 Sample order</td><td>Orders (and colour-bands) the sample rows by a clinical variable.</td>
+    <td>Look for a marker block that aligns with one clinical group — that is a composition-plus-expression story.</td></tr>
+  <tr><td class="k">Heatmap legend drag</td><td>Filters the expression range of the marker heatmap.</td>
+    <td>The heatmap colour scale is *not* the enrichment fold-change used to rank markers, so a top-ranked marker of a rare cell type can look dim.</td></tr>
+  <tr><td class="k">Availability notices</td><td>Say when a dataset is not single-cell, or when a panel has no data.</td>
+    <td>Read them before re-running: only Integrative Hub single-cell datasets support this tab.</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">The shared controls — Palette (colour scheme), the <b>Abbr</b> and <b>?</b> tooltips, the <b>💡</b> interpretation panel (the per-chart <b>💡 BioNote</b> in the Spatial and scRNA tabs), the <b>docs</b> anchor and the SVG / PNG export — behave the same in every tab; they are explained once in chapter 7.</p>
+
+<h3>22. 3D Embedding — samples in PCA/UMAP space</h3>
+<figure class="fig">
+  <div class="frame"><img data-fig="fig-18-embedding" alt="3D Embedding tab: samples projected into three dimensions and coloured by a clinical variable"></div>
+  <figcaption>Figure 29 —   <b>3D Embedding</b>. Every sample projected onto the first three components (PCA) or a
+  UMAP, using the 2,000 most variable genes; colouring by a clinical variable shows whether that variable
+  structures the cohort at all.</figcaption>
+</figure>
+<p>Use it as a first-look quality check: if samples coloured by your clinical variable form no structure
+whatsoever, a strong association elsewhere is worth double-checking. The projection is computed on first view
+(PCA is fast and linear; UMAP takes longer) and cached per dataset and layer, so later views are instant. It
+needs a continuous omics layer — mutation-only jobs have nothing to project — and it is not offered for the
+Integrative Hub single-cell / spatial datasets, whose expression lives in the scRNA and Spatial tabs.</p>
+
+
+<h4>Controls in this tab</h4>
+<table>
+  <thead><tr><th>Control</th><th>What it does</th><th>How to use it</th></tr></thead>
+  <tbody>
+  <tr><td class="k">PCA / UMAP buttons</td><td>Switches the projection: PCA on the top 2 000 most variable genes, or a UMAP of the same matrix.</td>
+    <td>PCA first (global variance structure, axes carry the explained variance); UMAP when the question is which samples are neighbours, since it separates subgroups that PCA overlaps.</td></tr>
+  <tr><td class="k">Colour by clinical feature</td><td>Colours the points by any clinical variable of this job; clearable.</td>
+    <td>Switching the colour never recomputes the projection. Clearing the picker returns the points to a single colour, which is the better view when you only want the geometry.</td></tr>
+  <tr><td class="k">Legend rail (right)</td><td>One entry per level of the colouring variable with the number of samples; unannotated samples are grey and labelled "not annotated".</td>
+    <td>Read the counts before interpreting a cluster — a "distinct" group of four samples is not a subgroup.</td></tr>
+  <tr><td class="k">Drag / wheel / right-drag</td><td>Rotate, zoom, and pan the 3D scene.</td>
+    <td>Rotate before believing a separation: clusters that look apart in one orientation often overlap in another.</td></tr>
+  <tr><td class="k">PNG (only)</td><td>The chart is WebGL-rendered, so it exports as a raster PNG of the current view.</td>
+    <td>There is no SVG for this tab; rotate and zoom into the framing you want first, then export.</td></tr>
+  <tr><td class="k">Computing strip</td><td>Shows "Computing PCA…" / "Computing UMAP…" while the projection is being built.</td>
+    <td>UMAP on a large cohort takes a while the first time; the cached result appears instantly afterwards.</td></tr>
+  <tr><td class="k">Empty / unavailable states</td><td>Explain why nothing is drawn: non-continuous omics layer, or an Integrative Hub single-cell / spatial dataset.</td>
+    <td>Follow the pointer — use the scRNA or Spatial tab instead of waiting for a projection that will not come.</td></tr>
+  </tbody></table>
+<p class="muted" style="font-size:9.2pt">The shared controls — Palette (colour scheme), the <b>Abbr</b> and <b>?</b> tooltips, the <b>💡</b> interpretation panel (the per-chart <b>💡 BioNote</b> in the Spatial and scRNA tabs), the <b>docs</b> anchor and the SVG / PNG export — behave the same in every tab; they are explained once in chapter 7.</p>
+
+<h2>Part 4 — Methods and numbers</h2>
+
+<h3>23. How one comparison is built</h3>
+<h4>Omics grouping</h4>
+<p>Each feature (or the averaged z-score signature) is split at its <b>median</b> into High and Low across the
+patients of that dataset, using the values of the layer you selected. With a single feature the split is on that
+feature; with a signature it is on the averaged score.</p>
+<h4>Clinical grouping</h4>
+<ul>
+  <li><b>Ordered / categorical variables</b> (stage, grade, receptor status): each level is a group; a two-level
+  variable becomes the High / Low contrast directly, a multi-level one is tested level by level.</li>
+  <li><b>Continuous variables</b> (age, BMI, TMB, pathway scores): split at the median into High vs Low, or used
+  as the continuous axis for correlations.</li>
+  <li><b>Survival endpoints</b> (OS / DSS / PFI): time + event status, analysed with Cox and log-rank instead of
+  Fisher.</li>
+</ul>
+<h4>Sample → patient mapping</h4>
+<p>Tests run at the <b>patient</b> level: when a patient has several samples, they are collapsed first so that
+one patient cannot enter the same 2×2 table twice. This is why the patient count in a result can be smaller than
+the sample count on the dataset card.</p>
+
+<h3>24. Every statistical test the page uses</h3>
+<table>
+  <thead>
+  <tr><th>Question</th><th>Test</th><th>Details</th></tr></thead>
+  <tbody>
+  <tr><td class="k">Omics High vs clinical High/Low</td><td>Fisher exact (two-sided)</td><td>2×2 table; odds ratio =
+    ad/bc; zero cells get a Haldane–Anscombe +0.5 correction; 95% CI via the log method; needs n ≥ 4.</td></tr>
+  <tr><td class="k">Survival difference</td><td>Cox PH + log-rank</td><td>HR with 95% CI from lifelines; log-rank for
+    the P value; needs ≥ 10 patients and ≥ 1 event. The adjusted panel fits one gene plus the selected covariates.</td></tr>
+  <tr><td class="k">Group difference</td><td>Kruskal–Wallis</td><td>Non-parametric omics comparison across clinical
+    groups; each group needs ≥ 5 samples.</td></tr>
+  <tr><td class="k">Tumour vs normal</td><td>Mann–Whitney U (two-sided)</td><td>Continuous layers only (Expr / Meth /
+    Prot / Phospho …); CNA and MUT are categorical and excluded; ≥ 3 samples per side.</td></tr>
+  <tr><td class="k">Multiple testing</td><td>Benjamini–Hochberg FDR</td><td>Corrected within each test family
+    (per-gene rows and the multi-gene score separately); monotonicity enforced, capped at 1.</td></tr>
+  <tr><td class="k">Clinical × clinical</td><td>Cramér's V / Spearman / η²</td><td>Categorical × categorical →
+    Cramér's V (χ²); continuous × continuous → Spearman; categorical × continuous → η² with ANOVA P; ≥ 20 shared
+    patients.</td></tr>
+  <tr><td class="k">Gene × gene co-expression</td><td>Spearman ρ + hierarchical clustering</td><td>Average-linkage
+    clustering on 1 − |ρ|; ≥ 10 shared samples per pair.</td></tr>
+  <tr><td class="k">Discrimination</td><td>ROC / AUC</td><td>Each gene against every binary clinical variable.</td></tr>
+  <tr><td class="k">Mutation pairs</td><td>Fisher exact + BH</td><td>Patient-level 2×2 per gene pair; OR &lt; 1 =
+    mutually exclusive, OR &gt; 1 = co-occurring.</td></tr>
+  <tr><td class="k">Pathway enrichment</td><td>GSEA (gene-set permutations)</td><td>NES, nominal P, FDR; progressive
+    checkpoints 10 → 50 → 100 → 500 permutations.</td></tr>
+  <tr><td class="k">Spatial clustering</td><td>Moran's I</td><td>Adjacency-weighted autocorrelation per gene; P by
+    199 random spatial shuffles (minimum reportable P = 0.005).</td></tr>
+  <tr><td class="k">Ligand–receptor</td><td>Neighbour-pair score</td><td>Sum of ligand × receptor expression over
+    adjacent spot pairs, normalised by the number of pairs.</td></tr>
+
+  </tbody></table>
+
+<h3>25. Clinical variables and derived scores</h3>
+<p>Step 3 groups the analyzable variables into three lists: <b>clinical / metadata</b> (staging pT/pN/pM, stage,
+grade, histology, receptors ER/PR/HER2, sex, age, BMI, smoking, survival status), <b>treatment</b> (agent, line of
+therapy, response terms such as CR/PR/SD/PD, ICB response), and <b>scores</b> (immune infiltration estimates,
+signature scores, MSigDB / PARADIGM pathway activity, TMB). Scores are numeric variables: they are split at the
+median for the 2×2 tests and used as a continuous axis for correlations.</p>
+<p>A variable only appears when the dataset actually annotates it, and the picker shows how many patients carry a
+value. That count — not the sample count — is the effective n of the test.</p>
+
+<h3>26. Limits, caveats and what the page cannot tell you</h3>
+<ul>
+  <li><b>Univariate by default.</b> A significant association is not evidence of independence from stage, grade or
+  age; only the adjusted Cox panel addresses that, one gene at a time.</li>
+  <li><b>Median splits lose information.</b> Splitting a continuous variable at the median is simple but crude; a
+  variable with a real dose effect can look weaker than it is.</li>
+  <li><b>Multiple testing is harsh.</b> 50 features × 10 variables is 500 tests; expect FDR to remove most of what
+  raw P suggests.</li>
+  <li><b>Small cohorts.</b> Under ~20 samples the categorical tests rarely survive correction, and survival panels
+  need ≥ 10 patients and at least one event.</li>
+  <li><b>Integrative Hub specifics.</b> The per-sample mean log1p value from a single-cell or spot matrix is a
+  different measurement from bulk RNA-seq — the statistics are the same, the interpretation is not. Some spatial
+  slides carry no expression at all, and a few datasets split their gene panel across slides; an empty L–R or
+  Moran panel there reflects the data, not a failure.</li>
+  <li><b>No causal inference.</b> Everything here is association.</li>
+</ul>
+
+<h2>Part 5 — Your own data and reference</h2>
+
+<h3>27. Analysing your own data</h3>
+<p><b>Upload Data</b> (inside Step 1) accepts a small omics matrix plus an optional clinical table: header row with
+sample ids, first column with feature ids, values as text/numbers. Limits are deliberately modest (5,000 features ×
+2,000 samples, at least 10 samples) and the upload is temporary — the file is deleted two hours after upload, so
+download anything you need before then. After uploading, the dataset behaves like a catalog one for steps 2–3; the
+spatial, scRNA and 3D-embedding tabs need catalogue-side structure and stay disabled.</p>
+<div class="box warn">
+  <div class="t">Before you upload</div>
+  <p>Check that sample ids are unique, that the matrix has no duplicated feature rows, and that the clinical table's
+  id column matches the matrix headers exactly. A single mismatched id silently drops that sample.</p>
+</div>
+
+<h3>28. Plain-language glossary</h3>
+<table class="kv">
+  <tr><td class="k">OCEA</td><td>Omics–Clinical Enrichment Analysis — the family of tests this page runs.</td></tr>
+  <tr><td class="k">Feature</td><td>The omics unit you test: a gene, probe, CpG site, phosphosite or gene-with-mutation.</td></tr>
+  <tr><td class="k">Signature score</td><td>The average of several z-scored features — one number per sample.</td></tr>
+  <tr><td class="k">High / Low</td><td>The two groups a variable is split into, usually at its median.</td></tr>
+  <tr><td class="k">P value</td><td>Probability of seeing a difference this large if nothing were going on.</td></tr>
+  <tr><td class="k">FDR</td><td>The expected share of false positives among the rows you call significant.</td></tr>
+  <tr><td class="k">Odds ratio (OR)</td><td>How much more likely the outcome is in one group; 1 = no difference.</td></tr>
+  <tr><td class="k">Hazard ratio (HR)</td><td>The same idea for time-to-event data; &gt; 1 = higher risk.</td></tr>
+  <tr><td class="k">NES</td><td>Normalised enrichment score — GSEA's effect size for a gene set.</td></tr>
+  <tr><td class="k">AUC</td><td>Area under the ROC curve: 0.5 chance, 1.0 perfect separation.</td></tr>
+  <tr><td class="k">Moran's I</td><td>How strongly a gene's expression clusters across neighbouring spots.</td></tr>
+  <tr><td class="k">Meta-cell</td><td>A group of very similar single cells shown as one dot on the UMAP.</td></tr>
+</table>
+
+<h3>29. Questions people ask first</h3>
+<h4>Why is my gene significant in the Bubble tab but flat in the Boxplot?</h4>
+<p>Fisher's exact test compares group membership, the boxplot shows the raw distribution. A significant 2×2 can
+come from a moderate median shift with wide spread — the boxplot is showing you that the effect is real but modest.</p>
+<h4>Why did the Survival tab disappear?</h4>
+<p>It only appears when a survival endpoint (OS / DSS / PFI) was selected in Step 3 <i>and</i> the dataset has
+enough patients with events.</p>
+<h4>Why is nothing significant on my favourite GEO series?</h4>
+<p>Usually sample size. A 20-sample series tested against 50 genes means 50 small tests; after FDR almost nothing
+survives. Select fewer, biologically motivated genes, or use a bigger cohort.</p>
+<h4>Can I export the numbers?</h4>
+<p>Yes — the tables are copy-able, and each chart has a PNG/SVG export button in its top-right corner. The full
+result JSON is available from the API (<code>GET /api/analysis/jobs/&lt;id&gt;/result</code>).</p>
+<h4>Why does a spatial panel come back empty for one slide?</h4>
+<p>Some slides in the Integrative Hub carry no expression values (the images exist, the matrix does not), and one
+head-and-neck dataset splits its gene panel across slides. The panel is empty because the data are missing, not
+because the analysis failed.</p>
+
+<h3>30. One-page quick reference</h3>
+<table>
+  <thead>
+  <tr><th>I want to…</th><th>Do this</th></tr></thead>
+  <tbody>
+  <tr><td>See the page working in 30 seconds</td><td>Press one of the three example buttons, then <b>Run OCEA Analysis</b>.</td></tr>
+  <tr><td>Test one gene against many variables</td><td>Step 2: one gene. Step 3: tick several variables. Read <b>Bubble</b>.</td></tr>
+  <tr><td>Test a pathway as one score</td><td>Step 2: list the genes (2–50) → multi-gene z-score signature.</td></tr>
+  <tr><td>Ask about survival</td><td>Step 3: tick OS / DSS / PFI → <b>Survival</b> and <b>Forest</b>.</td></tr>
+  <tr><td>See the shape of a difference</td><td><b>Boxplot</b> (distribution per clinical level) and <b>Profile</b> (per-gene trend across the levels).</td></tr>
+  <tr><td>Move from genes to pathways</td><td><b>GSEA</b> (NES + FDR), then <b>Pathview</b> for the map.</td></tr>
+  <tr><td>Check whether a variable is redundant</td><td><b>Association</b> tab, clinical × clinical matrix.</td></tr>
+  <tr><td>Look at tissue architecture</td><td>Integrative Hub spatial dataset → <b>Spatial</b> tab.</td></tr>
+  <tr><td>Look at cell composition</td><td>Integrative Hub scRNA dataset → <b>scRNA</b> tab.</td></tr>
+  <tr><td>Analyse my own matrix</td><td>Step 1 → <b>Upload Data</b> (temporary, 2 h).</td></tr>
+
+  </tbody></table>
+
+<div class="footer-note">
+  MetaDataScope · Analysis page user guide · version 2026.10 · the same content is available online at
+  <b>/docs/analysis</b>. Statistical definitions follow the implementation in
+  <code>backend/services/analysis_engine.py</code>; screenshots were captured from the live site with the built-in
+  examples (TCGA-KIRC, ccRCC scRNA ICB, ccRCC spatial).
+</div>
+
+</body>
+</html>

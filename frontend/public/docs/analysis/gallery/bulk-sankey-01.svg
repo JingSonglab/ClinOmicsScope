@@ -1,0 +1,61 @@
+<svg style="background:#ffffff" width="760" height="420" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 760 420">
+<rect width="760" height="420" x="0" y="0" fill="none"></rect>
+<path d="M14 0C290 0 290 14 566 14L566 112.7872C290 112.7872 290 98.7872 14 98.7872Z" transform="translate(20 16)" fill="url(#zr23-g0)" fill-opacity="0.45" class="zr23-cls-110"></path>
+<path d="M14 136.3013C290 136.3013 290 336.1055 566 336.1055L566 342.3578C290 342.3578 290 142.5537 14 142.5537Z" transform="translate(20 16)" fill="url(#zr23-g0)" fill-opacity="0.45" class="zr23-cls-110"></path>
+<path d="M14 98.7872C290 98.7872 290 194.9379 566 194.9379L566 210.5687C290 210.5687 290 114.4181 14 114.4181Z" transform="translate(20 16)" fill="url(#zr23-g0)" fill-opacity="0.45" class="zr23-cls-110"></path>
+<path d="M14 114.4181C290 114.4181 290 243.951 566 243.951L566 265.8343C290 265.8343 290 136.3013 14 136.3013Z" transform="translate(20 16)" fill="url(#zr23-g0)" fill-opacity="0.45" class="zr23-cls-110"></path>
+<path d="M14 179.307C290 179.307 290 120.9153 566 120.9153L566 174.6855C290 174.6855 290 233.0772 14 233.0772Z" transform="translate(20 16)" fill="url(#zr23-g0)" fill-opacity="0.45" class="zr23-cls-110"></path>
+<path d="M14 247.4576C290 247.4576 290 265.8343 566 265.8343L566 305.8493C290 305.8493 290 287.4727 14 287.4727Z" transform="translate(20 16)" fill="url(#zr23-g0)" fill-opacity="0.45" class="zr23-cls-110"></path>
+<path d="M14 233.0772C290 233.0772 290 211.194 566 211.194L566 225.5744C290 225.5744 290 247.4576 14 247.4576Z" transform="translate(20 16)" fill="url(#zr23-g0)" fill-opacity="0.45" class="zr23-cls-110"></path>
+<path d="M14 287.4727C290 287.4727 290 342.3578 566 342.3578L566 363.6158C290 363.6158 290 308.7307 14 308.7307Z" transform="translate(20 16)" fill="url(#zr23-g0)" fill-opacity="0.45" class="zr23-cls-110"></path>
+<path d="M14 363.6158C290 363.6158 290 363.6158 566 363.6158L566 388C290 388 290 388 14 388Z" transform="translate(20 16)" fill="url(#zr23-g0)" fill-opacity="0.45" class="zr23-cls-110"></path>
+<path d="M14 339.8569C290 339.8569 290 175.936 566 175.936L566 180.9379C290 180.9379 290 344.8588 14 344.8588Z" transform="translate(20 16)" fill="url(#zr23-g0)" fill-opacity="0.45" class="zr23-cls-110"></path>
+<path d="M14 344.8588C290 344.8588 290 226.8249 566 226.8249L566 229.951C290 229.951 290 347.9849 14 347.9849Z" transform="translate(20 16)" fill="url(#zr23-g0)" fill-opacity="0.45" class="zr23-cls-110"></path>
+<path d="M14 347.9849C290 347.9849 290 306.4746 566 306.4746L566 322.1055C290 322.1055 290 363.6158 14 363.6158Z" transform="translate(20 16)" fill="url(#zr23-g0)" fill-opacity="0.45" class="zr23-cls-110"></path>
+<path d="M14 156.5537C290 156.5537 290 112.7872 566 112.7872L566 120.9153C290 120.9153 290 164.6817 14 164.6817Z" transform="translate(20 16)" fill="url(#zr23-g0)" fill-opacity="0.45" class="zr23-cls-110"></path>
+<path d="M14 164.6817C290 164.6817 290 210.5687 566 210.5687L566 211.5687C290 211.5687 290 165.6817 14 165.6817Z" transform="translate(20 16)" fill="url(#zr23-g0)" fill-opacity="0.45" class="zr23-cls-110"></path>
+<path d="M14 322.7307C290 322.7307 290 174.6855 566 174.6855L566 175.936C290 175.936 290 323.9812 14 323.9812Z" transform="translate(20 16)" fill="url(#zr23-g0)" fill-opacity="0.45" class="zr23-cls-110"></path>
+<path d="M14 323.9812C290 323.9812 290 225.5744 566 225.5744L566 226.8249C290 226.8249 290 325.2316 14 325.2316Z" transform="translate(20 16)" fill="url(#zr23-g0)" fill-opacity="0.45" class="zr23-cls-110"></path>
+<path d="M14 325.2316C290 325.2316 290 305.8493 566 305.8493L566 306.8493C290 306.8493 290 326.2316 14 326.2316Z" transform="translate(20 16)" fill="url(#zr23-g0)" fill-opacity="0.45" class="zr23-cls-110"></path>
+<path d="M0 156.5537l14 0l0 8.7533l-14 0Z" transform="translate(20 16)" fill="#0072B2" class="zr23-cls-111"></path>
+<path d="M0 0l14 0l0 142.5537l-14 0Z" transform="translate(20 16)" fill="#0072B2" class="zr23-cls-111"></path>
+<path d="M0 179.307l14 0l0 129.4237l-14 0Z" transform="translate(20 16)" fill="#0072B2" class="zr23-cls-111"></path>
+<path d="M0 339.8569l14 0l0 48.1431l-14 0Z" transform="translate(20 16)" fill="#0072B2" class="zr23-cls-111"></path>
+<path d="M0 322.7307l14 0l0 3.1262l-14 0Z" transform="translate(20 16)" fill="#0072B2" class="zr23-cls-111"></path>
+<path d="M566 14l14 0l0 166.9379l-14 0Z" transform="translate(20 16)" fill="#E69F00" class="zr23-cls-112"></path>
+<path d="M566 194.9379l14 0l0 35.0132l-14 0Z" transform="translate(20 16)" fill="#E69F00" class="zr23-cls-112"></path>
+<path d="M566 243.951l14 0l0 78.1544l-14 0Z" transform="translate(20 16)" fill="#E69F00" class="zr23-cls-112"></path>
+<path d="M566 336.1055l14 0l0 51.8945l-14 0Z" transform="translate(20 16)" fill="#E69F00" class="zr23-cls-112"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" xml:space="preserve" transform="translate(39 176.9303)" fill="#000">Grade: G1</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" xml:space="preserve" transform="translate(39 87.2768)" fill="#000">Grade: G2</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" xml:space="preserve" transform="translate(39 260.0188)" fill="#000">Grade: G3</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" xml:space="preserve" transform="translate(39 379.9284)" fill="#000">Grade: G4</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" xml:space="preserve" transform="translate(39 340.2938)" fill="#000">Grade: Gx</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" xml:space="preserve" transform="translate(605 113.4689)" fill="#000">Stage: Stage I</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" xml:space="preserve" transform="translate(605 228.4444)" fill="#000">Stage: Stage Ii</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" xml:space="preserve" transform="translate(605 299.0282)" fill="#000">Stage: Stage Iii</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:13px;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;" xml:space="preserve" transform="translate(605 378.0527)" fill="#000">Stage: Stage Iv</text>
+<defs >
+<linearGradient gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="0" id="zr23-g0">
+<stop offset="0%" stop-color="#0072B2"></stop>
+<stop offset="100%" stop-color="#E69F00"></stop>
+</linearGradient>
+</defs>
+<style ><![CDATA[
+.zr23-cls-110:hover {
+cursor:pointer;
+fill:[object Object];
+}
+.zr23-cls-111:hover {
+cursor:pointer;
+fill:rgba(0,125,195,1);
+}
+.zr23-cls-112:hover {
+cursor:pointer;
+fill:rgba(253,174,0,1);
+}
+
+]]>
+
+</style>
+</svg>

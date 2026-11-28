@@ -1,0 +1,135 @@
+<svg width="1084" height="500" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 1084 500">
+<rect width="1084" height="500" x="0" y="0" fill="none"></rect>
+<path d="M115.5 26L115.5 457" fill="none" stroke="#dbdee4" class="zr3-cls-110"></path>
+<path d="M250.5 26L250.5 457" fill="none" stroke="#dbdee4" class="zr3-cls-110"></path>
+<path d="M384.5 26L384.5 457" fill="none" stroke="#dbdee4" class="zr3-cls-110"></path>
+<path d="M518.5 26L518.5 457" fill="none" stroke="#dbdee4" class="zr3-cls-110"></path>
+<path d="M653.5 26L653.5 457" fill="none" stroke="#dbdee4" class="zr3-cls-110"></path>
+<path d="M787.5 26L787.5 457" fill="none" stroke="#dbdee4" class="zr3-cls-110"></path>
+<path d="M921.5 26L921.5 457" fill="none" stroke="#dbdee4" class="zr3-cls-110"></path>
+<path d="M1056.5 26L1056.5 457" fill="none" stroke="#dbdee4" class="zr3-cls-110"></path>
+<path d="M115.5 26L115.5 457" fill="none" stroke="#54555a" stroke-linecap="round" class="zr3-cls-110"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" y="6" transform="translate(585.8506 483)" fill="#54555a">L–R score (Σ ligand·receptor over adjacent pairs)</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(107.7012 36.775)" fill="#000">SPP1 → ITGB1</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(107.7012 58.325)" fill="#000">SPP1 → ITGAV</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(107.7012 79.875)" fill="#000">VEGFA → ITGB1</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(107.7012 101.425)" fill="#000">VEGFA → ITGAV</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(107.7012 122.975)" fill="#000">VEGFA → NRP1</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(107.7012 144.525)" fill="#000">SPP1 → CD44</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(107.7012 166.075)" fill="#000">VEGFA → EGFR</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(107.7012 187.625)" fill="#000">SPP1 → ITGA5</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(107.7012 209.175)" fill="#000">SPP1 → S1PR1</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(107.7012 230.725)" fill="#000">VEGFA → KDR</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(107.7012 252.275)" fill="#000">SPP1 → ITGA4</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(107.7012 273.825)" fill="#000">VEGFA → NRP2</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(107.7012 295.375)" fill="#000">SPP1 → ITGA9</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(107.7012 316.925)" fill="#000">VEGFA → SIRPA</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(107.7012 338.475)" fill="#000">VEGFA → ITGA9</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(107.7012 360.025)" fill="#000">VEGFA → GPC1</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(107.7012 381.575)" fill="#000">MIF → ACKR3</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(107.7012 403.125)" fill="#000">CXCL12 → ITGB1</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(107.7012 424.675)" fill="#000">CXCL12 → CXCR4</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" xml:space="preserve" transform="translate(107.7012 446.225)" fill="#000">CXCL12 → SDC4</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6" transform="translate(115.7012 465)" fill="#000">0</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6" transform="translate(250.0296 465)" fill="#000">100,000</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6" transform="translate(384.358 465)" fill="#000">200,000</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6" transform="translate(518.6864 465)" fill="#000">300,000</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6" transform="translate(653.0148 465)" fill="#000">400,000</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6" transform="translate(787.3432 465)" fill="#000">500,000</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6" transform="translate(921.6716 465)" fill="#000">600,000</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" y="6" transform="translate(1056 465)" fill="#000">700,000</text>
+<path d="M115.7012 29.775l793.1931 0l0 14l-793.1931 0Z" fill="#990000" class="zr3-cls-111"></path>
+<path d="M115.7012 51.325l564.0477 0l0 14l-564.0477 0Z" fill="#990000" class="zr3-cls-111"></path>
+<path d="M115.7012 72.875l478.9211 0l0 14l-478.9211 0Z" fill="#990000" class="zr3-cls-111"></path>
+<path d="M115.7012 94.425l327.7922 0l0 14l-327.7922 0Z" fill="#990000" class="zr3-cls-111"></path>
+<path d="M115.7012 115.975l284.7332 0l0 14l-284.7332 0Z" fill="#990000" class="zr3-cls-111"></path>
+<path d="M115.7012 137.525l267.0193 0l0 14l-267.0193 0Z" fill="#990000" class="zr3-cls-111"></path>
+<path d="M115.7012 159.075l236.3105 0l0 14l-236.3105 0Z" fill="#990000" class="zr3-cls-111"></path>
+<path d="M115.7012 180.625l213.6399 0l0 14l-213.6399 0Z" fill="#990000" class="zr3-cls-111"></path>
+<path d="M115.7012 202.175l98.5527 0l0 14l-98.5527 0Z" fill="#990000" class="zr3-cls-111"></path>
+<path d="M115.7012 223.725l84.5302 0l0 14l-84.5302 0Z" fill="#990000" class="zr3-cls-111"></path>
+<path d="M115.7012 245.275l81.7657 0l0 14l-81.7657 0Z" fill="#990000" class="zr3-cls-111"></path>
+<path d="M115.7012 266.825l76.2408 0l0 14l-76.2408 0Z" fill="#990000" class="zr3-cls-111"></path>
+<path d="M115.7012 288.375l46.0129 0l0 14l-46.0129 0Z" fill="#990000" class="zr3-cls-111"></path>
+<path d="M115.7012 309.925l38.9942 0l0 14l-38.9942 0Z" fill="#990000" class="zr3-cls-111"></path>
+<path d="M115.7012 331.475l30.8284 0l0 14l-30.8284 0Z" fill="#990000" class="zr3-cls-111"></path>
+<path d="M115.7012 353.025l26.7394 0l0 14l-26.7394 0Z" fill="#990000" class="zr3-cls-111"></path>
+<path d="M115.7012 374.575l21.8015 0l0 14l-21.8015 0Z" fill="#990000" class="zr3-cls-111"></path>
+<path d="M115.7012 396.125l18.8113 0l0 14l-18.8113 0Z" fill="#990000" class="zr3-cls-111"></path>
+<path d="M115.7012 417.675l16.7252 0l0 14l-16.7252 0Z" fill="#990000" class="zr3-cls-111"></path>
+<path d="M115.7012 439.225l10.2949 0l0 14l-10.2949 0Z" fill="#990000" class="zr3-cls-111"></path>
+<path d="M908.8943 29.775l29.1734 0l0 14l-29.1734 0Z" fill="#fdbb84" class="zr3-cls-112"></path>
+<path d="M679.7488 51.325l15.9784 0l0 14l-15.9784 0Z" fill="#fdbb84" class="zr3-cls-112"></path>
+<path d="M594.6222 72.875l31.997 0l0 14l-31.997 0Z" fill="#fdbb84" class="zr3-cls-112"></path>
+<path d="M443.4934 94.425l16.6352 0l0 14l-16.6352 0Z" fill="#fdbb84" class="zr3-cls-112"></path>
+<path d="M400.4344 115.975l20.9243 0l0 14l-20.9243 0Z" fill="#fdbb84" class="zr3-cls-112"></path>
+<path d="M382.7205 137.525l10.0115 0l0 14l-10.0115 0Z" fill="#fdbb84" class="zr3-cls-112"></path>
+<path d="M352.0117 159.075l10.714 0l0 14l-10.714 0Z" fill="#fdbb84" class="zr3-cls-112"></path>
+<path d="M329.3411 180.625l15.2355 0l0 14l-15.2355 0Z" fill="#fdbb84" class="zr3-cls-112"></path>
+<path d="M214.2539 202.175l5.3946 0l0 14l-5.3946 0Z" fill="#fdbb84" class="zr3-cls-112"></path>
+<path d="M200.2313 223.725l5.3543 0l0 14l-5.3543 0Z" fill="#fdbb84" class="zr3-cls-112"></path>
+<path d="M197.4669 245.275l2.6973 0l0 14l-2.6973 0Z" fill="#fdbb84" class="zr3-cls-112"></path>
+<path d="M191.9419 266.825l4.68 0l0 14l-4.68 0Z" fill="#fdbb84" class="zr3-cls-112"></path>
+<path d="M161.714 288.375l2.4784 0l0 14l-2.4784 0Z" fill="#fdbb84" class="zr3-cls-112"></path>
+<path d="M154.6954 309.925l2.7188 0l0 14l-2.7188 0Z" fill="#fdbb84" class="zr3-cls-112"></path>
+<path d="M146.5295 331.475l2.7175 0l0 14l-2.7175 0Z" fill="#fdbb84" class="zr3-cls-112"></path>
+<path d="M142.4406 353.025l1.1996 0l0 14l-1.1996 0Z" fill="#fdbb84" class="zr3-cls-112"></path>
+<path d="M137.5027 374.575l1.9316 0l0 14l-1.9316 0Z" fill="#fdbb84" class="zr3-cls-112"></path>
+<path d="M134.5125 396.125l1.4749 0l0 14l-1.4749 0Z" fill="#fdbb84" class="zr3-cls-112"></path>
+<path d="M132.4264 417.675l1.3876 0l0 14l-1.3876 0Z" fill="#fdbb84" class="zr3-cls-112"></path>
+<path d="M125.9961 439.225l0.5427 0l0 14l-0.5427 0Z" fill="#fdbb84" class="zr3-cls-112"></path>
+<path d="M938.0677 29.775l2.9472 0l0 14l-2.9472 0Z" fill="#1f78b4" class="zr3-cls-113"></path>
+<path d="M695.7272 51.325l1.0746 0l0 14l-1.0746 0Z" fill="#1f78b4" class="zr3-cls-113"></path>
+<path d="M626.6193 72.875l3.3878 0l0 14l-3.3878 0Z" fill="#1f78b4" class="zr3-cls-113"></path>
+<path d="M460.1286 94.425l1.2425 0l0 14l-1.2425 0Z" fill="#1f78b4" class="zr3-cls-113"></path>
+<path d="M421.3587 115.975l1.8148 0l0 14l-1.8148 0Z" fill="#1f78b4" class="zr3-cls-113"></path>
+<path d="M392.732 137.525l1.1579 0l0 14l-1.1579 0Z" fill="#1f78b4" class="zr3-cls-113"></path>
+<path d="M362.7257 159.075l1.0881 0l0 14l-1.0881 0Z" fill="#1f78b4" class="zr3-cls-113"></path>
+<path d="M344.5766 180.625l1.9867 0l0 14l-1.9867 0Z" fill="#1f78b4" class="zr3-cls-113"></path>
+<path d="M219.6485 202.175l0.6166 0l0 14l-0.6166 0Z" fill="#1f78b4" class="zr3-cls-113"></path>
+<path d="M205.5857 223.725l0.2901 0l0 14l-0.2901 0Z" fill="#1f78b4" class="zr3-cls-113"></path>
+<path d="M200.1642 245.275l0.1625 0l0 14l-0.1625 0Z" fill="#1f78b4" class="zr3-cls-113"></path>
+<path d="M196.6219 266.825l0.3707 0l0 14l-0.3707 0Z" fill="#1f78b4" class="zr3-cls-113"></path>
+<path d="M164.1924 288.375l0.137 0l0 14l-0.137 0Z" fill="#1f78b4" class="zr3-cls-113"></path>
+<path d="M157.4142 309.925l0.1881 0l0 14l-0.1881 0Z" fill="#1f78b4" class="zr3-cls-113"></path>
+<path d="M149.247 331.475l0.1881 0l0 14l-0.1881 0Z" fill="#1f78b4" class="zr3-cls-113"></path>
+<path d="M143.6401 353.025l0.1975 0l0 14l-0.1975 0Z" fill="#1f78b4" class="zr3-cls-113"></path>
+<path d="M139.4343 374.575l0.0846 0l0 14l-0.0846 0Z" fill="#1f78b4" class="zr3-cls-113"></path>
+<path d="M135.9874 396.125l0.1773 0l0 14l-0.1773 0Z" fill="#1f78b4" class="zr3-cls-113"></path>
+<path d="M133.814 417.675l0.1276 0l0 14l-0.1276 0Z" fill="#1f78b4" class="zr3-cls-113"></path>
+<path d="M126.5388 439.225l0.0484 0l0 14l-0.0484 0Z" fill="#1f78b4" class="zr3-cls-113"></path>
+<path d="M-5 -5l219.5547 0l0 24l-219.5547 0Z" transform="translate(437.2227 5)" fill="rgb(0,0,0)" fill-opacity="0" stroke="#b7b9be" stroke-width="0" class="zr3-cls-110"></path>
+<path d="M3.5 0L21.5 0A3.5 3.5 0 0 1 25 3.5L25 10.5A3.5 3.5 0 0 1 21.5 14L3.5 14A3.5 3.5 0 0 1 0 10.5L0 3.5A3.5 3.5 0 0 1 3.5 0Z" transform="translate(437.2227 5)" fill="#990000" class="zr3-cls-110"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:10px;font-family:sans-serif;" x="30" y="7" transform="translate(437.2227 5)" fill="#54555a">Tumor</text>
+<path d="M0 0l58.5205 0l0 14l-58.5205 0Z" transform="translate(437.2227 5)" fill="none" class="zr3-cls-114"></path>
+<path d="M3.5 0L21.5 0A3.5 3.5 0 0 1 25 3.5L25 10.5A3.5 3.5 0 0 1 21.5 14L3.5 14A3.5 3.5 0 0 1 0 10.5L0 3.5A3.5 3.5 0 0 1 3.5 0Z" transform="translate(503.7432 5)" fill="#fdbb84" class="zr3-cls-110"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:10px;font-family:sans-serif;" x="30" y="7" transform="translate(503.7432 5)" fill="#54555a">Boundary</text>
+<path d="M0 0l72.8076 0l0 14l-72.8076 0Z" transform="translate(503.7432 5)" fill="none" class="zr3-cls-114"></path>
+<path d="M3.5 0L21.5 0A3.5 3.5 0 0 1 25 3.5L25 10.5A3.5 3.5 0 0 1 21.5 14L3.5 14A3.5 3.5 0 0 1 0 10.5L0 3.5A3.5 3.5 0 0 1 3.5 0Z" transform="translate(584.5508 5)" fill="#1f78b4" class="zr3-cls-110"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:10px;font-family:sans-serif;" x="30" y="7" transform="translate(584.5508 5)" fill="#54555a">Normal</text>
+<path d="M0 0l62.2266 0l0 14l-62.2266 0Z" transform="translate(584.5508 5)" fill="none" class="zr3-cls-114"></path>
+<style ><![CDATA[
+.zr3-cls-110:hover {
+pointer-events:none;
+}
+.zr3-cls-111:hover {
+cursor:pointer;
+fill:rgba(168,0,0,1);
+}
+.zr3-cls-112:hover {
+cursor:pointer;
+fill:rgba(255,205,145,1);
+}
+.zr3-cls-113:hover {
+cursor:pointer;
+fill:rgba(34,132,198,1);
+}
+.zr3-cls-114:hover {
+cursor:pointer;
+fill:rgba(0,0,0,0);
+}
+
+]]>
+
+</style>
+</svg>
