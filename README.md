@@ -87,7 +87,17 @@ nginx locations. Both are staged: the live host still answers `/api/analysis*` w
 
 ## License
 
-GNU General Public License v3.0 — see [LICENSE](LICENSE).
+[Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE) — see
+[LICENSE](LICENSE) for the full legal code, or
+<https://creativecommons.org/licenses/by/4.0/> for the human-readable summary.
 
-The corpus this service reads (`../db_MetaDataScope/`) is distributed under its own
-terms; this repository contains only the analysis code.
+You are free to share and adapt the material, including commercially, as long as you
+give appropriate credit, link to the license, and indicate whether changes were made.
+
+Please cite it as:
+
+> ClinOmicsScope (2026). Omics × Clinical Association Analysis.
+> https://github.com/JingSonglab/ClinOmicsScope · CC BY 4.0
+
+The corpus this service only reads (`../db_MetaDataScope/`) is distributed under its own
+terms; this repository contains the analysis code alone.
