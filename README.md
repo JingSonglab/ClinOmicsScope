@@ -69,10 +69,19 @@ real base path with the same API proxy — use it before deploying.
 
 ## Deploy
 
-`deployments/` holds the systemd unit (`bioinforlab-clinomicscope.service`) and the
-nginx locations. Both are staged: the live host still answers `/api/analysis*` with
-404 while the cutover is pending. Cutover steps live in
-`../docs/module-split-analysis.md` §10.5 of the parent workspace.
+Live since 2026-11-28: `/clinomicscope/` and `/api/analysis*` are served by this
+service, `bioinforlab-clinomicscope.service` manages it on port 8002.
+
+- **systemd**: `deployments/bioinforlab-clinomicscope.service` → copied to
+  `/etc/systemd/system/`, `systemctl enable --now bioinforlab-clinomicscope`.
+- **nginx**: the locations live in the parent workspace's single site config
+  (`../deployments/nginx-bioinforlab.org.cn.conf`) — `/api/analysis*` proxies to
+  :8002, `/clinomicscope/` serves `frontend/dist` from `/var/www/html/clinomicscope/`.
+  One site config, not a per-service fragment, so the two sites cannot drift.
+- **frontend**: `npm run build && rsync -a --delete dist/ /var/www/html/clinomicscope/`.
+
+Both frontends must be published together: the corpus build forwards
+`/metadatascope/analysis` to `/clinomicscope/analysis`.
 
 ## Notes on the split
 
