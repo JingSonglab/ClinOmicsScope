@@ -84,3 +84,10 @@ nginx locations. Both are staged: the live host still answers `/api/analysis*` w
 - This repository is standalone: it has **its own git history** and is ignored by the
   parent workspace repo. If the parent is backed up to a remote, this repo needs its
   own remote too, otherwise analysis code has no backup.
+
+## License
+
+GNU General Public License v3.0 — see [LICENSE](LICENSE).
+
+The corpus this service reads (`../db_MetaDataScope/`) is distributed under its own
+terms; this repository contains only the analysis code.
