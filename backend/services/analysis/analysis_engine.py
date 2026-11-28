@@ -906,13 +906,19 @@ def multi_gene_zscore(data, project, omics, genes):
                        if v is not None and not np.isnan(float(v))}
     if not per_gene:
         return {}
-    # intersect samples present in all genes
+    # Intersect samples present in all genes.
+    # Iteration order must be explicit: a bare `for s in common` walks the set in
+    # hash order, which Python randomises per process (PYTHONHASHSEED). That
+    # changes the float summation order inside np.mean, which moves samples that
+    # sit on the median-split boundary into the other group — the same job then
+    # returns a different p-value after a service restart. Sorting makes the score
+    # independent of the process.
     sample_sets = [set(m) for m in per_gene.values()]
     common = set.intersection(*sample_sets) if sample_sets else set()
     if not common:
         return {}
     score = {}
-    for s in common:
+    for s in sorted(common):
         score[s] = float(np.mean([per_gene[g][s] for g in per_gene]))
     return score
 

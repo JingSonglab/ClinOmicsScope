@@ -15,6 +15,9 @@ Environment=DEBUG=false
 # Heavy analysis jobs own one core each. The gate is per process, so the two
 # services split the box's budget instead of each assuming all of it.
 Environment=HEAVY_SLOTS=2
+# Pin string hashing: a few engine paths walk sets, and hash randomisation would
+# otherwise change float summation order (and boundary assignments) per restart.
+Environment=PYTHONHASHSEED=0
 
 [Install]
 WantedBy=multi-user.target
