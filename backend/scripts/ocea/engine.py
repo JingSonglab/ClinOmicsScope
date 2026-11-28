@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-ocea/engine.py -- OCEA core algorithms (mirrors Perl CRE2PPM::ExploreOmicsChangeClinRelevance).
+ocea/engine.py -- analysis core algorithms (mirrors Perl CRE2PPM::ExploreOmicsChangeClinRelevance).
 
 Per-cancer x per-omics(Expr/Meth/CNA/MUT) x per-clinical-feature -> 2x2 Fisher enrichment test.
 

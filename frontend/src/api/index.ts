@@ -15,7 +15,7 @@ const api = axios.create({
 
 export default api;
 
-// ── OCEA Analysis (Omics-Clinical Enrichment Analysis) ──
+// ── Clinical Omics Association Analysis ──
 
 export interface DatasetDetail {
   title?: string;

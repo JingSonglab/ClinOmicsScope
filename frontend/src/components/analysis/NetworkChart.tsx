@@ -636,7 +636,7 @@ const NetworkTab: React.FC<{ result: AnalysisResult }> = ({ result }) => {
   const [net, setNet] = useState<NetworkData | null>(null);
   const [loading, setLoading] = useState(false);
   const [selected, setSelected] = useState<NetworkNode | null>(null);
-  // clinical variables that are significant in the OCEA bubble chart (FDR < 0.05)
+  // clinical variables that are significant in the bubble chart (FDR < 0.05)
   // — only ONE is used for the dcoexp edge layer, to keep the signal clean
   const clinOptions = useMemo(() => {
     const best = new Map<string, number>();
@@ -702,7 +702,7 @@ const NetworkTab: React.FC<{ result: AnalysisResult }> = ({ result }) => {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(250px, 1fr))', gap: '10px 26px', fontSize: 12, alignItems: 'center' }}>
               <span style={{ whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: 4 }}>
                 Clin-enriched edges (dcoexp)
-                <Tooltip title="Pick ONE clinical variable that is significant in the OCEA bubble chart (FDR < 0.05). Each gene pair then gets an extra dashed edge whose weight is the differential co-expression between the clinical target group and the rest (dcorr = corr_target − corr_rest). Only this variable is used, so the signal stays clean.">
+                <Tooltip title="Pick ONE clinical variable that is significant in the bubble chart (FDR < 0.05). Each gene pair then gets an extra dashed edge whose weight is the differential co-expression between the clinical target group and the rest (dcorr = corr_target − corr_rest). Only this variable is used, so the signal stays clean.">
                   <span style={{ cursor: 'help', color: '#8c8fa3' }}><QuestionCircleOutlined /></span>
                 </Tooltip>
                 <Select size="small" className="clin-sel" popupClassName="clin-sel-dropdown"

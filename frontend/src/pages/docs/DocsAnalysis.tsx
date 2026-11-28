@@ -604,7 +604,7 @@ const CatalogTable: React.FC<{
   return (
   <DocLayout
     sectionId="analysis"
-    title="3 Analysis (OCEA)"
+    title="3 Clinical Omics Association Analysis"
     subtitle="Omics × clinical enrichment analysis: the data, the statistics, and how to read each result tab."
   >
     <PdfButton />
@@ -613,8 +613,7 @@ const CatalogTable: React.FC<{
     <div id="an-overview" style={{ scrollMarginTop: 80 }}>
       <Title level={4}>Overview &amp; Data Sources</Title>
       <Paragraph>
-        The <Tag color="orange">Analysis</Tag> page (<Text code>/clinomicscope/analysis</Text>) runs the <Text strong>OCEA</Text>
-        (Omics-Clinical Enrichment Analysis) engine: pick one of <Text strong>640 curated datasets</Text>, choose the
+        The <Tag color="orange">Analysis</Tag> page (<Text code>/clinomicscope/analysis</Text>) runs the <Text strong>clinical–omics association analysis</Text> engine: pick one of <Text strong>640 curated datasets</Text>, choose the
         omics layer and genes, then test how they associate with clinical or metadata variables — including
         <Text strong> signature scores</Text> and <Text strong>MSigDB pathway activity</Text> — with proper statistical
         tests and FDR control. The same standardized schema powers both recommendation and analysis.
@@ -661,7 +660,7 @@ const CatalogTable: React.FC<{
               <td style={{ padding: 6 }}><Text strong>Integrative Hub</Text></td>
               <td style={{ padding: 6 }}>in-house ccRCC single-cell &amp; spatial cohorts</td>
               <td style={{ padding: 6 }}>— (expression served by the cell-browser platform)</td>
-              <td style={{ padding: 6 }}>Sample-level clinical metadata; no analyzable OCEA omics layer</td>
+              <td style={{ padding: 6 }}>Sample-level clinical metadata; no analyzable omics layer</td>
             </tr>
           </tbody>
         </table>
@@ -1452,7 +1451,7 @@ const CatalogTable: React.FC<{
           gene sets (≤ 10). Selecting a survival endpoint (OS / DSS / PFI) adds Cox regression + Kaplan-Meier curves.</li>
       </ol>
       <Paragraph>
-        Click <UiBtn primary>Run OCEA Analysis</UiBtn> — the job runs <Text strong>asynchronously</Text> (usually
+        Click <UiBtn primary>Run Analysis</UiBtn> — the job runs <Text strong>asynchronously</Text> (usually
         within a minute; at most 4 jobs run concurrently, further ones wait in a FIFO queue). Results are kept for
         2 hours and also saved to your session's analysis history, where any previous run can be re-applied to the
         wizard.
@@ -1481,7 +1480,7 @@ const CatalogTable: React.FC<{
       </Space>
       <Paragraph>
         Besides the curated catalog, the first wizard step offers an <Text strong>Upload your data</Text> tab that turns
-        your own expression matrix (plus an optional clinical table) into a full OCEA run — no registration, no data ever
+        your own expression matrix (plus an optional clinical table) into a full analysis run — no registration, no data ever
         leaves your browser except to the server, where it is stored <Text strong>privately</Text> (never indexed or
         listed) and <Text strong>deleted automatically 2 hours</Text> after upload.
       </Paragraph>
@@ -1496,7 +1495,7 @@ const CatalogTable: React.FC<{
       <Paragraph style={{ fontSize: 13 }}>
         <Text strong>Value transform.</Text> The quantification options are <Text strong>omics-specific</Text>: for
         expression, raw RNA-seq counts are <Text strong>depth-normalized to CPM</Text> (÷ sample total × 10⁶) and then
-        log2(x+1) — otherwise sequencing depth would dominate every cross-sample statistic (all OCEA tests are
+        log2(x+1) — otherwise sequencing depth would dominate every cross-sample statistic (all the tests are
         per-gene across samples, so CPM and TPM are equivalent here; gene length cancels out per gene). TPM / FPKM /
         RPKM are already depth-normalized, so only log2(x+1) applies. Proteomics layers (Prot / Phospho / Acetyl /
         Glyco / Ubi) use protein units instead — raw MS intensity gets log2(x+1), while already-log2 values (LFQ /

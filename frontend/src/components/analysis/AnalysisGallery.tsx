@@ -1,7 +1,7 @@
 /**
  * Result gallery for the /analysis landing state.
  *
- * Two marquee rows scroll the figures an OCEA run produces — the charts
+ * Two marquee rows scroll the figures an analysis run produces — the charts
  * themselves, exported from the live page by scripts/analysis_gallery/, not
  * screen captures. Each card keeps the figure's own aspect ratio, so a 7.4:1
  * forest strip and a 0.6:1 boxplot both read cleanly. Hovering pauses the

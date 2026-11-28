@@ -193,7 +193,7 @@ const UPLOAD_MATRIX_HINT: Record<string, string> = {
 
 /** Step 1 tab: upload your own omics matrix + optional clinical table.
  *  Parses client-side, then POSTs to /api/analysis/upload which builds a
- *  private per-upload OCEA sqlite (user_hub) — the synthetic dataset id then
+ *  private per-upload analysis sqlite (user_hub) — the synthetic dataset id then
  *  feeds the wizard like any catalog dataset. */
 const UploadStep: React.FC<{
   onUploaded: (info: UploadAnalysisResult) => void;
@@ -290,8 +290,8 @@ const UploadStep: React.FC<{
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       <Paragraph type="secondary" style={{ fontSize: 13, margin: 0, lineHeight: 1.8 }}>
-        Run the full OCEA pipeline on <Text strong>your own expression matrix</Text> plus a clinical table
-        (<Text strong>suggested</Text> — OCEA tests your genes against its metadata columns, so without one there is
+        Run the full analysis pipeline on <Text strong>your own expression matrix</Text> plus a clinical table
+        (<Text strong>suggested</Text> — the analysis tests your genes against its metadata columns, so without one there is
         nothing to associate with). Same statistics as the curated datasets. No registration needed; your data stays
         <Text strong> private</Text> (never indexed or listed) and is <Text strong>deleted automatically 2 hours</Text> after upload.
       </Paragraph>
@@ -511,7 +511,7 @@ const DatasetTip: React.FC<{ d: AnalysisDataset }> = ({ d }) => {
 const DatasetStep: React.FC<{ datasets: AnalysisDataset[]; value: string; onChange: (id: string) => void }> = ({
   datasets, value, onChange,
 }) => {
-  // smart free-text search (dedicated OCEA keyword index) — applied on button click
+  // smart free-text search (dedicated analysis keyword index) — applied on button click
   const [textQ, setTextQ] = useState('lung cancer with survival outcomes and immune checkpoint treatment');
   const [textHits, setTextHits] = useState<string[] | null>(null);
   const [textTotal, setTextTotal] = useState<number | null>(null);
@@ -1415,7 +1415,7 @@ const escHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 
 type FisherDetail = { kind: 'fisher'; omics: string; cl0: string; cl1: string; ll: number; lh: number; hl: number; hh: number; n: number };
 type CoxDetail = { kind: 'cox'; nHigh: number; nLow: number };
-/** Parse the OCEA `detail` string:
+/** Parse the `detail` string:
  *  Fisher rows: `{omics}Low_in_{cl0}:a;{omics}Low_in_{cl1}:b;{omics}High_in_{cl0}:c;{omics}High_in_{cl1}:d;N:n`
  *  Cox rows: `CoxHR;NHigh:x;NLow:y` */
 const parseDetail = (detail: string): FisherDetail | CoxDetail | null => {
@@ -2242,7 +2242,7 @@ const HeatmapChart: React.FC<{ result: AnalysisResult; scheme?: string }> = ({ r
   );
 };
 
-/** Render the OCEA `detail` string as a compact 2x2 contingency table
+/** Render the `detail` string as a compact 2x2 contingency table
  *  (Fisher rows) or a one-line summary (Cox rows). */
 const DetailCell: React.FC<{ detail: string }> = ({ detail }) => {
   const d = parseDetail(detail);
@@ -4405,7 +4405,7 @@ const AnalysisPage: React.FC = () => {
   const [uploadOpen, setUploadOpen] = useState(false);
   const isUploadMode = !!uploadInfo;
 
-  // load the OCEA dataset catalog — retryable on transient failure
+  // load the curated dataset catalog — retryable on transient failure
   const loadDatasets = useCallback(async () => {
     setLoadingDs(true); setDsError(false);
     try {
@@ -4504,7 +4504,7 @@ const AnalysisPage: React.FC = () => {
     }
   };
 
-  // OCEA table sorting is delegated to antd (per-column sorter functions on the
+  // table sorting is delegated to antd (per-column sorter functions on the
   // raw dataSource) — controlled sortOrder + external pre-sorting caused a
   // state-machine conflict where clicking a second column did nothing.
 
@@ -4666,7 +4666,7 @@ const AnalysisPage: React.FC = () => {
     setGenes(e.genes);
     setClins(e.clins);
     setResult(null); setError(''); setJobStatus('');
-    message.info(`Example loaded — ${e.label}. Click “Run OCEA Analysis”.`);
+    message.info(`Example loaded — ${e.label}. Click “Run Analysis”.`);
   };
 
   const reset = () => {
@@ -4680,10 +4680,10 @@ const AnalysisPage: React.FC = () => {
     <div className="page-container" style={{ background: '#fff', minHeight: '80vh', padding: '24px 32px 48px' }}>
       <Title level={3} style={{ marginBottom: 4 }}>
         <LineChartOutlined style={{ marginRight: 10 }} />
-        OCEA Analysis
+        analysis Analysis
       </Title>
       <Text type="secondary" style={{ display: 'block', marginBottom: 8, fontSize: 14 }}>
-        Omics-Clinical Enrichment Analysis — a series of analyses investigate how omics features (expression /
+        Clinical omics association analysis — a series of analyses investigate how omics features (expression /
         methylation / copy number alterations / mutation / proteomics / post-transcriptional modifications)
         associate with clinical or metadata variables (TNM staging, metastatic sites, tumor mutation burdens,
         survival endpoints (OS / DSS / PFI), chemo / radio / targeted / immune treatments and responses, immune
@@ -4743,7 +4743,7 @@ const AnalysisPage: React.FC = () => {
           variables present in this dataset: staging, receptors, TMB, survival endpoints (OS / DSS / PFI),
           immune subtypes, pathway activity, etc. (up to {MAX_CLINS} per analysis). Selecting a survival
           endpoint adds Cox regression + Kaplan-Meier curves to the results.<br/>
-          <Text strong style={{ fontSize: 13 }}>4. Run the analysis</Text> — click “Run OCEA Analysis”.<br/>
+          <Text strong style={{ fontSize: 13 }}>4. Run the analysis</Text> — click “Run Analysis”.<br/>
           Results are computed asynchronously and appear below in fifteen tabs: enrichment bubble,
           interaction network, group-difference boxplot, gene profile, survival (KM + Cox), forest
           plot, patient-flow Sankey, heatmap, associations (clinical &amp; co-expression correlations),
@@ -4792,10 +4792,10 @@ const AnalysisPage: React.FC = () => {
         <Card
           size="small" title={
             <Space style={{ width: '100%', justifyContent: 'space-between' }}>
-              <Space><DatabaseOutlined style={{ color: dataset ? '#1677ff' : '#8c8fa3' }} /> 1. Dataset <HelpTip text={`Browse or search the OCEA dataset catalog (${datasets.length || '…'} datasets across GDC / cBioPortal / GEO / PDC / Integrative Hub) and pick the one to analyze.`} /></Space>
+              <Space><DatabaseOutlined style={{ color: dataset ? '#1677ff' : '#8c8fa3' }} /> 1. Dataset <HelpTip text={`Browse or search the curated dataset catalog (${datasets.length || '…'} datasets across GDC / cBioPortal / GEO / PDC / Integrative Hub) and pick the one to analyze.`} /></Space>
               <Space size={6} style={{ alignItems: 'center' }}>
                 <Text style={{ fontSize: 12, color: '#8c8fa3', fontWeight: 600, letterSpacing: 0.5 }}>OR</Text>
-                <Tooltip title="Run OCEA on your own expression matrix (private, deleted after 2 hours)">
+                <Tooltip title="Run the analysis on your own expression matrix (private, deleted after 2 hours)">
                   <Button
                     size="small"
                     className="home-cta-analyze analysis-upload-btn"
@@ -4905,7 +4905,7 @@ const AnalysisPage: React.FC = () => {
               <Text strong style={{ fontSize: 15 }}>Upload your own data</Text>
             </Space>
             <div style={{ fontSize: 12, color: '#8c8fa3', fontWeight: 400, marginTop: 2 }}>
-              Run OCEA on your expression matrix (CSV/TSV) plus an optional clinical table
+              Run analysis on your expression matrix (CSV/TSV) plus an optional clinical table
             </div>
           </div>
         }
@@ -4939,7 +4939,7 @@ const AnalysisPage: React.FC = () => {
           <Button type="primary" size="large" icon={<PlayCircleOutlined />}
             onClick={runAnalysis} loading={jobStatus === 'queued' || jobStatus === 'running'}
             disabled={!dataset || !genes.length || !clins.length}>
-            Run OCEA Analysis
+            Run Analysis
           </Button>
         </Tooltip>
         {/* progress / queue feedback on its own row below the buttons

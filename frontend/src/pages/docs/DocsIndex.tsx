@@ -24,7 +24,7 @@ const DocsIndex: React.FC = () => (
       <Col xs={24} md={12}>
         <Card
           size="small"
-          title={<Space><ExperimentOutlined /><span>Analysis (OCEA) guide</span></Space>}
+          title={<Space><ExperimentOutlined /><span>Clinical Omics Association Analysis guide</span></Space>}
           extra={<Tag color="orange">This site</Tag>}
           style={{ height: '100%' }}
         >

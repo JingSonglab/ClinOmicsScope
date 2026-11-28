@@ -1,6 +1,6 @@
 """KEGG pathway mapping (pathview-style): which KEGG pathway(s) the analysed
 genes fall into. Pathways with >= min_hits (default 5) hit genes are ranked by
-significance (min gene FDR from the OCEA result; falls back to hit count) and
+significance (min gene FDR from the analysis result; falls back to hit count) and
 the top `max_pathways` (default 3) are rendered as KGML-based SVG with hit
 genes highlighted in red. KGML is served from a local pre-built cache
 (Dataset_aggregated/Interactions/KEGG_kgml) — no runtime network dependency.

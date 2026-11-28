@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-ocea/clean.py -- value cleaning helpers for OCEA clinical analysis.
+ocea/clean.py -- value cleaning helpers for analysis clinical analysis.
 
 No per-field mapping table: field_maps.json has been removed by design -- clinical
 values are already standardized at the source (parsed sqlite / dsa_field_maps.json).

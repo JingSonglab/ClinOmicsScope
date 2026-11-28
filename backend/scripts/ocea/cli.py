@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-ocea/cli.py -- OCEA (Omics-Clinical Enrichment Analysis) command-line entry.
+ocea/cli.py -- analysis (Omics-Clinical Enrichment Analysis) command-line entry.
 
 Usage:
   python -m ocea.cli --cancer BRCA --genes TP53,EGFR --omics Expr \\
@@ -138,7 +138,7 @@ def collect_omics(data, project, omics, genes, mode):
 
 
 def main():
-    ap = argparse.ArgumentParser(description='OCEA - Omics Clinical Enrichment Analysis')
+    ap = argparse.ArgumentParser(description='analysis - Omics Clinical Enrichment Analysis')
     ap.add_argument('--cancer', required=True)
     ap.add_argument('--genes', required=True)
     ap.add_argument('--omics', required=True,
@@ -177,7 +177,7 @@ def main():
     out = sys.stdout
     if args.out:
         out = open(args.out, 'w', encoding='utf-8')
-    out.write('#OCEA: Omics-Clinical Enrichment Analysis\n')
+    out.write('#analysis: Omics-Clinical Enrichment Analysis\n')
     out.write('Gene\tCancer\tOmicschange\tClinEvent\tPval\tFDR\tOR\tORleft\tORright\tDetail\n')
 
     for gene, (omics_groups, omics_label) in omics_map.items():

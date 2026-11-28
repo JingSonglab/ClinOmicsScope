@@ -1,10 +1,10 @@
 """
-upload_ocea.py -- user-uploaded data -> OCEA sqlite (private user_hub).
+upload_ocea.py -- user-uploaded data -> analysis sqlite (private user_hub).
 
 NAR Web Server requirement: a web server must not be a mere portal for static
 data -- users must be able to upload and analyse their own data. This module
-turns an uploaded expression matrix + clinical table into a per-upload OCEA
-sqlite under clinomicscope/data/uploads/ocea_db/ so the existing OCEA engine
+turns an uploaded expression matrix + clinical table into a per-upload analysis
+sqlite under clinomicscope/data/uploads/ocea_db/ so the existing analysis engine
 (OCEAData + run_ocea + every companion) runs unchanged on user data: the
 engine only needs "a directory containing <project>.sqlite with the standard
 schema", which this builder provides.

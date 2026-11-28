@@ -1,5 +1,5 @@
 """
-analysis_router.py -- OCEA (Omics-Clinical Enrichment Analysis) web API.
+analysis_router.py -- clinical omics association analysis web API.
 
 Endpoints:
   GET  /api/analysis/datasets                    dataset catalog (hub-grouped)
@@ -47,7 +47,7 @@ OMICS_CHOICES = set(ae.OMICS_TYPES.keys())
 
 
 def _dataset_catalog_exists(project_id: str) -> bool:
-    """True when `project_id` resolves to an existing OCEA sqlite (any hub or
+    """True when `project_id` resolves to an existing analysis sqlite (any hub or
     a live user upload). Unknown ids otherwise surface as opaque 500s deep in
     the engine — fail fast here with a 404 instead."""
     try:
@@ -91,7 +91,7 @@ class NetworkRequest(BaseModel):
     expr_threshold: Optional[float] = None  # median omics cut-off for non-seed partners (None = per-omics default)
     filters: Optional[dict] = None          # optional toggles: kcore / seed_connected / pathway_coloc /
     max_nodes: int = 500                    # node cap for the rendered network (raise to export the full graph)
-    clins: List[str] = []                   # clinical variables whose OCEA per-gene associations boost edge weights
+    clins: List[str] = []                   # clinical variables whose analysis per-gene associations boost edge weights
                                             # tf_coexp_min / string_channels[] / omnipath_filters[] /
                                             # corr_p_max
 
@@ -130,7 +130,7 @@ class PathwayRequest(BaseModel):
     dataset: str
     omics: str = "Expr"
     genes: List[str]
-    fdr: Optional[Dict[str, float]] = None   # gene -> min FDR from the OCEA result
+    fdr: Optional[Dict[str, float]] = None   # gene -> min FDR from the analysis result
     ramp: Optional[List[str]] = None         # 5-colour palette ramp (low -> high), None = default
 
 
@@ -221,7 +221,7 @@ async def compute_gate_status():
 
 @router.get("/datasets/text-search")
 async def text_search_datasets(q: str = "", limit: int = 50):
-    """Free-text keyword search over the dedicated OCEA catalog (own index, not the
+    """Free-text keyword search over the dedicated analysis catalog (own index, not the
     main search API). Used only by the Analysis page's dataset picker to auto-filter
     candidate datasets from a natural-language description."""
     if not q.strip():
@@ -282,7 +282,7 @@ async def list_pathways(project_id: str, collection: str = "", q: str = "", limi
 @router.get("/datasets/{project_id}/omics-info")
 async def omics_info(project_id: str):
     """Per-omics processing info (sample/feature counts + description) for a
-    dataset, from the OCEA data-process catalog."""
+    dataset, from the data-process catalog."""
     if not _dataset_catalog_exists(project_id):
         raise HTTPException(status_code=404, detail=f"Dataset not found: {project_id}")
     try:
@@ -300,8 +300,8 @@ async def omics_types():
 @router.post("/upload", status_code=201)
 async def upload_analysis_data(req: UploadAnalysisRequest, request: Request, response: Response):
     """Upload a user expression matrix (+ optional clinical table) and build a
-    private per-upload OCEA sqlite in user_hub. Returns the upload summary incl.
-    the synthetic dataset id ('<upload_id>__user') that OCEA jobs accept like
+    private per-upload analysis sqlite in user_hub. Returns the upload summary incl.
+    the synthetic dataset id ('<upload_id>__user') that analysis jobs accept like
     any catalog dataset. User data is never indexed; files expire with the job
     TTL (cleanup_expired_uploads runs lazily on every upload / job request)."""
     # Rate limiting for this endpoint is handled by the global middleware
@@ -410,7 +410,7 @@ async def _run_job(job: dict):
 
 @router.post("/jobs", status_code=202)
 async def create_analysis_job(req: AnalysisJobRequest):
-    """Submit an OCEA analysis. Returns {job_id} immediately; poll until done."""
+    """Submit an analysis. Returns {job_id} immediately; poll until done."""
     cleanup_expired_uploads()   # lazy sweep: uploaded sqlite files outlive job TTL by design
     if req.omics not in OMICS_CHOICES:
         raise HTTPException(status_code=400, detail=f"unknown omics: {req.omics}")
@@ -463,7 +463,7 @@ async def create_analysis_job(req: AnalysisJobRequest):
         )
     if hub_hint != 'user':
         # validate the clinical features against the dataset's field_catalog;
-        # a typo here would otherwise run all 15 OCEA stages and come back
+        # a typo here would otherwise run all 15 analysis stages and come back
         # 'done' with every result panel empty
         catalog = await asyncio.to_thread(ae.list_clin_features, req.dataset)
         available = {f['feature'] for f in catalog}

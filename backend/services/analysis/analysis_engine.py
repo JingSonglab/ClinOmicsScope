@@ -1,9 +1,9 @@
 """
-analysis_engine.py -- OCEA (Omics-Clinical Enrichment Analysis) web service layer.
+analysis_engine.py -- analysis (Omics-Clinical Enrichment Analysis) web service layer.
 
-Wraps the OCEA package (backend/scripts/ocea) into reusable functions for the
+Wraps the analysis package (backend/scripts/ocea) into reusable functions for the
 /analysis page, plus companion analyses for rich visualization (NAR submission):
-  1. OCEA enrichment: per gene x clinical feature 2x2 Fisher / Cox (reuses ocea engine)
+  1. analysis enrichment: per gene x clinical feature 2x2 Fisher / Cox (reuses ocea engine)
   2. Multi-gene score: average z-score across selected genes (default when >1 gene)
   3. Group-level difference: omics values across clinical groups (boxplot + Kruskal-Wallis)
   4. Survival: Kaplan-Meier curves (High vs Low groups, log-rank p) for OS/DSS/PFI
@@ -57,9 +57,9 @@ HUBS = {
     'pdc': ('PDC Proteomics', os.path.join(DATA_HUB, 'pdc_hub', 'ocea_db')),
     # in-house ccRCC single-cell / spatial cohorts (Integrative_hub) — listed
     # in the dataset picker with clinical metadata; omics stay empty because
-    # the OCEA engine cannot read the sparse expr layout (see _scan_one_dataset)
+    # the analysis engine cannot read the sparse expr layout (see _scan_one_dataset)
     'integrative_hub': ('Integrative Hub', os.path.join(DATA_HUB, 'Integrative_hub', 'ocea_db')),
-    # user uploads: private per-upload OCEA sqlite built from uploaded data
+    # user uploads: private per-upload analysis sqlite built from uploaded data
     # (services/upload_ocea.py). Never listed in the dataset catalog (no
     # _catalog.sqlite here) and cleaned up after the job TTL — see upload_ocea.
     'user': ('User Upload', os.path.join(DATA_HUB, 'user_hub', 'ocea_db')),
@@ -127,7 +127,7 @@ MIN_CLIN_VALID = 10
 
 def _layer_analyzable(con, table):
     """True when the omics table carries at least one feature with >=
-    MIN_VALID_SAMPLES non-missing samples — i.e. some gene the OCEA pipeline
+    MIN_VALID_SAMPLES non-missing samples — i.e. some gene the analysis pipeline
     can actually run on. A quick pass over the first 200 rows settles most
     real layers (every gene fully measured); only when those rows look empty
     is the full table decoded (sparse layers where only some genes carry
@@ -255,7 +255,7 @@ def _read_catalog():
     return datasets, field_idx
 
 
-# detail fields pulled from the dedicated OCEA catalog (Dataset_aggregated/
+# detail fields pulled from the dedicated analysis catalog (Dataset_aggregated/
 # search_index_ocea.duckdb) to enrich dataset hover cards
 OCEA_DETAIL_COLS = ['dataset_id', 'dataset_title', 'dataset_description', 'disease_primary',
                     'disease_state', 'primary_site', 'sample_count', 'patient_count',
@@ -315,7 +315,7 @@ def _clean_disease_state(raw, disease, primary_site):
 
 
 def _ocea_details():
-    """{dataset_id: {title, description, disease, site, counts, ...}} from the OCEA catalog."""
+    """{dataset_id: {title, description, disease, site, counts, ...}} from the analysis catalog."""
     global _OCEA_DETAILS_CACHE
     if _OCEA_DETAILS_CACHE is not None:
         return _OCEA_DETAILS_CACHE
@@ -350,14 +350,14 @@ def _ocea_details():
     return out
 
 
-# OCEA data-process catalog: per-dataset × per-omics processing notes
-# (Dataset_aggregated/ocea_data_process.sqlite — built alongside the OCEA index).
+# data-process catalog: per-dataset × per-omics processing notes
+# (Dataset_aggregated/ocea_data_process.sqlite — built alongside the analysis index).
 OCEA_PROCESS_DB = str(OCEA_PROCESS_DB_PATH)
 
 
 def omics_info(project_id):
     """Per-omics processing info (sample/feature counts + description) for one
-    dataset, from the OCEA data-process catalog. `omics` keys are normalized to
+    dataset, from the data-process catalog. `omics` keys are normalized to
     the display keys used by the frontend (expr -> Expr, methy -> Meth, ...)."""
     import sqlite3
     base, hub_hint = _split_id(project_id)
@@ -815,9 +815,9 @@ def gene_exists(project_id, omics, gene):
 
 
 # ────────────────────────────────────────────────────────────
-# Free-text dataset search over the dedicated OCEA catalog
+# Free-text dataset search over the dedicated analysis catalog
 # (Dataset_aggregated/search_index_ocea.duckdb — a separate index from the
-#  main search engine; only the 603 OCEA datasets live here).
+#  main search engine; only the 603 analysis datasets live here).
 # ────────────────────────────────────────────────────────────
 OCEA_INDEX_DB = str(OCEA_INDEX_DB_PATH)
 
@@ -835,7 +835,7 @@ OCEA_SEARCH_FIELDS = [
 
 
 def text_search_datasets(q, limit=50):
-    """Rank OCEA datasets by free-text keyword match against their metadata.
+    """Rank analysis datasets by free-text keyword match against their metadata.
     Returns [{dataset_id, score, title, description}] ordered by score desc."""
     import re
     import duckdb
@@ -869,7 +869,7 @@ def text_search_datasets(q, limit=50):
 
 
 # ────────────────────────────────────────────────────────────
-# OCEA core run
+# analysis core run
 # ────────────────────────────────────────────────────────────
 def _omics_accessor(data, omics):
     if omics == 'Expr':
@@ -923,7 +923,7 @@ def multi_gene_zscore(data, project, omics, genes):
     return score
 
 
-# cached per-dataset axis labels from the OCEA data-process catalog:
+# cached per-dataset axis labels from the data-process catalog:
 # {dataset: {omics_key: axis_label}}
 _AXIS_LABEL_CACHE = None
 
@@ -958,7 +958,7 @@ def _omics_desc(project_id, omics, genes):
     """Human-readable description of the omics values plotted (gene/probe, value
     type, scale) — used as the y-axis label of the group-diff boxplot and the
     cut-off note of the survival panels. Prefers the per-dataset axis label from
-    the OCEA data-process catalog; falls back to a generic per-omics description."""
+    the data-process catalog; falls back to a generic per-omics description."""
     g = genes[0] if genes else ''
     if g == 'multi-gene z-score' or len(genes) != 1:
         return 'multi-gene average z-score (median split)'
@@ -977,7 +977,7 @@ def _omics_desc(project_id, omics, genes):
         return f'{gene_part} DNA methylation, Beta values'
     if omics == 'Expr':
         # NOT a uniform TPM: hubs mix RNA-seq (TPM/RSEM/counts), Affymetrix
-        # microarray and Nanostring; the only scale OCEA guarantees at read time
+        # microarray and Nanostring; the only scale analysis guarantees at read time
         # is log2 (raw projects get log2(x+1)). Do not claim a specific method.
         return f'{g} mRNA expression (log2)'
     if omics == 'CNA':
@@ -991,7 +991,7 @@ def _omics_desc(project_id, omics, genes):
 
 
 def run_ocea(project_id, omics, genes, clins, mode='Independent', progress_fn=None):
-    """Run OCEA + companions. Returns dict with:
+    """Run analysis + companions. Returns dict with:
       - ocea: enrichment rows (gene x clin)
       - group_diff: per clin group omics distributions (boxplot)
       - survival: KM data for survival endpoints
@@ -1024,7 +1024,7 @@ def run_ocea(project_id, omics, genes, clins, mode='Independent', progress_fn=No
     # (accessors return None -> z-score empty), so multi-gene runs must use
     # collect_omics, which handles mutation sets and amp/del calls properly.
     omics_groups_map = {}
-    # Individual-gene OCEA rows shown next to a multi-gene signature score:
+    # Individual-gene analysis rows shown next to a multi-gene signature score:
     # the signature averages genes that can be negatively correlated (e.g. VHL
     # vs HIF targets in ccRCC), so users need the per-gene evidence in the same
     # bubble view. Populated only for continuous multi-gene runs (MUT collapses
@@ -1050,7 +1050,7 @@ def run_ocea(project_id, omics, genes, clins, mode='Independent', progress_fn=No
         omics_by_gene[gene] = (_sample_to_patient(groups), label)
     _step(1)
 
-    # OCEA rows carry a `level` tag: 'signature' for the multi-gene score,
+    # analysis rows carry a `level` tag: 'signature' for the multi-gene score,
     # 'gene' for an individual gene. Each level is BH-corrected within its own
     # family (the signature asks one question, the per-gene rows ask N), so
     # adding gene rows never inflates the signature's q-values.
@@ -1112,7 +1112,7 @@ def run_ocea(project_id, omics, genes, clins, mode='Independent', progress_fn=No
         })
 
     # companions
-    _step(2)  # OCEA enrichment done
+    _step(2)  # analysis enrichment done
     group_diff = _group_diff(data, project_id, omics, genes, clins)
     _step(3)
     tumor_normal = _tumor_normal(data, project_id, omics, genes)

@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""build_field_catalog.py -- generate field_meta + _catalog.sqlite for any OCEA db directory.
+"""build_field_catalog.py -- generate field_meta + _catalog.sqlite for any analysis db directory.
 
-Every OCEA per-project sqlite shares clin(patient, feature, value). This tool derives,
+Every analysis per-project sqlite shares clin(patient, feature, value). This tool derives,
 per project, a field catalog (feature -> type / n_samples / n_unique / top values) into a
 `field_meta` table, and a cross-project `_catalog.sqlite` in the same directory.
 
-This makes GDC / PDC / cBioPortal OCEA dbs uniformly browsable: pick a project -> read its
+This makes GDC / PDC / cBioPortal analysis dbs uniformly browsable: pick a project -> read its
 `field_meta` to list available clinical fields (incl. DSA) with type + distribution; the
 catalog tells which projects each field belongs to.
 

@@ -86,7 +86,7 @@ const sections = [
     ],
   },
   {
-    id: 'analysis', title: '2 Analysis (OCEA)',
+    id: 'analysis', title: '2 Clinical Omics Association Analysis',
     children: [
       { id: 'analysis', title: 'Workflow Overview' },
       { id: 'analysis-datasets', title: 'GET /api/analysis/datasets' },
@@ -155,7 +155,7 @@ const ApiPage: React.FC = () => {
           <div style={{ paddingLeft: 24, borderLeft: '1px solid #f0f2f5' }}>
             <Title level={2} style={{ marginBottom: 8 }}><ApiOutlined style={{ marginRight: 8 }} />ClinOmicsScope API Reference</Title>
             <Text type="secondary" style={{ fontSize: 14, display: 'block', marginBottom: 16 }}>
-              Programmatic access to the <Text strong>OCEA engine</Text>: <Text strong>640 curated cohorts</Text> across
+              Programmatic access to the <Text strong>analysis engine</Text>: <Text strong>640 curated cohorts</Text> across
               GDC, cBioPortal, GEO, PDC and the integrative single-cell / spatial hub, with omics &times; clinical
               association analysis. All endpoints return JSON. Public API — no API key required.
             </Text>
@@ -165,7 +165,7 @@ const ApiPage: React.FC = () => {
               showIcon
               icon={<MedicineBoxOutlined />}
               style={{ marginBottom: 24, borderRadius: 10, border: '1px solid #f2b25c', background: '#fff7e6' }}
-              message={<Text strong style={{ fontSize: 14 }}>OCEA — Omics × Clinical Enrichment Analysis</Text>}
+              message={<Text strong style={{ fontSize: 14 }}>Clinical Omics Association Analysis</Text>}
               description={
                 <Text style={{ fontSize: 13 }}>
                   Pick one of 640 curated datasets, choose omics features and clinical / metadata variables, and run an
@@ -215,13 +215,13 @@ const ApiPage: React.FC = () => {
 
             <Divider />
 
-            {/* ── 2. Analysis (OCEA) ── */}
-            <Title level={3} id="analysis">2 Analysis — OCEA <Text type="secondary" style={{ fontSize: 14 }}>/api/analysis</Text></Title>
+            {/* ── 2. Clinical Omics Association Analysis ── */}
+            <Title level={3} id="analysis">2 Clinical Omics Association Analysis <Text type="secondary" style={{ fontSize: 14 }}>/api/analysis</Text></Title>
 
             <Card size="small" style={{ marginBottom: 16 }} id="analysis-overview">
               <Title level={5}>Workflow Overview</Title>
               <Paragraph style={{ fontSize: 13, marginBottom: 8 }}>
-                The OCEA (Omics-Clinical Enrichment Analysis) API tests how omics features associate with clinical or metadata
+                The clinical–omics association analysis API tests how omics features associate with clinical or metadata
                 variables within one of <Text strong>640 curated datasets</Text>. The workflow is a three-step, fully
                 asynchronous pipeline:
               </Paragraph>
@@ -242,7 +242,7 @@ const ApiPage: React.FC = () => {
               id="analysis-datasets"
               method="GET"
               path="/api/analysis/datasets"
-              desc={<>The curated OCEA dataset catalog (640 datasets), hub-grouped, with the available omics layers and sample counts. Served from a process-lifetime cache.</>}
+              desc={<>The curated curated dataset catalog (640 datasets), hub-grouped, with the available omics layers and sample counts. Served from a process-lifetime cache.</>}
               responseExample={`{
   "total": 620,
   "datasets": [
@@ -260,7 +260,7 @@ const ApiPage: React.FC = () => {
               id="analysis-text-search"
               method="GET"
               path="/api/analysis/datasets/text-search"
-              desc={<>Free-text keyword search over the dedicated OCEA catalog (its own index — not the main search API). Used by the Analysis page's dataset picker to auto-filter candidates from a natural-language description.</>}
+              desc={<>Free-text keyword search over the dedicated analysis catalog (its own index — not the main search API). Used by the Analysis page's dataset picker to auto-filter candidates from a natural-language description.</>}
               params={[
                 { name: 'q', desc: 'Free-text query (default "")' },
                 { name: 'limit', desc: 'Max results (default 50, max 100)' },
@@ -310,7 +310,7 @@ const ApiPage: React.FC = () => {
               id="analysis-omics-info"
               method="GET"
               path="/api/analysis/datasets/{project_id}/omics-info"
-              desc={<>Per-omics processing information (sample / feature counts + description) for a dataset, from the OCEA data-process catalog — used to show what each omics layer offers before choosing genes.</>}
+              desc={<>Per-omics processing information (sample / feature counts + description) for a dataset, from the data-process catalog — used to show what each omics layer offers before choosing genes.</>}
               params={[
                 { name: 'project_id', required: true, desc: 'Path — dataset id' },
               ]}
@@ -359,7 +359,7 @@ const ApiPage: React.FC = () => {
               id="analysis-jobs"
               method="POST"
               path="/api/analysis/jobs"
-              desc={<>Submit an OCEA analysis. Returns a <Text code>job_id</Text> immediately (<Text code>202</Text>); poll until <Text code>done</Text> then fetch the result. Single gene → direct High/Low grouping; 2+ genes → average z-score signature (median split).</>}
+              desc={<>Submit an analysis. Returns a <Text code>job_id</Text> immediately (<Text code>202</Text>); poll until <Text code>done</Text> then fetch the result. Single gene → direct High/Low grouping; 2+ genes → average z-score signature (median split).</>}
               params={[
                 { name: 'dataset', required: true, desc: 'Dataset id, e.g. TCGA-BRCA, brca_metabric, GSE3494 (from GET /api/analysis/datasets)' },
                 { name: 'omics', required: true, desc: 'Omics type key (Expr / Meth / CNA / MUT / Prot / Phospho / …)' },

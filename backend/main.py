@@ -2,7 +2,7 @@
 """
 ClinOmicsScope analysis API server.
 
-Standalone home of the OCEA engine: omics x clinical association analysis over
+Standalone home of the analysis engine: omics x clinical association analysis over
 curated public cohorts plus user uploads. One process, one job registry, one
 compute gate, port 8002.
 
@@ -38,7 +38,7 @@ async def _warmup() -> None:
     t0 = time.time()
 
     # 1. Dataset catalog — one sqlite per analysis-ready project across the
-    #    six hubs (~20 s cold, 8 threads). Also fills the OCEA detail cache.
+    #    six hubs (~20 s cold, 8 threads). Also fills the analysis detail cache.
     try:
         from services.analysis import analysis_engine
         n = len(await loop.run_in_executor(None, analysis_engine.list_datasets))
@@ -46,7 +46,7 @@ async def _warmup() -> None:
     except Exception as e:
         print(f"  [WARN] dataset catalog warmup failed: {e}", flush=True)
 
-    # 2. Per-dataset axis labels (OCEA data-process catalog).
+    # 2. Per-dataset axis labels (data-process catalog).
     try:
         from services.analysis import analysis_engine
         m = len(await loop.run_in_executor(None, analysis_engine._axis_label_map))

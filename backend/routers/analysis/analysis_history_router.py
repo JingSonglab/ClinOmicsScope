@@ -1,5 +1,5 @@
 """
-Analysis History API — record and retrieve OCEA analysis history.
+Analysis History API — record and retrieve analysis history.
 
 Uses the same cookie-based session_id as the search history so a browser
 session's analysis runs are isolated per visitor.

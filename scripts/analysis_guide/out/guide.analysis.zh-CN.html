@@ -165,7 +165,7 @@
   <tr><td class="k">GEO &amp; ICI</td><td>141</td><td>精选 GEO 系列：表达为主，治疗反应强、生存信息偏弱。</td></tr>
   <tr><td class="k">PDC Proteomics</td><td>11</td><td>蛋白组队列（蛋白 / 磷酸化层）。</td></tr>
   <tr><td class="k">Integrative Hub</td><td>37</td><td>自建队列：<b>15 个 scRNA</b>（449 万个细胞）与
-    <b>22 个空间转录组</b>（2220 万个 spot），覆盖 ccRCC、结直肠、食管、头颈、胃癌。它们复用同一套 OCEA 统计：
+    <b>22 个空间转录组</b>（2220 万个 spot），覆盖 ccRCC、结直肠、食管、头颈、胃癌。它们复用同一套关联统计：
     把单细胞／spot 矩阵算成样本级 mean log1p 当 bulk 表达用，所以 Bubble / Boxplot / GSEA / 关联分析都照常工作。</td></tr>
 
   </tbody></table>
@@ -177,10 +177,10 @@
   <div class="frame"><img src="fig-01-landing.jpg" alt="fig-01-landing"></div>
   <figcaption>图 1 —   页面顶部。三个按钮各加载一个完整示例（bulk TCGA、scRNA、spatial）；下面是三步向导：
   <b>1. Dataset</b> → <b>2. Omics &amp; Genes</b> → <b>3. Clinical / Metadata</b>，最后点
-  <b>Run OCEA Analysis</b>。</figcaption>
+  <b>Run Analysis</b>。</figcaption>
 </figure>
 <p>向导上方只是认识页面用的说明。三个示例按钮是看这个页面怎么跑起来最快的方式：点一下就把三步全部填好，
-你只需要再点 <b>Run OCEA Analysis</b>。</p>
+你只需要再点 <b>Run Analysis</b>。</p>
 <div class="box">
   <div class="t">第一次使用的推荐阅读顺序</div>
   <p>点一个示例 → 先看 <b>Bubble</b>（到底有没有关联）→ 挑一行显著的打开 <b>Boxplot</b>（差异长什么样）→
@@ -308,7 +308,7 @@
   </tbody></table>
 
 <h3 id="jump9">7. 运行：进度、排队与各项上限</h3>
-<p>点 <b>Run OCEA Analysis</b> 会提交一个异步任务并立刻返回，进度条随着结果模块逐个完成往前推进。Hub 规模的数据集
+<p>点 <b>Run Analysis</b> 会提交一个异步任务并立刻返回，进度条随着结果模块逐个完成往前推进。Hub 规模的数据集
 通常 1 秒左右完成，500 样本的 TCGA 项目约 10 秒，需要跑满全部模块（GSEA 加 KEGG 图）的任务可能要一分钟。</p>
 <table>
   <thead>
@@ -329,7 +329,7 @@
 <table>
   <thead><tr><th>控件</th><th>它做什么</th><th>怎么用</th></tr></thead>
   <tbody>
-  <tr><td class="k">Run OCEA Analysis</td><td>提交任务并立即返回。</td>
+  <tr><td class="k">Run Analysis</td><td>提交任务并立即返回。</td>
     <td>没选数据集、没加特征或没勾临床变量时按钮是禁用的——这就是向导对「填一半就提交」的兜底。</td></tr>
   <tr><td class="k">Queued… #<i>n</i> in line</td><td>服务器已在跑 4 个任务时，你在先进先出队列里的位置。</td>
     <td>什么都不用做，任务会自动开始。只要 job id 还在 URL 里，刷新页面不会丢掉位置。</td></tr>
@@ -1001,7 +1001,7 @@ Moran 面板是页面上最重的计算，可能要几秒，并且会与其他�
   <figcaption>图 28 —   <b>scRNA</b>（仅 Integrative Hub）。按细胞类型或基因着色的 meta-cell UMAP、lineage 级投影、
   逐样本组成条与 marker 热图。</figcaption>
 </figure>
-<p>单细胞数据集提供两类不同的东西。第一，与 OCEA 页签共用的样本级平均表达——所以 Bubble / Boxplot / GSEA 会把
+<p>单细胞数据集提供两类不同的东西。第一，与分析页签共用的样本级平均表达——所以 Bubble / Boxplot / GSEA 会把
 scRNA 队列当作 bulk 来处理。第二，组成：每个样本中各细胞类型的比例，可以与临床变量做检验（组成 × 临床），也可以
 彼此做检验。读组成时要记得它是成分数据：比例之和为 1，某一类升高必然意味着其他类被压低。</p>
 
@@ -1163,7 +1163,7 @@ scRNA 队列当作 bulk 来处理。第二，组成：每个样本中各细胞�
 
 <h3 id="jump33">28. 白话术语表</h3>
 <table class="kv">
-  <tr><td class="k">OCEA</td><td>Omics–Clinical Enrichment Analysis，本页面这一整套检验的统称。</td></tr>
+  <tr><td class="k">Clinical omics association analysis</td><td>临床组学关联分析，本页面这一整套检验的统称。</td></tr>
   <tr><td class="k">特征（feature）</td><td>你检验的 omics 单元：基因、探针、CpG 位点、磷酸化位点，或带突变的基因。</td></tr>
   <tr><td class="k">签名分数</td><td>若干 z-score 标准化特征的平均——每个样本得到一个数。</td></tr>
   <tr><td class="k">High / Low</td><td>变量被切成的两组，通常按中位数切。</td></tr>
@@ -1197,7 +1197,7 @@ scRNA 队列当作 bulk 来处理。第二，组成：每个样本中各细胞�
   <thead>
   <tr><th>我想……</th><th>这样做</th></tr></thead>
   <tbody>
-  <tr><td>30 秒看到页面跑起来</td><td>点三个示例按钮之一，再点 <b>Run OCEA Analysis</b>。</td></tr>
+  <tr><td>30 秒看到页面跑起来</td><td>点三个示例按钮之一，再点 <b>Run Analysis</b>。</td></tr>
   <tr><td>一个基因对多个变量</td><td>第 2 步填一个基因，第 3 步勾多个变量，读 <b>Bubble</b>。</td></tr>
   <tr><td>把一条通路当成一个分数来测</td><td>第 2 步填 2–50 个基因 → 多基因 z-score 签名。</td></tr>
   <tr><td>问生存相关的问题</td><td>第 3 步勾 OS / DSS / PFI → <b>Survival</b> 与 <b>Forest</b>。</td></tr>

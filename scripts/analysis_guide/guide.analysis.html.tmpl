@@ -170,7 +170,7 @@ multivariate analysis is the <i>adjusted</i> Cox panel in the Survival tab, and 
   <tr><td class="k">PDC Proteomics</td><td>11</td><td>Proteomics cohorts (protein / phospho layers).</td></tr>
   <tr><td class="k">Integrative Hub</td><td>37</td><td>In-house cohorts: <b>15 scRNA</b> (4.49 million cells) and
     <b>22 spatial</b> (22.2 million spots) across ccRCC, colorectal, oesophageal, head &amp; neck and gastric cancer.
-    These reuse the same OCEA statistics: the per-sample mean log1p expression from the single-cell / spot matrix
+    These reuse the same association statistics: the per-sample mean log1p expression from the single-cell / spot matrix
     stands in for bulk expression, so Bubble / Boxplot / GSEA / associations all work normally.</td></tr>
 
   </tbody></table>
@@ -183,11 +183,11 @@ analysed here directly.</p>
   <div class="frame"><img data-fig="fig-01-landing" alt="Top of the Analysis page: title, example buttons and the three-step wizard"></div>
   <figcaption>Figure 1 —   The top of the page. Three buttons load a complete worked example (bulk TCGA, scRNA,
   spatial); below them the wizard runs left to right: <b>1. Dataset</b> → <b>2. Omics &amp; Genes</b> →
-  <b>3. Clinical / Metadata</b>, then <b>Run OCEA Analysis</b>.</figcaption>
+  <b>3. Clinical / Metadata</b>, then <b>Run Analysis</b>.</figcaption>
 </figure>
 <p>Everything above the wizard is orientation only. The three example buttons are the fastest way to see the
 page working: each one fills all three steps with a sensible combination and you only have to press
-<b>Run OCEA Analysis</b>.</p>
+<b>Run Analysis</b>.</p>
 <div class="box">
   <div class="t">Reading order that works for a first session</div>
   <p>Press an example → look at <b>Bubble</b> (does anything associate at all?) → open <b>Boxplot</b> for one
@@ -323,7 +323,7 @@ cut-offs matter, so read that section once before interpreting a marginal P valu
   </tbody></table>
 
 <h3>7. Running the job: progress, queueing and limits</h3>
-<p>Pressing <b>Run OCEA Analysis</b> submits an asynchronous job and returns immediately; the progress bar walks
+<p>Pressing <b>Run Analysis</b> submits an asynchronous job and returns immediately; the progress bar walks
 through the result modules as they finish. A hub-sized dataset typically completes in about one second, a
 500-sample TCGA project in about ten seconds, and a job that needs every module (GSEA plus KEGG maps) may take a
 minute.</p>
@@ -347,7 +347,7 @@ the result back up while it is still alive.</p>
 <table>
   <thead><tr><th>Control</th><th>What it does</th><th>How to use it</th></tr></thead>
   <tbody>
-  <tr><td class="k">Run OCEA Analysis</td><td>Submits the job and returns immediately.</td>
+  <tr><td class="k">Run Analysis</td><td>Submits the job and returns immediately.</td>
     <td>The button stays disabled until a dataset, at least one feature and at least one clinical variable are chosen — that is the wizard's own guard against a half-filled job.</td></tr>
   <tr><td class="k">Queued… #<i>n</i> in line</td><td>Your position in the FIFO queue when the server is already running four jobs.</td>
     <td>Nothing to do — the job starts automatically. Reloading the page does not lose the place as long as the job id stays in the URL.</td></tr>
@@ -1052,7 +1052,7 @@ heaviest computation on the page — it may take a few seconds and is queued beh
   lineage-level projection, per-sample composition bars and a marker heatmap.</figcaption>
 </figure>
 <p>Single-cell datasets contribute two different things. First, the same per-sample mean expression used by the
-OCEA tabs — so Bubble / Boxplot / GSEA treat a scRNA cohort exactly like a bulk one. Second, composition: the
+analysis tabs — so Bubble / Boxplot / GSEA treat a scRNA cohort exactly like a bulk one. Second, composition: the
 fraction of each cell type per sample, tested against clinical variables (composition × clinical) and against
 each other. When reading composition, remember it is compositional data: fractions sum to one, so one cell type
 rising forces others down.</p>
@@ -1235,7 +1235,7 @@ spatial, scRNA and 3D-embedding tabs need catalogue-side structure and stay disa
 
 <h3>28. Plain-language glossary</h3>
 <table class="kv">
-  <tr><td class="k">OCEA</td><td>Omics–Clinical Enrichment Analysis — the family of tests this page runs.</td></tr>
+  <tr><td class="k">Clinical omics association analysis</td><td>The family of tests this page runs.</td></tr>
   <tr><td class="k">Feature</td><td>The omics unit you test: a gene, probe, CpG site, phosphosite or gene-with-mutation.</td></tr>
   <tr><td class="k">Signature score</td><td>The average of several z-scored features — one number per sample.</td></tr>
   <tr><td class="k">High / Low</td><td>The two groups a variable is split into, usually at its median.</td></tr>
@@ -1272,7 +1272,7 @@ because the analysis failed.</p>
   <thead>
   <tr><th>I want to…</th><th>Do this</th></tr></thead>
   <tbody>
-  <tr><td>See the page working in 30 seconds</td><td>Press one of the three example buttons, then <b>Run OCEA Analysis</b>.</td></tr>
+  <tr><td>See the page working in 30 seconds</td><td>Press one of the three example buttons, then <b>Run Analysis</b>.</td></tr>
   <tr><td>Test one gene against many variables</td><td>Step 2: one gene. Step 3: tick several variables. Read <b>Bubble</b>.</td></tr>
   <tr><td>Test a pathway as one score</td><td>Step 2: list the genes (2–50) → multi-gene z-score signature.</td></tr>
   <tr><td>Ask about survival</td><td>Step 3: tick OS / DSS / PFI → <b>Survival</b> and <b>Forest</b>.</td></tr>

@@ -1,7 +1,7 @@
 """
 ClinOmicsScope analysis backend -- configuration.
 
-This service is the standalone home of the OCEA (omics x clinical association)
+This service is the standalone home of the analysis (omics x clinical association)
 analysis engine. It lives in its own repository (`WebPlatformProject/clinomicscope/`,
 a sibling of `db_MetaDataScope/`), runs as its own process on port 8002, and keeps
 its own runtime data.
@@ -61,7 +61,7 @@ APP_DATA_DB = Path(os.environ.get(
     str(DATA_DIR / "app_data.sqlite"),
 ))
 
-# ── OCEA reference implementation ──
+# ── analysis reference implementation ──
 # upload_ocea imports `ocea.*` from here.
 BACKEND_SCRIPTS_DIR = Path(__file__).resolve().parent / "scripts"
 

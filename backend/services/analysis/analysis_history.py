@@ -1,5 +1,5 @@
 """
-Analysis History Service — persistent OCEA analysis history with cookie-based sessions.
+Analysis History Service — persistent analysis history with cookie-based sessions.
 
 Mirrors services/search_history.py but stores analysis runs instead of search
 queries. Each browser session is identified by the same session_id cookie, and

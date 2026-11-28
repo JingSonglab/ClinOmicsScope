@@ -24,24 +24,22 @@ OUT = HERE / 'out'
 REPO = HERE.parent.parent
 DOCS = REPO / 'frontend' / 'public' / 'docs'
 
-# reuse the /recom guide's contents-link builder so both PDFs behave the same
-sys.path.insert(0, str(REPO / 'scripts' / 'recom_guide'))
-from build_pdf import link_toc  # noqa: E402
+from guide_common import link_toc  # noqa: E402
 
 # one guide per document; each has an English and a Chinese template
 DOCUMENTS = {
     'analysis': {
         'templates': {'en': 'guide.analysis.html.tmpl', 'zh-CN': 'guide.analysis.zh-CN.html.tmpl'},
         'pdfs': {'en': 'analysis-user-guide.pdf', 'zh-CN': 'analysis-user-guide.zh-CN.pdf'},
-        'headers': {'en': 'MetaDataScope — Analysis page user guide',
-                    'zh-CN': 'MetaDataScope — 分析页面使用手册（中文版）'},
+        'headers': {'en': 'ClinOmicsScope — Analysis page user guide',
+                    'zh-CN': '分析页面使用手册（中文版）'},
         'footer': 'bioinforlab.org.cn/clinomicscope/analysis',
     },
     'upload': {
         'templates': {'en': 'guide.upload.html.tmpl', 'zh-CN': 'guide.upload.zh-CN.html.tmpl'},
         'pdfs': {'en': 'upload-user-guide.pdf', 'zh-CN': 'upload-user-guide.zh-CN.pdf'},
-        'headers': {'en': 'MetaDataScope — Uploading your own data',
-                    'zh-CN': 'MetaDataScope — 上传你自己的数据（中文版）'},
+        'headers': {'en': 'ClinOmicsScope — Uploading your own data',
+                    'zh-CN': '上传你自己的数据（中文版）'},
         'footer': 'bioinforlab.org.cn/clinomicscope/analysis',
     },
 }
@@ -51,14 +49,14 @@ LANGS = {
         'template': 'guide.analysis.html.tmpl',
         'pdf': 'analysis-user-guide.pdf',
         'font': 'Arial,sans-serif',
-        'header': 'MetaDataScope — Analysis page user guide',
+        'header': 'ClinOmicsScope — Analysis page user guide',
         'footer_left': 'bioinforlab.org.cn/clinomicscope/analysis',
     },
     'zh-CN': {
         'template': 'guide.analysis.zh-CN.html.tmpl',
         'pdf': 'analysis-user-guide.zh-CN.pdf',
-        'font': '"WenQuanYi Zen Hei","Noto Sans CJK SC",sans-serif',
-        'header': 'MetaDataScope — 分析页面使用手册（中文版）',
+        'font': 'Arial,"WenQuanYi Zen Hei","Noto Sans CJK SC",sans-serif',
+        'header': '分析页面使用手册（中文版）',
         'footer_left': 'bioinforlab.org.cn/clinomicscope/analysis',
     },
 }
@@ -87,6 +85,11 @@ def inline_figures(html: str) -> str:
     return out
 
 
+def script_is_latin(cfg: dict) -> bool:
+    """True for the Latin-script editions (the ones whose header text is English)."""
+    return cfg['header'].isascii()
+
+
 def chrome(cfg: dict) -> tuple[str, str]:
     """Return (header_html, footer_html) for the printed page chrome.
 
@@ -96,12 +99,19 @@ def chrome(cfg: dict) -> tuple[str, str]:
     """
     # Running header/footer: a hairline rule separates the chrome from the text, so the
     # top of every page reads as a deliberate band instead of grey text floating in the margin.
+    brand_span = (
+        '<span style="font-weight:700;color:#33506b;letter-spacing:.3px;">ClinOmicsScope</span>'
+        if script_is_latin(cfg) else '<span></span>'
+    )
     header = (
         f'<div style="width:100%;padding:0 13mm;font-family:{cfg["font"]};font-size:7.2pt;color:#7b8a99;">'
         '<div style="display:flex;justify-content:space-between;align-items:baseline;'
         'padding-bottom:4px;border-bottom:0.5pt solid #dbe4ee;">'
-        '<span style="font-weight:700;color:#33506b;letter-spacing:.3px;">MetaDataScope</span>'
-        f'<span>{cfg["header"]}</span>'
+        # The Latin brand goes on Latin-script editions only: sharing a header line
+        # with CJK text makes Chromium space every Latin glyph apart, so the Chinese
+        # editions carry the Chinese title alone and the footer URL carries the name.
+        + brand_span
+        + f'<span>{cfg["header"]}</span>'
         '</div></div>'
     )
     footer = (

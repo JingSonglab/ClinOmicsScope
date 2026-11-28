@@ -22,7 +22,7 @@ export const DOC_SECTIONS: DocSection[] = [
   {
     id: 'analysis',
     path: '/docs/analysis',
-    title: 'Analysis (OCEA)',
+    title: 'Clinical Omics Association Analysis',
     subs: [
       { id: 'an-overview', title: 'Overview & Data Sources' },
       { id: 'an-datasets', title: 'Datasets & Data Processing' },
